@@ -23,11 +23,14 @@ domains covered by the surveyed literature split into two disjoint
 clusters -- quantum-inspired algorithms applied to classical
 combinatorial or engineering problems, and classical (non-quantum-
 inspired) algorithms applied to a genuinely quantum problem domain, as
-in this survey's own case study. Single-objective QIEAs have been
-applied to quantum circuits~\citep{ding2008qcircuits,krylov2019qeqea,chou2022qcsynthesis,li2025aqeaqas},
-but no \emph{multi-objective} QIEA applied to a
-quantum-computing problem domain such as circuit optimization or
-compilation was found. Concretely, this would mean encoding a gate sequence as a
+in this survey's own case study. QIEAs framed as single-objective have
+been applied to quantum circuits~\citep{ding2008qcircuits,krylov2019qeqea,li2025aqeaqas};
+\citet{chou2022qcsynthesis}'s circuit-synthesis QIEA mentions finding
+``optimal solutions on an efficient frontier'', and whether it is
+multi-objective could not be determined from its abstract, its full
+text being unavailable. No QIEA explicitly framed as
+\emph{multi-objective} and applied to a quantum-computing problem domain
+such as circuit optimization or compilation was found. Concretely, this would mean encoding a gate sequence as a
 string of Q-bit amplitude pairs, with rotation-gate (and perhaps
 entanglement- or interference-inspired) operators evolving that
 encoding directly, and a multi-objective selection mechanism trading
@@ -45,6 +48,36 @@ natural search-space geometry for gate sequences, given that both
 objects are already expressed in the language of qubits and rotations)
 is, to the best of the authors' knowledge, untested.
 
+This gap must not be read as a claim about quantum computational
+advantage. Three kinds of method need to be kept apart. (a) A
+\emph{quantum-inspired} algorithm, such as every method in this survey,
+runs entirely on classical hardware: its Q-bits are pairs of real
+numbers that define a probability distribution over bit strings, and
+``observing'' them is ordinary pseudo-random sampling. (b) A
+\emph{quantum} optimization algorithm, such as QAOA or a
+variational quantum eigensolver, runs (at least in part) on quantum
+hardware or a simulator of it, and is where a quantum speedup could in
+principle arise. (c) A \emph{classical} algorithm applied to a
+\emph{quantum problem}, such as this survey's case study, optimizes a
+quantum object -- a circuit -- on classical hardware; the fidelity it
+optimizes is computed by classical simulation, here exactly up to 13
+qubits and by Monte-Carlo estimation above (Section~\ref{sec:case-study:pipeline}).
+A multi-objective QIEA for circuit optimization would be of kind (a)
+applied to a problem of kind (c). Encoding gate sequences as Q-bits
+would give it no quantum computational advantage: the Q-bit
+representation is a classical data structure, and it is no more able to
+evaluate a circuit's fidelity efficiently than a list of gate tuples is,
+since that cost is set by classical simulation (or, in the future, by
+executing the circuit on hardware), not by the encoding. Any benefit
+would therefore have to come from the search dynamics alone -- for
+example, from the Q-bit probability vectors acting as an
+estimation-of-distribution model over gate choices -- and would have
+to be shown empirically, against classical MOEAs given the same
+evaluation budget (Section~\ref{sec:case-study:benchmark} shows such a
+comparison on standard benchmarks). The gap identified here is a gap
+in which combinations have been \emph{tried}, not evidence that the
+combination would be superior.
+
 Second, Section~\ref{sec:case-study:hypervolume} found that NSGA-III's
 Pareto front is not only smaller than NSGA-II's or SMS-EMOA's under a
 shared-reference (fair) hypervolume comparison in this project's own
@@ -56,7 +89,14 @@ niching providing systematically less selection pressure toward a
 front's extremes than crowding distance or hypervolume-driven
 environmental selection do, as this pipeline's block sizes grow, or to
 some interaction specific to this pipeline's block-partitioned setting
-that would not generalize to non-partitioned NSGA-III use. Distinguishing
+that would not generalize to non-partitioned NSGA-III use. A third,
+more mundane candidate is specific to the baseline configuration: its
+third objective is constant (Section~\ref{sec:case-study:formulation}),
+so NSGA-III spreads 91 reference directions over a three-objective
+simplex while every solution lies on a two-objective edge, leaving most
+directions without useful niches. Re-running NSGA-III with
+two-objective reference directions, or with variable-length mutation
+so that the third objective varies, would test it. Distinguishing
 these is exactly the kind of question the separate, forthcoming
 empirical results paper is positioned to pursue, since it requires
 running controlled ablations this survey does not.
@@ -68,9 +108,12 @@ Several of Section~\ref{sec:critical-analysis:per-category}'s
 per-category weaknesses point directly at concrete methodological gaps
 rather than only diagnosing a problem. The missing selection paradigms
 (Section~\ref{sec:taxonomy:selection}) are the clearest: no surveyed
-method has paired the Q-bit representation with NSGA-III's
+method examined has paired the Q-bit representation with NSGA-III's
 reference-point niching, SPEA2's density estimator, or SMS-EMOA's
-hypervolume-driven selection, although MOEA/D-style decomposition has
+hypervolume-driven selection (a 2005 SPEA2-based quantum-inspired
+framework by Meshoul et al.\ is described as such in a technical report
+by \citet{li2007hqga}'s authors, but could not be obtained and is not
+verified here), although MOEA/D-style decomposition has
 been shown to work with it~\citep{deng2024moqead}. A QIEA-MOO need not
 commit to a single paradigm, either: \citet{florea2023superposition}
 run NSGA-II and SPEA2 side by side, letting each produce a share of
@@ -81,10 +124,13 @@ these pairings would actually work well -- and whether any of them
 would shift the operator-versus-selection balance discussed in
 Section~\ref{sec:taxonomy:operator} -- is entirely open. Relatedly, a
 genuinely interference-based quantum-inspired operator, as opposed to
-the rotation-gate-plus-one-bolt-on pattern found throughout the
-surveyed literature, has yet to be demonstrated in a multi-objective
-QIEA; the only one found is \citet{narayanan1996qiga}'s
-single-objective interference crossover, which predates the Q-bit
+the rotation-gate-plus-one-bolt-on pattern found in most of the
+surveyed literature (\citet{olvera2023continuous}'s rotation-free SQMEA
+being the exception), has yet to be demonstrated in a multi-objective
+QIEA; the only defined one found is \citet{narayanan1996qiga}'s
+single-objective interference crossover (two surveyed multi-objective
+methods name an interference step without defining
+it~\citep{kim2006qmea,wang2014powertrain}), which predates the Q-bit
 chromosome and so would first need adapting to it. A third
 direction is evaluative rather than architectural: establishing a
 shared benchmark protocol that compares QIEA-MOO methods against each
@@ -159,7 +205,7 @@ become memory- or time-bound.
     baseline (log-scaled $y$-axis). Four families grow sharply with
     $n$; \texttt{qaoa\_maxcut}'s three-point trend is not monotonic
     (see discussion above). Source: 225-run core baseline
-    (Section~\ref{sec:case-study:data}).}
+    (Section~\ref{sec:case-study:pipeline}, ``Experimental data'').}
   \label{fig:scaling-wallclock}
 \end{figure}
 
@@ -215,48 +261,102 @@ build on the dominance relation as-is -- would be responding to a
 weakness identified only a year before this survey, not one already
 absorbed into current practice.
 
-\subsection{Ongoing Work: QIEA-MOO Variants in FADSE}
+\subsection{Shared Infrastructure: Existing Frameworks and Planned QIEA-MOO Support in FADSE}
 \label{sec:open-challenges:fadse}
 
 Several of the gaps above -- unreleased implementations, methods rarely
 benchmarked against one another, and the untested pairing of a
 multi-objective QIEA with a quantum-computing problem domain -- are
 less properties of any one algorithm than of the infrastructure the
-field lacks. \citet{patrausanu2024frameworks}'s review of MOEA
-software frameworks (PlatEMO, pymoo, jMetal, Evolver, and FADSE)
-compares their algorithm and problem libraries, quality indicators,
-parallelization, and extensibility, and argues for common, extensible
-platforms on which implementations are public and comparisons share a
-basis. Building on that synthesis, ongoing work extends FADSE
-(Framework for Automatic Design Space Exploration), an open-source
-platform developed at Lucian Blaga University of Sibiu, toward
-QIEA-MOO. FADSE provides a standardized infrastructure for
-metaheuristic execution, benchmark interfacing, and performance
-evaluation. It also already addresses the evaluation cost that
-dominates expensive problems such as those of
-Sections~\ref{sec:case-study:scenario-chemistry}
-and~\ref{sec:case-study:scenario-microgrid}: when connected to a local
-network or to high-performance computing systems, it sends individuals
-to different machines and evaluates them simultaneously, and its
-checkpointing keeps already-evaluated individuals so that a run
-tolerates simulation failures~\citep{patrausanu2024frameworks}. Planned
-work adds a load-balancing job scheduler to distribute these
-evaluations across cores and machines more
-efficiently~\citep{patrausanu2024frameworks}. Population-based search
-suits this mapping well, since the individuals of one generation can be
-evaluated independently, and a Q-bit population is no exception: each
-observed solution is evaluated like any classical individual. Within
-FADSE, the ongoing developments target two classes of
-algorithm: multi-objective QIEA variants incorporating adaptive
-quantum-inspired operators -- including the choice of the rotation
-gate's reference solution, which Section~\ref{sec:critical-analysis}
-found under-specified in most surveyed methods -- and resource-efficient hybrid QIEA--memetic
-architectures, in which a Q-bit population is coupled with local
-refinement of promising individuals. Running both on one platform,
-against the same benchmarks and indicators -- including the rugged,
-discrete Thomae-like functions of \citet{patrausanu2026thomae} alongside
-standard suites -- is intended to supply the cross-method comparisons
-this survey found missing, and a natural host for the first
-multi-objective QIEA applied to a quantum-computing problem domain
-such as the circuit-optimization task of
-Section~\ref{sec:case-study}.
+field lacks. Mature, open MOEA frameworks already exist.
+\citet{patrausanu2024frameworks} review five of them -- PlatEMO,
+pymoo, jMetal, Evolver, and FADSE -- comparing their algorithm and
+problem libraries, quality indicators, parallelization, and
+extensibility, and argue for common platforms on which implementations
+are public and comparisons share a basis. PlatEMO (MATLAB) offers the
+largest library of algorithms, test problems and indicators together
+with a graphical interface; pymoo (Python) and jMetal (Java, with the
+Python port jMetalPy) are widely used, scriptable libraries that make
+new algorithms easy to add. None of these frameworks lacks anything a
+QIEA needs: a Q-bit population, an observation step and a rotation-gate
+update fit the same interfaces as any other variation operator. The
+benchmark of Section~\ref{sec:case-study:benchmark} illustrates this:
+its two QIEA-MOO baselines are implemented on top of pymoo and compared
+with pymoo's own NSGA-II, NSGA-III, MOEA/D and SMS-EMOA on pymoo's test
+problems. What is missing is therefore not a platform but shared,
+public QIEA-MOO implementations in any of them. Contributing such
+implementations to one of these frameworks is the most direct way to
+close the reproducibility gap of
+Section~\ref{sec:critical-analysis:cross-cutting}.
+
+Ongoing work at Lucian Blaga University of Sibiu pursues this within
+FADSE (Framework for Automatic Design Space Exploration), an
+open-source design-space-exploration platform reviewed in
+\citet{patrausanu2024frameworks}. FADSE is written in Java on top of
+jMetal, from which it takes its classical MOEAs, so a QIEA added to it
+is compared with those MOEAs inside the same code base. Its
+distinguishing feature among the five frameworks is distributed
+evaluation, which matters for expensive
+problems such as those of Sections~\ref{sec:case-study:scenario-chemistry}
+and~\ref{sec:case-study:scenario-microgrid}. The QIEA-MOO extension
+is at an early stage, and Table~\ref{tab:fadse-status} separates what
+exists from what is planned. Only the classical MOEAs, distributed evaluation and
+checkpointing are implemented and described in published work; every
+other item is a plan, has not been implemented or tested, and no result
+in this survey was produced with FADSE.
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{Status of the FADSE capabilities relevant to QIEA-MOO, as of
+    November 2026. ``Implemented'' means available in FADSE and
+    described in \citet{patrausanu2024frameworks}; ``planned'' means
+    not yet implemented.}
+  \label{tab:fadse-status}
+  \begin{tabularx}{\textwidth}{@{}p{4.2cm}p{1.9cm}X@{}}
+    \toprule
+    Capability & Status & Description \\
+    \midrule
+    Classical MOEAs & Implemented
+      & Multi-objective algorithms of the underlying jMetal library
+        (e.g.\ NSGA-II, SPEA2)~\citep{patrausanu2024frameworks}. \\
+    Distributed evaluation & Implemented
+      & Individuals are sent to machines on a local network or an HPC
+        system and evaluated simultaneously~\citep{patrausanu2024frameworks}. \\
+    Checkpointing & Implemented
+      & Already-evaluated individuals are stored, so a run survives
+        simulator failures~\citep{patrausanu2024frameworks}. \\
+    Load-balancing job scheduler & Planned
+      & Distribute evaluations across cores and machines according to
+        their load~\citep{patrausanu2024frameworks}. \\
+    Multi-objective QIEAs & Planned
+      & Q-bit population with observation and rotation-gate update,
+        combined with Pareto-based selection; first targets are
+        QMEA- and QNSGA-II-style variants as in
+        Section~\ref{sec:case-study:benchmark}. \\
+    Adaptive quantum-inspired operators & Planned
+      & Rotation angle and rotation-gate reference solution chosen
+        adaptively during the run (Section~\ref{sec:critical-analysis}
+        found the reference solution under-specified in most surveyed
+        methods). \\
+    QIEA--memetic hybrids & Planned
+      & A Q-bit population coupled with local refinement of promising
+        individuals. \\
+    Benchmark interfaces & Planned
+      & Standard suites (ZDT, DTLZ, multi-objective knapsack) and the
+        discrete Thomae-like functions of \citet{patrausanu2026thomae},
+        with HV, IGD and spacing reporting. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The planned items follow from the gaps this survey found, but they are
+proposals, not results: whether a QIEA-MOO in FADSE, or in any other
+framework, improves on classical MOEAs is exactly the question that the
+benchmark of Section~\ref{sec:case-study:benchmark} starts to answer
+and that a full evaluation would have to settle. The same QIEA
+implementations would also be a natural starting point for the first
+multi-objective QIEA applied to a quantum-computing problem domain such
+as the circuit-optimization task of Section~\ref{sec:case-study}, with
+the caveat of Section~\ref{sec:open-challenges:raised} that such an
+algorithm would still be classical.

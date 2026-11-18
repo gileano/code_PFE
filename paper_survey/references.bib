@@ -401,8 +401,8 @@
 % local search, applied to EV-charging-station siting. Recent (2026) real-world
 % QIEA-MOO application -- good Section 4/5 example of the field's current state
 % and of application-domain diversity in the taxonomy. Confirmed via web search
-% 2026-09-10; author list may be incomplete (search result showed "et al.", not
-% yet verified against the full paper).
+% 2026-09-10; all five authors verified against the open-access full text
+% 2026-11-18 (fulltext_extraction.md).
 @article{kumar2026eahqnsga2,
   title   = {Quantum-inspired {NSGA-II} for multi-objective optimization of electric vehicle charging stations},
   author  = {Kumar, Lalit and Solanki, Surendra and Jhariya, Mahendra Kumar and Shrivastava, Sonika and Gupta, Shabya},
@@ -558,6 +558,66 @@
 % (chronological; each algorithm's later theoretical/companion papers
 % are kept immediately after it)
 % =======================================================================
+
+% Benchmark of Section 7.1 (review 1 point 10, review 2 point 2), added
+% 2026-11-18. ZDT, DTLZ and pymoo verified via Crossref; Holm 1979 has no DOI
+% (JSTOR 4615733), standard citation.
+@article{zitzler2000zdt,
+  title   = {Comparison of Multiobjective Evolutionary Algorithms: Empirical Results},
+  author  = {Zitzler, Eckart and Deb, Kalyanmoy and Thiele, Lothar},
+  journal = {Evolutionary Computation},
+  volume  = {8},
+  number  = {2},
+  pages   = {173--195},
+  year    = {2000},
+  doi     = {10.1162/106365600568202},
+}
+
+@incollection{deb2005dtlz,
+  title     = {Scalable Test Problems for Evolutionary Multiobjective Optimization},
+  author    = {Deb, Kalyanmoy and Thiele, Lothar and Laumanns, Marco and Zitzler, Eckart},
+  booktitle = {Evolutionary Multiobjective Optimization},
+  editor    = {Abraham, Ajith and Jain, Lakhmi and Goldberg, Robert},
+  publisher = {Springer},
+  address   = {London},
+  pages     = {105--145},
+  year      = {2005},
+  doi       = {10.1007/1-84628-137-7_6},
+}
+
+@article{blank2020pymoo,
+  title   = {Pymoo: Multi-Objective Optimization in {Python}},
+  author  = {Blank, Julian and Deb, Kalyanmoy},
+  journal = {IEEE Access},
+  volume  = {8},
+  pages   = {89497--89509},
+  year    = {2020},
+  doi     = {10.1109/ACCESS.2020.2990567},
+}
+
+@article{holm1979,
+  title   = {A Simple Sequentially Rejective Multiple Test Procedure},
+  author  = {Holm, Sture},
+  journal = {Scandinavian Journal of Statistics},
+  volume  = {6},
+  number  = {2},
+  pages   = {65--70},
+  year    = {1979},
+}
+
+% IGD+ -- reference-point-free check in the HV sensitivity analysis
+% (Section 7.4, review 1 point 6). Verified via Crossref 2026-11-18.
+@inproceedings{ishibuchi2015igdplus,
+  title     = {Modified Distance Calculation in Generational Distance and Inverted Generational Distance},
+  author    = {Ishibuchi, Hisao and Masuda, Hiroyuki and Tanigaki, Yuki and Nojima, Yusuke},
+  booktitle = {Evolutionary Multi-Criterion Optimization (EMO 2015)},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {9019},
+  pages     = {110--125},
+  publisher = {Springer},
+  year      = {2015},
+  doi       = {10.1007/978-3-319-15892-1_8},
+}
 
 % NSGA-II -- background reference, see Section~\ref{sec:background:moea}.
 % Confirmed via web search 2026-09-10.

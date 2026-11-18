@@ -95,10 +95,15 @@ reasons
 QIEA-for-MOO is worth taking seriously as its own subfield rather than as
 a footnote to single-objective QIEA or to classical MOO.
 
-To ground the survey's more abstract taxonomy and critical-analysis
-claims in a concrete example, Section~\ref{sec:case-study} presents a
-case study built on this project's own quantum-circuit-optimization
-pipeline, which partitions a target circuit into qubit blocks, evolves a
+To test whether the limitations the survey identifies actually cost
+performance, Section~\ref{sec:case-study:benchmark} compares two
+representative QIEA-MOO designs, re-implemented from their documented
+components, with NSGA-II, NSGA-III, MOEA/D and SMS-EMOA at an equal
+evaluation budget on standard test problems. To ground the survey's
+benchmarking-methodology claims in a concrete example,
+Section~\ref{sec:case-study} also presents a case study built on this
+project's own quantum-circuit-optimization pipeline, a classical MOEA
+applied to a quantum problem rather than a QIEA, which partitions a target circuit into qubit blocks, evolves a
 cheaper per-block circuit via a pluggable multi-objective optimizer, and
 reassembles the result. This pipeline extends
 \citet{ghlib2026scalable}'s scalable, block-partitioned NSGA-II framework
@@ -194,9 +199,17 @@ marks what could not be confirmed.
 Generative AI was used in parts of this work: Claude (Anthropic),
 through the Claude Code command-line tool, assisted with the literature
 search and screening described above, with the bibliometric analysis
-of Section~\ref{sec:bibliometric}, and with developing the
-quantum-circuit-optimization pipeline of Section~\ref{sec:case-study}.
-The authors reviewed all of its output.
+of Section~\ref{sec:bibliometric} and the audit of its screening, with
+extracting the information in Tables~\ref{tab:feature-comparison-taxonomy}
+and~\ref{tab:feature-comparison-performance} from the surveyed papers,
+with developing the quantum-circuit-optimization pipeline of
+Section~\ref{sec:case-study}, and with implementing and running the
+benchmark of Section~\ref{sec:case-study:benchmark} and the
+reference-point sensitivity analysis of
+Section~\ref{sec:case-study:hypervolume}. It was also used to draft and
+revise parts of the text and to prepare the LaTeX manuscript. The
+authors reviewed and edited all of its output and take full
+responsibility for the content.
 
 \subsection{Research Questions and Contributions}
 \label{sec:introduction:contributions}
@@ -235,8 +248,10 @@ per research question, preceded by a bibliometric overview of the field:
     open problems in the field -- reproducibility gaps, weak
     benchmarking practices, and scalability claims that are rarely
     empirically stress-tested (Section~\ref{sec:critical-analysis}).
-  \item \textbf{(RQ4)} A worked case study that grounds several of these abstract claims
-    in a concrete block-partitioned quantum-circuit-optimization
+  \item \textbf{(RQ4)} A quantitative comparison of two representative
+    QIEA-MOO designs with four classical MOEAs on standard benchmarks
+    (Section~\ref{sec:case-study:benchmark}), and a benchmarking-methodology
+    case study on a block-partitioned quantum-circuit-optimization
     pipeline, itself an extension of prior published
     work~\citep{ghlib2026scalable} (Section~\ref{sec:case-study}).
 \end{itemize}
@@ -253,6 +268,7 @@ used throughout. Section~\ref{sec:feature-comparison} applies that
 taxonomy systematically across the surveyed literature.
 Section~\ref{sec:critical-analysis} discusses limitations and open
 problems, per taxonomy category and across the field as a whole.
-Section~\ref{sec:case-study} presents the illustrative case study.
+Section~\ref{sec:case-study} presents the benchmark comparison and the
+benchmarking case studies.
 Section~\ref{sec:open-challenges} synthesizes open challenges and future
 directions, and Section~\ref{sec:conclusion} concludes.

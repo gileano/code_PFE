@@ -25,6 +25,7 @@ import csv
 import datetime
 import gzip
 import json
+import os
 import math
 import re
 import time
@@ -53,6 +54,12 @@ QUERIES = {
             'OR QIEA)',
     "broad": '(("evolutionary computation" OR "evolutionary algorithm" '
              'OR "genetic algorithm") AND ("quantum computing" OR "quantum computer"))',
+    # Sensitivity check only (added 2026-11-18 for the review): the core query's
+    # phrases miss QIEAs named after their host algorithm, e.g. "quantum-inspired
+    # NSGA-II" or "quantum computing-inspired ... multi-objective". Used to estimate
+    # how many such papers the core corpus misses, never as the analysed corpus.
+    "expanded": '(("quantum-inspired" OR "quantum computing-inspired") AND ("NSGA" OR "MOEA" '
+                'OR "evolutionary" OR "genetic algorithm" OR "differential evolution"))',
 }
 
 # Local re-check of each query against the title + abstract OpenAlex actually
@@ -65,7 +72,14 @@ VERIFY = {
         r"|quantum[\s-]+(evolutionary|genetic)[\s-]+algorithm|\bQIEAs?\b", re.I)],
     "broad": [re.compile(r"evolutionary[\s-]+(computation|algorithm)|genetic[\s-]+algorithm", re.I),
               re.compile(r"quantum[\s-]+comput(ing|er)", re.I)],
+    "expanded": [re.compile(r"quantum[\s-]+(computing[\s-]+)?inspired", re.I),
+                 re.compile(r"NSGA|MOEA|evolutionary|genetic[\s-]+algorithm|differential[\s-]+evolution", re.I)],
 }
+
+# Alternative multi-objective tags, used only to test how sensitive the reported
+# multi-objective share is to the tagging rule (review 1, point 1).
+MO_LOOSE_RE = re.compile(r"multiple objectives|several objectives|conflicting objectives"
+                         r"|multi[\s-]*criteri|non[\s-]*dominated", re.I)
 
 # Broad-query papers about quantum problems (EAs applied *to* quantum computing).
 QUANTUM_PROBLEM_RE = re.compile(r"quantum circuit|ansatz|variational|QAOA|gate synthesis|circuit design"
@@ -138,16 +152,26 @@ def _trim(work):
 def fetch(name):
     query = QUERIES[name]
     flt = f"title_and_abstract.search:{query},publication_year:{YEAR_MIN}-{YEAR_MAX}"
-    records, cursor = [], "*"
-    while cursor:
-        r = requests.get(API, params={"filter": flt, "per-page": 200, "cursor": cursor}, timeout=60)
+    # Since late 2026 OpenAlex requires a (free) API key for cursor paging; without
+    # one, fall back to page-number paging, which covers up to 10,000 results.
+    api_key = os.environ.get("OPENALEX_API_KEY")
+    records, cursor, page_no = [], "*", 1
+    while True:
+        params = {"filter": flt, "per-page": 200}
+        if api_key:
+            params.update(cursor=cursor, api_key=api_key)
+        else:
+            params["page"] = page_no
+        r = requests.get(API, params=params, timeout=60)
         r.raise_for_status()
         page = r.json()
         if not page["results"]:
             break
         records += [_trim(w) for w in page["results"]]
-        cursor = page["meta"].get("next_cursor")
-        time.sleep(0.2)
+        cursor, page_no = page["meta"].get("next_cursor"), page_no + 1
+        if api_key and not cursor:
+            break
+        time.sleep(1.0)
     payload = {"query": query, "filter": flt,
                "retrieved": datetime.date.today().isoformat(), "records": records}
     DATA_DIR.mkdir(exist_ok=True)
@@ -471,6 +495,24 @@ def main():
 
     years = [r["year"] for r in core]
     core_ids = {r["id"] for r in core}
+
+    # Robustness of the multi-objective share (tagging rule; missing abstracts;
+    # papers the core query's phrases cannot match).
+    with_abs = [r for r in core if r["abstract"].strip()]
+    core_titles = {_norm_title(r["title"]) for r in core}
+    extra = [r for r in cleaned["expanded"] if r["id"] not in core_ids
+             and _norm_title(r["title"]) not in core_titles]
+    union = core + extra
+    mo_robustness = {
+        "paper_rule": [sum(r["multi_objective"] for r in core), len(core)],
+        "title_or_keywords_only": [sum(bool(MO_RE.search(" ".join([r["title"]] + r["keywords"])))
+                                       for r in core), len(core)],
+        "loose_rule": [sum(r["multi_objective"] or bool(MO_LOOSE_RE.search(r["title"] + " " + r["abstract"]))
+                           for r in core), len(core)],
+        "records_with_abstract_only": [sum(r["multi_objective"] for r in with_abs), len(with_abs)],
+        "expanded_query_new_records": [sum(r["multi_objective"] for r in extra), len(extra)],
+        "core_plus_expanded": [sum(r["multi_objective"] for r in union), len(union)],
+    }
     broad_periods = {}
     for a, b in BROAD_PERIODS:
         sel = [r for r in broad if a <= r["year"] <= b]
@@ -486,6 +528,7 @@ def main():
         "core_total": len(core),
         "core_multi_objective": sum(r["multi_objective"] for r in core),
         "broad_total": len(broad),
+        "mo_robustness": mo_robustness,
         "core_first_year": min(years),
         "core_per_year": dict(sorted(collections.Counter(years).items())),
         "core_mo_per_year": dict(sorted(collections.Counter(r["year"] for r in core if r["multi_objective"]).items())),

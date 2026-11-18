@@ -1,0 +1,1441 @@
+[   1/1440]      49s     49.4s  dtlz1__SMS-EMOA__s02.npz
+[   2/1440]      49s     49.4s  dtlz1__SMS-EMOA__s05.npz
+[   3/1440]      50s     49.8s  dtlz1__SMS-EMOA__s03.npz
+[   4/1440]      51s     51.4s  dtlz1__SMS-EMOA__s04.npz
+[   5/1440]      52s     51.6s  dtlz1__SMS-EMOA__s01.npz
+[   6/1440]      53s     52.9s  dtlz1__SMS-EMOA__s00.npz
+[   7/1440]     100s     50.2s  dtlz1__SMS-EMOA__s07.npz
+[   8/1440]     100s     50.5s  dtlz1__SMS-EMOA__s06.npz
+[   9/1440]     100s     50.2s  dtlz1__SMS-EMOA__s08.npz
+[  10/1440]     102s     50.9s  dtlz1__SMS-EMOA__s09.npz
+[  11/1440]     103s     51.2s  dtlz1__SMS-EMOA__s10.npz
+[  12/1440]     107s     54.0s  dtlz1__SMS-EMOA__s11.npz
+[  13/1440]     150s     50.3s  dtlz1__SMS-EMOA__s12.npz
+[  14/1440]     151s     50.8s  dtlz1__SMS-EMOA__s14.npz
+[  15/1440]     151s     51.0s  dtlz1__SMS-EMOA__s13.npz
+[  16/1440]     153s     51.0s  dtlz1__SMS-EMOA__s15.npz
+[  17/1440]     154s     51.6s  dtlz1__SMS-EMOA__s16.npz
+[  18/1440]     160s     52.6s  dtlz1__SMS-EMOA__s17.npz
+[  19/1440]     199s     49.0s  dtlz1__SMS-EMOA__s18.npz
+[  20/1440]     200s     48.9s  dtlz1__SMS-EMOA__s20.npz
+[  21/1440]     200s     49.1s  dtlz1__SMS-EMOA__s19.npz
+[  22/1440]     202s     49.1s  dtlz1__SMS-EMOA__s21.npz
+[  23/1440]     203s     48.9s  dtlz1__SMS-EMOA__s22.npz
+[  24/1440]     210s     50.8s  dtlz1__SMS-EMOA__s23.npz
+[  25/1440]     248s     49.0s  dtlz1__SMS-EMOA__s24.npz
+[  26/1440]     249s     48.7s  dtlz1__SMS-EMOA__s25.npz
+[  27/1440]     249s     49.1s  dtlz1__SMS-EMOA__s26.npz
+[  28/1440]     252s     49.3s  dtlz1__SMS-EMOA__s27.npz
+[  29/1440]     253s     49.3s  dtlz1__SMS-EMOA__s28.npz
+[  30/1440]     262s     51.1s  dtlz1__SMS-EMOA__s29.npz
+[  31/1440]     301s     53.3s  dtlz2__SMS-EMOA__s00.npz
+[  32/1440]     302s     53.5s  dtlz2__SMS-EMOA__s01.npz
+[  33/1440]     303s     53.6s  dtlz2__SMS-EMOA__s02.npz
+[  34/1440]     306s     54.1s  dtlz2__SMS-EMOA__s03.npz
+[  35/1440]     307s     54.0s  dtlz2__SMS-EMOA__s04.npz
+[  36/1440]     319s     57.7s  dtlz2__SMS-EMOA__s05.npz
+[  37/1440]     354s     52.7s  dtlz2__SMS-EMOA__s06.npz
+[  38/1440]     355s     53.1s  dtlz2__SMS-EMOA__s07.npz
+[  39/1440]     356s     53.3s  dtlz2__SMS-EMOA__s08.npz
+[  40/1440]     359s     53.6s  dtlz2__SMS-EMOA__s09.npz
+[  41/1440]     360s     53.8s  dtlz2__SMS-EMOA__s10.npz
+[  42/1440]     375s     55.8s  dtlz2__SMS-EMOA__s11.npz
+[  43/1440]     407s     53.0s  dtlz2__SMS-EMOA__s12.npz
+[  44/1440]     408s     52.7s  dtlz2__SMS-EMOA__s13.npz
+[  45/1440]     409s     52.7s  dtlz2__SMS-EMOA__s14.npz
+[  46/1440]     412s     52.7s  dtlz2__SMS-EMOA__s15.npz
+[  47/1440]     413s     52.3s  dtlz2__SMS-EMOA__s16.npz
+[  48/1440]     429s     54.3s  dtlz2__SMS-EMOA__s17.npz
+[  49/1440]     458s     51.3s  dtlz2__SMS-EMOA__s18.npz
+[  50/1440]     459s     51.3s  dtlz2__SMS-EMOA__s19.npz
+[  51/1440]     460s     51.7s  dtlz2__SMS-EMOA__s20.npz
+[  52/1440]     464s     52.0s  dtlz2__SMS-EMOA__s21.npz
+[  53/1440]     464s     51.6s  dtlz2__SMS-EMOA__s22.npz
+[  54/1440]     482s     52.8s  dtlz2__SMS-EMOA__s23.npz
+[  55/1440]     509s     50.9s  dtlz2__SMS-EMOA__s24.npz
+[  56/1440]     510s     51.1s  dtlz2__SMS-EMOA__s25.npz
+[  57/1440]     512s     51.5s  dtlz2__SMS-EMOA__s26.npz
+[  58/1440]     516s     51.4s  dtlz2__SMS-EMOA__s27.npz
+[  59/1440]     516s     51.5s  dtlz2__SMS-EMOA__s28.npz
+[  60/1440]     530s     21.0s  dtlz1__MOEAD__s00.npz
+[  61/1440]     531s     21.1s  dtlz1__MOEAD__s01.npz
+[  62/1440]     533s     21.1s  dtlz1__MOEAD__s02.npz
+[  63/1440]     535s     53.1s  dtlz2__SMS-EMOA__s29.npz
+[  64/1440]     537s     21.5s  dtlz1__MOEAD__s03.npz
+[  65/1440]     537s     21.6s  dtlz1__MOEAD__s04.npz
+[  66/1440]     552s     21.3s  dtlz1__MOEAD__s05.npz
+[  67/1440]     553s     21.3s  dtlz1__MOEAD__s06.npz
+[  68/1440]     554s     21.2s  dtlz1__MOEAD__s07.npz
+[  69/1440]     557s     21.9s  dtlz1__MOEAD__s08.npz
+[  70/1440]     558s     21.1s  dtlz1__MOEAD__s09.npz
+[  71/1440]     558s     21.0s  dtlz1__MOEAD__s10.npz
+[  72/1440]     572s     20.5s  dtlz1__MOEAD__s11.npz
+[  73/1440]     573s     20.6s  dtlz1__MOEAD__s12.npz
+[  74/1440]     575s     20.6s  dtlz1__MOEAD__s13.npz
+[  75/1440]     579s     21.4s  dtlz1__MOEAD__s14.npz
+[  76/1440]     579s     20.9s  dtlz1__MOEAD__s15.npz
+[  77/1440]     579s     20.7s  dtlz1__MOEAD__s16.npz
+[  78/1440]     593s     20.9s  dtlz1__MOEAD__s17.npz
+[  79/1440]     594s     21.0s  dtlz1__MOEAD__s18.npz
+[  80/1440]     596s     21.1s  dtlz1__MOEAD__s19.npz
+[  81/1440]     601s     21.6s  dtlz1__MOEAD__s21.npz
+[  82/1440]     601s     21.5s  dtlz1__MOEAD__s22.npz
+[  83/1440]     601s     22.2s  dtlz1__MOEAD__s20.npz
+[  84/1440]     615s     21.8s  dtlz1__MOEAD__s23.npz
+[  85/1440]     616s     21.7s  dtlz1__MOEAD__s24.npz
+[  86/1440]     618s     21.9s  dtlz1__MOEAD__s25.npz
+[  87/1440]     622s     21.8s  dtlz1__MOEAD__s26.npz
+[  88/1440]     622s     21.8s  dtlz1__MOEAD__s27.npz
+[  89/1440]     623s     22.6s  dtlz1__MOEAD__s28.npz
+[  90/1440]     636s     21.4s  dtlz1__MOEAD__s29.npz
+[  91/1440]     638s     22.2s  dtlz2__MOEAD__s00.npz
+[  92/1440]     640s     22.0s  dtlz2__MOEAD__s01.npz
+[  93/1440]     644s     21.7s  dtlz2__MOEAD__s03.npz
+[  94/1440]     644s     21.8s  dtlz2__MOEAD__s02.npz
+[  95/1440]     646s     22.3s  dtlz2__MOEAD__s04.npz
+[  96/1440]     657s     21.4s  dtlz2__MOEAD__s05.npz
+[  97/1440]     660s     21.4s  dtlz2__MOEAD__s06.npz
+[  98/1440]     661s     21.4s  dtlz2__MOEAD__s07.npz
+[  99/1440]     666s     21.4s  dtlz2__MOEAD__s08.npz
+[ 100/1440]     666s     21.5s  dtlz2__MOEAD__s09.npz
+[ 101/1440]     668s     22.0s  dtlz2__MOEAD__s10.npz
+[ 102/1440]     679s     22.0s  dtlz2__MOEAD__s11.npz
+[ 103/1440]     682s     22.1s  dtlz2__MOEAD__s12.npz
+[ 104/1440]     683s     22.1s  dtlz2__MOEAD__s13.npz
+[ 105/1440]     688s     22.3s  dtlz2__MOEAD__s14.npz
+[ 106/1440]     688s     22.3s  dtlz2__MOEAD__s15.npz
+[ 107/1440]     691s     23.1s  dtlz2__MOEAD__s16.npz
+[ 108/1440]     701s     21.7s  dtlz2__MOEAD__s17.npz
+[ 109/1440]     703s     21.9s  dtlz2__MOEAD__s18.npz
+[ 110/1440]     705s     22.0s  dtlz2__MOEAD__s19.npz
+[ 111/1440]     710s     22.0s  dtlz2__MOEAD__s20.npz
+[ 112/1440]     710s     22.4s  dtlz2__MOEAD__s21.npz
+[ 113/1440]     713s     22.5s  dtlz2__MOEAD__s22.npz
+[ 114/1440]     723s     21.6s  dtlz2__MOEAD__s23.npz
+[ 115/1440]     725s     21.6s  dtlz2__MOEAD__s24.npz
+[ 116/1440]     727s     21.7s  dtlz2__MOEAD__s25.npz
+[ 117/1440]     731s     21.4s  dtlz2__MOEAD__s26.npz
+[ 118/1440]     733s     22.2s  dtlz2__MOEAD__s27.npz
+[ 119/1440]     736s     22.2s  dtlz2__MOEAD__s28.npz
+[ 120/1440]     744s     21.5s  dtlz2__MOEAD__s29.npz
+[ 121/1440]     754s     29.4s  zdt1__SMS-EMOA__s00.npz
+[ 122/1440]     756s     29.3s  zdt1__SMS-EMOA__s01.npz
+[ 123/1440]     761s     29.4s  zdt1__SMS-EMOA__s02.npz
+[ 124/1440]     763s     30.2s  zdt1__SMS-EMOA__s03.npz
+[ 125/1440]     766s     30.1s  zdt1__SMS-EMOA__s04.npz
+[ 126/1440]     773s     29.3s  zdt1__SMS-EMOA__s05.npz
+[ 127/1440]     784s     29.4s  zdt1__SMS-EMOA__s06.npz
+[ 128/1440]     786s     29.4s  zdt1__SMS-EMOA__s07.npz
+[ 129/1440]     790s     29.6s  zdt1__SMS-EMOA__s08.npz
+[ 130/1440]     793s     30.6s  zdt1__SMS-EMOA__s09.npz
+[ 131/1440]     796s     30.4s  zdt1__SMS-EMOA__s10.npz
+[ 132/1440]     803s     29.4s  zdt1__SMS-EMOA__s11.npz
+[ 133/1440]     813s     29.3s  zdt1__SMS-EMOA__s12.npz
+[ 134/1440]     815s     29.4s  zdt1__SMS-EMOA__s13.npz
+[ 135/1440]     820s     29.4s  zdt1__SMS-EMOA__s14.npz
+[ 136/1440]     824s     30.3s  zdt1__SMS-EMOA__s15.npz
+[ 137/1440]     826s     30.3s  zdt1__SMS-EMOA__s16.npz
+[ 138/1440]     832s     29.3s  zdt1__SMS-EMOA__s17.npz
+[ 139/1440]     843s     29.7s  zdt1__SMS-EMOA__s18.npz
+[ 140/1440]     845s     29.5s  zdt1__SMS-EMOA__s19.npz
+[ 141/1440]     849s     29.5s  zdt1__SMS-EMOA__s20.npz
+[ 142/1440]     854s     30.6s  zdt1__SMS-EMOA__s21.npz
+[ 143/1440]     857s     30.4s  zdt1__SMS-EMOA__s22.npz
+[ 144/1440]     862s     29.4s  zdt1__SMS-EMOA__s23.npz
+[ 145/1440]     873s     29.9s  zdt1__SMS-EMOA__s24.npz
+[ 146/1440]     875s     30.0s  zdt1__SMS-EMOA__s25.npz
+[ 147/1440]     879s     30.3s  zdt1__SMS-EMOA__s26.npz
+[ 148/1440]     886s     31.6s  zdt1__SMS-EMOA__s27.npz
+[ 149/1440]     889s     32.4s  zdt1__SMS-EMOA__s28.npz
+[ 150/1440]     893s     31.1s  zdt1__SMS-EMOA__s29.npz
+[ 151/1440]     906s     33.3s  zdt2__SMS-EMOA__s00.npz
+[ 152/1440]     907s     32.7s  zdt2__SMS-EMOA__s01.npz
+[ 153/1440]     912s     32.6s  zdt2__SMS-EMOA__s02.npz
+[ 154/1440]     919s     32.7s  zdt2__SMS-EMOA__s03.npz
+[ 155/1440]     922s     33.1s  zdt2__SMS-EMOA__s04.npz
+[ 156/1440]     924s     31.8s  zdt2__SMS-EMOA__s05.npz
+[ 157/1440]     937s     31.0s  zdt2__SMS-EMOA__s06.npz
+[ 158/1440]     938s     30.5s  zdt2__SMS-EMOA__s07.npz
+[ 159/1440]     943s     30.5s  zdt2__SMS-EMOA__s08.npz
+[ 160/1440]     950s     31.4s  zdt2__SMS-EMOA__s09.npz
+[ 161/1440]     954s     31.7s  zdt2__SMS-EMOA__s10.npz
+[ 162/1440]     955s     30.3s  zdt2__SMS-EMOA__s11.npz
+[ 163/1440]     967s     30.0s  zdt2__SMS-EMOA__s12.npz
+[ 164/1440]     969s     30.7s  zdt2__SMS-EMOA__s13.npz
+[ 165/1440]     973s     30.6s  zdt2__SMS-EMOA__s14.npz
+[ 166/1440]     981s     30.3s  zdt2__SMS-EMOA__s15.npz
+[ 167/1440]     984s     29.5s  zdt2__SMS-EMOA__s17.npz
+[ 168/1440]     985s     30.6s  zdt2__SMS-EMOA__s16.npz
+[ 169/1440]     997s     30.1s  zdt2__SMS-EMOA__s18.npz
+[ 170/1440]     999s     30.0s  zdt2__SMS-EMOA__s19.npz
+[ 171/1440]    1004s     30.4s  zdt2__SMS-EMOA__s20.npz
+[ 172/1440]    1011s     30.5s  zdt2__SMS-EMOA__s21.npz
+[ 173/1440]    1014s     30.1s  zdt2__SMS-EMOA__s22.npz
+[ 174/1440]    1016s     31.7s  zdt2__SMS-EMOA__s23.npz
+[ 175/1440]    1027s     30.0s  zdt2__SMS-EMOA__s24.npz
+[ 176/1440]    1029s     30.3s  zdt2__SMS-EMOA__s25.npz
+[ 177/1440]    1034s     30.4s  zdt2__SMS-EMOA__s26.npz
+[ 178/1440]    1041s     30.3s  zdt2__SMS-EMOA__s27.npz
+[ 179/1440]    1044s     29.9s  zdt2__SMS-EMOA__s28.npz
+[ 180/1440]    1048s     31.4s  zdt2__SMS-EMOA__s29.npz
+[ 181/1440]    1057s     29.7s  zdt3__SMS-EMOA__s00.npz
+[ 182/1440]    1059s     30.0s  zdt3__SMS-EMOA__s01.npz
+[ 183/1440]    1064s     30.1s  zdt3__SMS-EMOA__s02.npz
+[ 184/1440]    1071s     30.0s  zdt3__SMS-EMOA__s03.npz
+[ 185/1440]    1074s     29.9s  zdt3__SMS-EMOA__s04.npz
+[ 186/1440]    1078s     30.8s  zdt3__SMS-EMOA__s05.npz
+[ 187/1440]    1086s     29.6s  zdt3__SMS-EMOA__s06.npz
+[ 188/1440]    1089s     29.7s  zdt3__SMS-EMOA__s07.npz
+[ 189/1440]    1094s     29.6s  zdt3__SMS-EMOA__s08.npz
+[ 190/1440]    1101s     29.7s  zdt3__SMS-EMOA__s09.npz
+[ 191/1440]    1104s     29.4s  zdt3__SMS-EMOA__s10.npz
+[ 192/1440]    1109s     30.6s  zdt3__SMS-EMOA__s11.npz
+[ 193/1440]    1116s     29.7s  zdt3__SMS-EMOA__s12.npz
+[ 194/1440]    1118s     29.7s  zdt3__SMS-EMOA__s13.npz
+[ 195/1440]    1124s     29.8s  zdt3__SMS-EMOA__s14.npz
+[ 196/1440]    1131s     30.0s  zdt3__SMS-EMOA__s15.npz
+[ 197/1440]    1133s     29.6s  zdt3__SMS-EMOA__s16.npz
+[ 198/1440]    1140s     30.9s  zdt3__SMS-EMOA__s17.npz
+[ 199/1440]    1147s     30.5s  zdt3__SMS-EMOA__s18.npz
+[ 200/1440]    1149s     30.3s  zdt3__SMS-EMOA__s19.npz
+[ 201/1440]    1154s     30.6s  zdt3__SMS-EMOA__s20.npz
+[ 202/1440]    1162s     31.3s  zdt3__SMS-EMOA__s21.npz
+[ 203/1440]    1164s     31.0s  zdt3__SMS-EMOA__s22.npz
+[ 204/1440]    1172s     32.5s  zdt3__SMS-EMOA__s23.npz
+[ 205/1440]    1178s     31.2s  zdt3__SMS-EMOA__s24.npz
+[ 206/1440]    1180s     31.0s  zdt3__SMS-EMOA__s25.npz
+[ 207/1440]    1185s     31.2s  zdt3__SMS-EMOA__s26.npz
+[ 208/1440]    1193s     30.8s  zdt3__SMS-EMOA__s27.npz
+[ 209/1440]    1195s     30.5s  zdt3__SMS-EMOA__s28.npz
+[ 210/1440]    1204s     32.0s  zdt3__SMS-EMOA__s29.npz
+[ 211/1440]    1209s     31.5s  zdt4__SMS-EMOA__s00.npz
+[ 212/1440]    1211s     31.5s  zdt4__SMS-EMOA__s01.npz
+[ 213/1440]    1217s     31.3s  zdt4__SMS-EMOA__s02.npz
+[ 214/1440]    1225s     31.6s  zdt4__SMS-EMOA__s03.npz
+[ 215/1440]    1226s     31.6s  zdt4__SMS-EMOA__s04.npz
+[ 216/1440]    1237s     32.8s  zdt4__SMS-EMOA__s05.npz
+[ 217/1440]    1240s     31.0s  zdt4__SMS-EMOA__s06.npz
+[ 218/1440]    1242s     31.0s  zdt4__SMS-EMOA__s07.npz
+[ 219/1440]    1248s     31.6s  zdt4__SMS-EMOA__s08.npz
+[ 220/1440]    1256s     31.4s  zdt4__SMS-EMOA__s09.npz
+[ 221/1440]    1257s     31.0s  zdt4__SMS-EMOA__s10.npz
+[ 222/1440]    1270s     32.9s  zdt4__SMS-EMOA__s11.npz
+[ 223/1440]    1271s     30.9s  zdt4__SMS-EMOA__s12.npz
+[ 224/1440]    1273s     31.1s  zdt4__SMS-EMOA__s13.npz
+[ 225/1440]    1279s     30.8s  zdt4__SMS-EMOA__s14.npz
+[ 226/1440]    1287s     31.0s  zdt4__SMS-EMOA__s15.npz
+[ 227/1440]    1288s     30.4s  zdt4__SMS-EMOA__s16.npz
+[ 228/1440]    1302s     30.7s  zdt4__SMS-EMOA__s18.npz
+[ 229/1440]    1303s     32.5s  zdt4__SMS-EMOA__s17.npz
+[ 230/1440]    1304s     30.9s  zdt4__SMS-EMOA__s19.npz
+[ 231/1440]    1310s     31.1s  zdt4__SMS-EMOA__s20.npz
+[ 232/1440]    1318s     30.7s  zdt4__SMS-EMOA__s21.npz
+[ 233/1440]    1318s     30.3s  zdt4__SMS-EMOA__s22.npz
+[ 234/1440]    1333s     30.6s  zdt4__SMS-EMOA__s23.npz
+[ 235/1440]    1335s     30.9s  zdt4__SMS-EMOA__s25.npz
+[ 236/1440]    1335s     32.7s  zdt4__SMS-EMOA__s24.npz
+[ 237/1440]    1341s     30.7s  zdt4__SMS-EMOA__s26.npz
+[ 238/1440]    1349s     30.7s  zdt4__SMS-EMOA__s28.npz
+[ 239/1440]    1349s     30.9s  zdt4__SMS-EMOA__s27.npz
+[ 240/1440]    1363s     30.6s  zdt4__SMS-EMOA__s29.npz
+[ 241/1440]    1365s     30.2s  zdt6__SMS-EMOA__s00.npz
+[ 242/1440]    1367s     31.4s  zdt6__SMS-EMOA__s01.npz
+[ 243/1440]    1371s     30.1s  zdt6__SMS-EMOA__s02.npz
+[ 244/1440]    1379s     30.2s  zdt6__SMS-EMOA__s03.npz
+[ 245/1440]    1379s     30.5s  zdt6__SMS-EMOA__s04.npz
+[ 246/1440]    1393s     30.0s  zdt6__SMS-EMOA__s05.npz
+[ 247/1440]    1395s     30.1s  zdt6__SMS-EMOA__s06.npz
+[ 248/1440]    1398s     31.0s  zdt6__SMS-EMOA__s07.npz
+[ 249/1440]    1401s     29.9s  zdt6__SMS-EMOA__s08.npz
+[ 250/1440]    1408s     29.4s  zdt6__SMS-EMOA__s09.npz
+[ 251/1440]    1409s     29.7s  zdt6__SMS-EMOA__s10.npz
+[ 252/1440]    1423s     29.5s  zdt6__SMS-EMOA__s11.npz
+[ 253/1440]    1425s     29.8s  zdt6__SMS-EMOA__s12.npz
+[ 254/1440]    1429s     30.9s  zdt6__SMS-EMOA__s13.npz
+[ 255/1440]    1431s     30.0s  zdt6__SMS-EMOA__s14.npz
+[ 256/1440]    1438s     30.0s  zdt6__SMS-EMOA__s15.npz
+[ 257/1440]    1439s     30.4s  zdt6__SMS-EMOA__s16.npz
+[ 258/1440]    1453s     30.5s  zdt6__SMS-EMOA__s17.npz
+[ 259/1440]    1456s     30.5s  zdt6__SMS-EMOA__s18.npz
+[ 260/1440]    1460s     31.1s  zdt6__SMS-EMOA__s19.npz
+[ 261/1440]    1461s     30.2s  zdt6__SMS-EMOA__s20.npz
+[ 262/1440]    1468s     29.8s  zdt6__SMS-EMOA__s21.npz
+[ 263/1440]    1470s     30.1s  zdt6__SMS-EMOA__s22.npz
+[ 264/1440]    1484s     30.4s  zdt6__SMS-EMOA__s23.npz
+[ 265/1440]    1485s     29.9s  zdt6__SMS-EMOA__s24.npz
+[ 266/1440]    1491s     30.9s  zdt6__SMS-EMOA__s25.npz
+[ 267/1440]    1491s     30.0s  zdt6__SMS-EMOA__s26.npz
+[ 268/1440]    1498s     29.9s  zdt6__SMS-EMOA__s27.npz
+[ 269/1440]    1500s     30.2s  zdt6__SMS-EMOA__s28.npz
+[ 270/1440]    1513s     27.5s  knapsack__SMS-EMOA__s00.npz
+[ 271/1440]    1514s     30.5s  zdt6__SMS-EMOA__s29.npz
+[ 272/1440]    1519s     28.0s  knapsack__SMS-EMOA__s02.npz
+[ 273/1440]    1520s     28.9s  knapsack__SMS-EMOA__s01.npz
+[ 274/1440]    1526s     28.2s  knapsack__SMS-EMOA__s03.npz
+[ 275/1440]    1529s     28.7s  knapsack__SMS-EMOA__s04.npz
+[ 276/1440]    1541s     28.3s  knapsack__SMS-EMOA__s05.npz
+[ 277/1440]    1543s     28.5s  knapsack__SMS-EMOA__s06.npz
+[ 278/1440]    1548s     29.3s  knapsack__SMS-EMOA__s07.npz
+[ 279/1440]    1549s     29.6s  knapsack__SMS-EMOA__s08.npz
+[ 280/1440]    1554s     28.2s  knapsack__SMS-EMOA__s09.npz
+[ 281/1440]    1557s     28.6s  knapsack__SMS-EMOA__s10.npz
+[ 282/1440]    1570s     28.5s  knapsack__SMS-EMOA__s11.npz
+[ 283/1440]    1571s     28.7s  knapsack__SMS-EMOA__s12.npz
+[ 284/1440]    1577s     28.5s  knapsack__SMS-EMOA__s13.npz
+[ 285/1440]    1579s     30.0s  knapsack__SMS-EMOA__s14.npz
+[ 286/1440]    1583s     28.6s  knapsack__SMS-EMOA__s15.npz
+[ 287/1440]    1586s     29.1s  knapsack__SMS-EMOA__s16.npz
+[ 288/1440]    1598s     28.5s  knapsack__SMS-EMOA__s17.npz
+[ 289/1440]    1600s     28.5s  knapsack__SMS-EMOA__s18.npz
+[ 290/1440]    1606s     28.9s  knapsack__SMS-EMOA__s19.npz
+[ 291/1440]    1609s     30.2s  knapsack__SMS-EMOA__s20.npz
+[ 292/1440]    1611s     28.3s  knapsack__SMS-EMOA__s21.npz
+[ 293/1440]    1615s     28.4s  knapsack__SMS-EMOA__s22.npz
+[ 294/1440]    1626s     28.1s  knapsack__SMS-EMOA__s23.npz
+[ 295/1440]    1629s     29.0s  knapsack__SMS-EMOA__s24.npz
+[ 296/1440]    1634s     28.5s  knapsack__SMS-EMOA__s25.npz
+[ 297/1440]    1639s     29.7s  knapsack__SMS-EMOA__s26.npz
+[ 298/1440]    1639s     28.2s  knapsack__SMS-EMOA__s27.npz
+[ 299/1440]    1641s     12.4s  zdt1__MOEAD__s00.npz
+[ 300/1440]    1643s     28.4s  knapsack__SMS-EMOA__s28.npz
+[ 301/1440]    1647s     12.3s  zdt1__MOEAD__s01.npz
+[ 302/1440]    1651s     11.9s  zdt1__MOEAD__s03.npz
+[ 303/1440]    1652s     12.5s  zdt1__MOEAD__s02.npz
+[ 304/1440]    1653s     12.2s  zdt1__MOEAD__s04.npz
+[ 305/1440]    1655s     28.4s  knapsack__SMS-EMOA__s29.npz
+[ 306/1440]    1655s     12.2s  zdt1__MOEAD__s05.npz
+[ 307/1440]    1659s     12.1s  zdt1__MOEAD__s06.npz
+[ 308/1440]    1663s     11.9s  zdt1__MOEAD__s07.npz
+[ 309/1440]    1664s     12.4s  zdt1__MOEAD__s08.npz
+[ 310/1440]    1665s     12.0s  zdt1__MOEAD__s09.npz
+[ 311/1440]    1667s     12.3s  zdt1__MOEAD__s10.npz
+[ 312/1440]    1667s     12.1s  zdt1__MOEAD__s11.npz
+[ 313/1440]    1671s     12.1s  zdt1__MOEAD__s12.npz
+[ 314/1440]    1675s     11.9s  zdt1__MOEAD__s13.npz
+[ 315/1440]    1677s     12.5s  zdt1__MOEAD__s14.npz
+[ 316/1440]    1677s     12.0s  zdt1__MOEAD__s15.npz
+[ 317/1440]    1679s     12.0s  zdt1__MOEAD__s16.npz
+[ 318/1440]    1679s     12.1s  zdt1__MOEAD__s17.npz
+[ 319/1440]    1683s     12.1s  zdt1__MOEAD__s18.npz
+[ 320/1440]    1687s     11.9s  zdt1__MOEAD__s19.npz
+[ 321/1440]    1689s     12.4s  zdt1__MOEAD__s20.npz
+[ 322/1440]    1689s     12.1s  zdt1__MOEAD__s21.npz
+[ 323/1440]    1691s     12.0s  zdt1__MOEAD__s22.npz
+[ 324/1440]    1691s     12.1s  zdt1__MOEAD__s23.npz
+[ 325/1440]    1695s     12.1s  zdt1__MOEAD__s24.npz
+[ 326/1440]    1699s     11.9s  zdt1__MOEAD__s25.npz
+[ 327/1440]    1701s     12.0s  zdt1__MOEAD__s27.npz
+[ 328/1440]    1701s     12.5s  zdt1__MOEAD__s26.npz
+[ 329/1440]    1703s     12.0s  zdt1__MOEAD__s28.npz
+[ 330/1440]    1704s     12.1s  zdt1__MOEAD__s29.npz
+[ 331/1440]    1707s     12.1s  zdt2__MOEAD__s00.npz
+[ 332/1440]    1711s     11.9s  zdt2__MOEAD__s01.npz
+[ 333/1440]    1713s     11.9s  zdt2__MOEAD__s02.npz
+[ 334/1440]    1714s     12.4s  zdt2__MOEAD__s03.npz
+[ 335/1440]    1715s     12.0s  zdt2__MOEAD__s04.npz
+[ 336/1440]    1716s     12.1s  zdt2__MOEAD__s05.npz
+[ 337/1440]    1719s     12.0s  zdt2__MOEAD__s06.npz
+[ 338/1440]    1723s     11.9s  zdt2__MOEAD__s07.npz
+[ 339/1440]    1725s     11.9s  zdt2__MOEAD__s08.npz
+[ 340/1440]    1726s     12.4s  zdt2__MOEAD__s09.npz
+[ 341/1440]    1727s     12.0s  zdt2__MOEAD__s10.npz
+[ 342/1440]    1728s     12.0s  zdt2__MOEAD__s11.npz
+[ 343/1440]    1731s     12.1s  zdt2__MOEAD__s12.npz
+[ 344/1440]    1735s     12.0s  zdt2__MOEAD__s13.npz
+[ 345/1440]    1737s     12.1s  zdt2__MOEAD__s14.npz
+[ 346/1440]    1739s     12.6s  zdt2__MOEAD__s15.npz
+[ 347/1440]    1739s     12.3s  zdt2__MOEAD__s16.npz
+[ 348/1440]    1740s     12.2s  zdt2__MOEAD__s17.npz
+[ 349/1440]    1743s     12.2s  zdt2__MOEAD__s18.npz
+[ 350/1440]    1747s     11.8s  zdt2__MOEAD__s19.npz
+[ 351/1440]    1749s     12.0s  zdt2__MOEAD__s20.npz
+[ 352/1440]    1751s     12.5s  zdt2__MOEAD__s21.npz
+[ 353/1440]    1751s     12.1s  zdt2__MOEAD__s22.npz
+[ 354/1440]    1752s     12.0s  zdt2__MOEAD__s23.npz
+[ 355/1440]    1755s     12.0s  zdt2__MOEAD__s24.npz
+[ 356/1440]    1759s     11.9s  zdt2__MOEAD__s25.npz
+[ 357/1440]    1761s     12.0s  zdt2__MOEAD__s26.npz
+[ 358/1440]    1764s     12.1s  zdt2__MOEAD__s28.npz
+[ 359/1440]    1764s     12.5s  zdt2__MOEAD__s27.npz
+[ 360/1440]    1764s     12.0s  zdt2__MOEAD__s29.npz
+[ 361/1440]    1768s     12.3s  zdt3__MOEAD__s00.npz
+[ 362/1440]    1771s     12.1s  zdt3__MOEAD__s01.npz
+[ 363/1440]    1773s     12.2s  zdt3__MOEAD__s02.npz
+[ 364/1440]    1776s     12.3s  zdt3__MOEAD__s03.npz
+[ 365/1440]    1776s     12.3s  zdt3__MOEAD__s05.npz
+[ 366/1440]    1777s     12.7s  zdt3__MOEAD__s04.npz
+[ 367/1440]    1780s     12.3s  zdt3__MOEAD__s06.npz
+[ 368/1440]    1783s     12.2s  zdt3__MOEAD__s07.npz
+[ 369/1440]    1786s     12.2s  zdt3__MOEAD__s08.npz
+[ 370/1440]    1788s     12.3s  zdt3__MOEAD__s09.npz
+[ 371/1440]    1789s     12.3s  zdt3__MOEAD__s10.npz
+[ 372/1440]    1789s     12.7s  zdt3__MOEAD__s11.npz
+[ 373/1440]    1792s     12.3s  zdt3__MOEAD__s12.npz
+[ 374/1440]    1795s     12.2s  zdt3__MOEAD__s13.npz
+[ 375/1440]    1798s     12.2s  zdt3__MOEAD__s14.npz
+[ 376/1440]    1801s     12.3s  zdt3__MOEAD__s15.npz
+[ 377/1440]    1801s     12.3s  zdt3__MOEAD__s16.npz
+[ 378/1440]    1802s     12.7s  zdt3__MOEAD__s17.npz
+[ 379/1440]    1805s     12.4s  zdt3__MOEAD__s18.npz
+[ 380/1440]    1807s     12.2s  zdt3__MOEAD__s19.npz
+[ 381/1440]    1810s     12.2s  zdt3__MOEAD__s20.npz
+[ 382/1440]    1813s     12.3s  zdt3__MOEAD__s21.npz
+[ 383/1440]    1813s     12.3s  zdt3__MOEAD__s22.npz
+[ 384/1440]    1815s     12.7s  zdt3__MOEAD__s23.npz
+[ 385/1440]    1817s     12.3s  zdt3__MOEAD__s24.npz
+[ 386/1440]    1820s     12.2s  zdt3__MOEAD__s25.npz
+[ 387/1440]    1822s     12.2s  zdt3__MOEAD__s26.npz
+[ 388/1440]    1825s     12.3s  zdt3__MOEAD__s27.npz
+[ 389/1440]    1825s     12.3s  zdt3__MOEAD__s28.npz
+[ 390/1440]    1827s     12.8s  zdt3__MOEAD__s29.npz
+[ 391/1440]    1830s     13.1s  zdt4__MOEAD__s00.npz
+[ 392/1440]    1833s     13.0s  zdt4__MOEAD__s01.npz
+[ 393/1440]    1835s     13.1s  zdt4__MOEAD__s02.npz
+[ 394/1440]    1838s     13.1s  zdt4__MOEAD__s03.npz
+[ 395/1440]    1839s     13.2s  zdt4__MOEAD__s04.npz
+[ 396/1440]    1841s     13.6s  zdt4__MOEAD__s05.npz
+[ 397/1440]    1843s     13.2s  zdt4__MOEAD__s06.npz
+[ 398/1440]    1846s     13.1s  zdt4__MOEAD__s07.npz
+[ 399/1440]    1849s     13.2s  zdt4__MOEAD__s08.npz
+[ 400/1440]    1852s     13.3s  zdt4__MOEAD__s09.npz
+[ 401/1440]    1852s     13.2s  zdt4__MOEAD__s10.npz
+[ 402/1440]    1855s     13.6s  zdt4__MOEAD__s11.npz
+[ 403/1440]    1856s     13.2s  zdt4__MOEAD__s12.npz
+[ 404/1440]    1859s     13.0s  zdt4__MOEAD__s13.npz
+[ 405/1440]    1862s     13.1s  zdt4__MOEAD__s14.npz
+[ 406/1440]    1865s     13.2s  zdt4__MOEAD__s15.npz
+[ 407/1440]    1865s     13.4s  zdt4__MOEAD__s16.npz
+[ 408/1440]    1868s     13.7s  zdt4__MOEAD__s17.npz
+[ 409/1440]    1870s     13.2s  zdt4__MOEAD__s18.npz
+[ 410/1440]    1872s     13.0s  zdt4__MOEAD__s19.npz
+[ 411/1440]    1875s     13.1s  zdt4__MOEAD__s20.npz
+[ 412/1440]    1878s     13.1s  zdt4__MOEAD__s21.npz
+[ 413/1440]    1878s     13.2s  zdt4__MOEAD__s22.npz
+[ 414/1440]    1882s     13.6s  zdt4__MOEAD__s23.npz
+[ 415/1440]    1883s     13.2s  zdt4__MOEAD__s24.npz
+[ 416/1440]    1885s     13.0s  zdt4__MOEAD__s25.npz
+[ 417/1440]    1888s     13.1s  zdt4__MOEAD__s26.npz
+[ 418/1440]    1891s     13.2s  zdt4__MOEAD__s27.npz
+[ 419/1440]    1892s     13.1s  zdt4__MOEAD__s28.npz
+[ 420/1440]    1895s     12.3s  zdt6__MOEAD__s00.npz
+[ 421/1440]    1895s     13.6s  zdt4__MOEAD__s29.npz
+[ 422/1440]    1897s     12.1s  zdt6__MOEAD__s01.npz
+[ 423/1440]    1900s     12.2s  zdt6__MOEAD__s02.npz
+[ 424/1440]    1903s     12.2s  zdt6__MOEAD__s03.npz
+[ 425/1440]    1904s     12.2s  zdt6__MOEAD__s04.npz
+[ 426/1440]    1907s     12.2s  zdt6__MOEAD__s05.npz
+[ 427/1440]    1908s     12.7s  zdt6__MOEAD__s06.npz
+[ 428/1440]    1909s     12.1s  zdt6__MOEAD__s07.npz
+[ 429/1440]    1912s     12.2s  zdt6__MOEAD__s08.npz
+[ 430/1440]    1916s     12.2s  zdt6__MOEAD__s09.npz
+[ 431/1440]    1916s     12.2s  zdt6__MOEAD__s10.npz
+[ 432/1440]    1920s     12.3s  zdt6__MOEAD__s11.npz
+[ 433/1440]    1921s     12.8s  zdt6__MOEAD__s12.npz
+[ 434/1440]    1921s     12.1s  zdt6__MOEAD__s13.npz
+[ 435/1440]    1924s     12.2s  zdt6__MOEAD__s14.npz
+[ 436/1440]    1928s     12.3s  zdt6__MOEAD__s15.npz
+[ 437/1440]    1928s     12.3s  zdt6__MOEAD__s16.npz
+[ 438/1440]    1932s     12.4s  zdt6__MOEAD__s17.npz
+[ 439/1440]    1933s     12.2s  zdt6__MOEAD__s19.npz
+[ 440/1440]    1934s     12.9s  zdt6__MOEAD__s18.npz
+[ 441/1440]    1937s     12.3s  zdt6__MOEAD__s20.npz
+[ 442/1440]    1940s     12.3s  zdt6__MOEAD__s21.npz
+[ 443/1440]    1940s     12.3s  zdt6__MOEAD__s22.npz
+[ 444/1440]    1945s     12.5s  zdt6__MOEAD__s23.npz
+[ 445/1440]    1945s     12.1s  zdt6__MOEAD__s24.npz
+[ 446/1440]    1947s     12.7s  zdt6__MOEAD__s25.npz
+[ 447/1440]    1949s     12.2s  zdt6__MOEAD__s26.npz
+[ 448/1440]    1952s     12.2s  zdt6__MOEAD__s27.npz
+[ 449/1440]    1953s     12.1s  zdt6__MOEAD__s28.npz
+[ 450/1440]    1953s      7.6s  knapsack__MOEAD__s00.npz
+[ 451/1440]    1955s      8.0s  knapsack__MOEAD__s01.npz
+[ 452/1440]    1957s      7.7s  knapsack__MOEAD__s02.npz
+[ 453/1440]    1957s     12.2s  zdt6__MOEAD__s29.npz
+[ 454/1440]    1960s      7.7s  knapsack__MOEAD__s03.npz
+[ 455/1440]    1960s      7.7s  knapsack__MOEAD__s04.npz
+[ 456/1440]    1961s      7.6s  knapsack__MOEAD__s05.npz
+[ 457/1440]    1963s      8.0s  knapsack__MOEAD__s06.npz
+[ 458/1440]    1964s      7.7s  knapsack__MOEAD__s07.npz
+[ 459/1440]    1965s      7.7s  knapsack__MOEAD__s08.npz
+[ 460/1440]    1968s      7.8s  knapsack__MOEAD__s09.npz
+[ 461/1440]    1968s      7.8s  knapsack__MOEAD__s10.npz
+[ 462/1440]    1968s      7.7s  knapsack__MOEAD__s11.npz
+[ 463/1440]    1971s      8.4s  knapsack__MOEAD__s12.npz
+[ 464/1440]    1972s      7.8s  knapsack__MOEAD__s13.npz
+[ 465/1440]    1972s      7.9s  knapsack__MOEAD__s14.npz
+[ 466/1440]    1976s      7.9s  knapsack__MOEAD__s15.npz
+[ 467/1440]    1976s      8.0s  knapsack__MOEAD__s16.npz
+[ 468/1440]    1976s      7.8s  knapsack__MOEAD__s17.npz
+[ 469/1440]    1980s      8.7s  knapsack__MOEAD__s18.npz
+[ 470/1440]    1980s      7.9s  knapsack__MOEAD__s19.npz
+[ 471/1440]    1980s      8.0s  knapsack__MOEAD__s20.npz
+[ 472/1440]    1984s      7.6s  knapsack__MOEAD__s23.npz
+[ 473/1440]    1984s      7.7s  knapsack__MOEAD__s22.npz
+[ 474/1440]    1984s      8.2s  knapsack__MOEAD__s21.npz
+[ 475/1440]    1988s      7.6s  knapsack__MOEAD__s25.npz
+[ 476/1440]    1988s      7.9s  knapsack__MOEAD__s24.npz
+[ 477/1440]    1988s      7.7s  knapsack__MOEAD__s26.npz
+[ 478/1440]    1989s      1.1s  dtlz1__QMEA__s00.npz
+[ 479/1440]    1989s      1.1s  dtlz1__QMEA__s01.npz
+[ 480/1440]    1989s      1.1s  dtlz1__QMEA__s02.npz
+[ 481/1440]    1990s      1.0s  dtlz1__QMEA__s03.npz
+[ 482/1440]    1990s      1.0s  dtlz1__QMEA__s05.npz
+[ 483/1440]    1990s      1.5s  dtlz1__QMEA__s04.npz
+[ 484/1440]    1991s      1.0s  dtlz1__QMEA__s06.npz
+[ 485/1440]    1991s      1.0s  dtlz1__QMEA__s07.npz
+[ 486/1440]    1991s      7.6s  knapsack__MOEAD__s27.npz
+[ 487/1440]    1992s      7.7s  knapsack__MOEAD__s28.npz
+[ 488/1440]    1992s      1.0s  dtlz1__QMEA__s09.npz
+[ 489/1440]    1992s      1.3s  dtlz1__QMEA__s08.npz
+[ 490/1440]    1992s      8.1s  knapsack__MOEAD__s29.npz
+[ 491/1440]    1992s      1.0s  dtlz1__QMEA__s10.npz
+[ 492/1440]    1992s      1.0s  dtlz1__QMEA__s11.npz
+[ 493/1440]    1993s      1.1s  dtlz1__QMEA__s14.npz
+[ 494/1440]    1993s      1.5s  dtlz1__QMEA__s12.npz
+[ 495/1440]    1993s      1.1s  dtlz1__QMEA__s15.npz
+[ 496/1440]    1993s      1.0s  dtlz1__QMEA__s16.npz
+[ 497/1440]    1993s      1.7s  dtlz1__QMEA__s13.npz
+[ 498/1440]    1993s      1.0s  dtlz1__QMEA__s17.npz
+[ 499/1440]    1994s      1.1s  dtlz1__QMEA__s18.npz
+[ 500/1440]    1994s      1.0s  dtlz1__QMEA__s19.npz
+[ 501/1440]    1994s      1.1s  dtlz1__QMEA__s21.npz
+[ 502/1440]    1994s      1.1s  dtlz1__QMEA__s20.npz
+[ 503/1440]    1994s      1.0s  dtlz1__QMEA__s22.npz
+[ 504/1440]    1994s      1.0s  dtlz1__QMEA__s23.npz
+[ 505/1440]    1995s      1.1s  dtlz1__QMEA__s24.npz
+[ 506/1440]    1995s      1.0s  dtlz1__QMEA__s25.npz
+[ 507/1440]    1995s      1.1s  dtlz1__QMEA__s26.npz
+[ 508/1440]    1995s      1.1s  dtlz1__QMEA__s27.npz
+[ 509/1440]    1995s      1.0s  dtlz1__QMEA__s28.npz
+[ 510/1440]    1996s      1.7s  dtlz1__QMEA__s29.npz
+[ 511/1440]    1998s      2.6s  dtlz2__QMEA__s00.npz
+[ 512/1440]    1998s      2.6s  dtlz2__QMEA__s01.npz
+[ 513/1440]    1998s      2.5s  dtlz2__QMEA__s04.npz
+[ 514/1440]    1998s      2.6s  dtlz2__QMEA__s02.npz
+[ 515/1440]    1998s      2.9s  dtlz2__QMEA__s03.npz
+[ 516/1440]    1999s      2.6s  dtlz2__QMEA__s05.npz
+[ 517/1440]    2000s      2.6s  dtlz2__QMEA__s06.npz
+[ 518/1440]    2000s      2.6s  dtlz2__QMEA__s07.npz
+[ 519/1440]    2001s      2.6s  dtlz2__QMEA__s09.npz
+[ 520/1440]    2001s      2.7s  dtlz2__QMEA__s08.npz
+[ 521/1440]    2001s      2.9s  dtlz2__QMEA__s10.npz
+[ 522/1440]    2001s      2.6s  dtlz2__QMEA__s11.npz
+[ 523/1440]    2003s      2.8s  dtlz2__QMEA__s13.npz
+[ 524/1440]    2003s      2.9s  dtlz2__QMEA__s12.npz
+[ 525/1440]    2003s      2.6s  dtlz2__QMEA__s15.npz
+[ 526/1440]    2003s      2.8s  dtlz2__QMEA__s14.npz
+[ 527/1440]    2004s      2.9s  dtlz2__QMEA__s16.npz
+[ 528/1440]    2004s      2.8s  dtlz2__QMEA__s17.npz
+[ 529/1440]    2006s      2.7s  dtlz2__QMEA__s18.npz
+[ 530/1440]    2006s      2.8s  dtlz2__QMEA__s19.npz
+[ 531/1440]    2006s      2.7s  dtlz2__QMEA__s20.npz
+[ 532/1440]    2006s      2.7s  dtlz2__QMEA__s21.npz
+[ 533/1440]    2007s      2.8s  dtlz2__QMEA__s23.npz
+[ 534/1440]    2007s      2.9s  dtlz2__QMEA__s22.npz
+[ 535/1440]    2008s      2.7s  dtlz2__QMEA__s24.npz
+[ 536/1440]    2009s      2.6s  dtlz2__QMEA__s26.npz
+[ 537/1440]    2009s      2.7s  dtlz2__QMEA__s25.npz
+[ 538/1440]    2009s      2.6s  dtlz2__QMEA__s27.npz
+[ 539/1440]    2009s      2.6s  dtlz2__QMEA__s28.npz
+[ 540/1440]    2010s      2.8s  dtlz2__QMEA__s29.npz
+[ 541/1440]    2012s      3.2s  dtlz1__QNSGA-II__s00.npz
+[ 542/1440]    2012s      3.2s  dtlz1__QNSGA-II__s01.npz
+[ 543/1440]    2012s      3.1s  dtlz1__QNSGA-II__s03.npz
+[ 544/1440]    2012s      3.3s  dtlz1__QNSGA-II__s02.npz
+[ 545/1440]    2013s      3.1s  dtlz1__QNSGA-II__s04.npz
+[ 546/1440]    2013s      3.3s  dtlz1__QNSGA-II__s05.npz
+[ 547/1440]    2015s      3.2s  dtlz1__QNSGA-II__s07.npz
+[ 548/1440]    2015s      3.3s  dtlz1__QNSGA-II__s06.npz
+[ 549/1440]    2015s      3.3s  dtlz1__QNSGA-II__s08.npz
+[ 550/1440]    2015s      3.4s  dtlz1__QNSGA-II__s09.npz
+[ 551/1440]    2016s      3.1s  dtlz1__QNSGA-II__s10.npz
+[ 552/1440]    2016s      3.2s  dtlz1__QNSGA-II__s11.npz
+[ 553/1440]    2018s      3.3s  dtlz1__QNSGA-II__s12.npz
+[ 554/1440]    2018s      3.3s  dtlz1__QNSGA-II__s13.npz
+[ 555/1440]    2018s      3.3s  dtlz1__QNSGA-II__s14.npz
+[ 556/1440]    2019s      3.3s  dtlz1__QNSGA-II__s15.npz
+[ 557/1440]    2019s      3.3s  dtlz1__QNSGA-II__s16.npz
+[ 558/1440]    2020s      3.3s  dtlz1__QNSGA-II__s17.npz
+[ 559/1440]    2021s      3.1s  dtlz1__QNSGA-II__s18.npz
+[ 560/1440]    2021s      3.2s  dtlz1__QNSGA-II__s19.npz
+[ 561/1440]    2022s      3.3s  dtlz1__QNSGA-II__s20.npz
+[ 562/1440]    2022s      3.5s  dtlz1__QNSGA-II__s21.npz
+[ 563/1440]    2022s      3.2s  dtlz1__QNSGA-II__s22.npz
+[ 564/1440]    2023s      3.3s  dtlz1__QNSGA-II__s23.npz
+[ 565/1440]    2025s      3.2s  dtlz1__QNSGA-II__s24.npz
+[ 566/1440]    2025s      3.3s  dtlz1__QNSGA-II__s25.npz
+[ 567/1440]    2025s      3.2s  dtlz1__QNSGA-II__s26.npz
+[ 568/1440]    2025s      3.1s  dtlz1__QNSGA-II__s28.npz
+[ 569/1440]    2026s      3.4s  dtlz1__QNSGA-II__s27.npz
+[ 570/1440]    2026s      3.3s  dtlz1__QNSGA-II__s29.npz
+[ 571/1440]    2026s      1.9s  dtlz1__NSGA-III__s00.npz
+[ 572/1440]    2027s      2.0s  dtlz1__NSGA-III__s01.npz
+[ 573/1440]    2027s      1.9s  dtlz1__NSGA-III__s02.npz
+[ 574/1440]    2027s      1.9s  dtlz1__NSGA-III__s03.npz
+[ 575/1440]    2027s      1.9s  dtlz1__NSGA-III__s04.npz
+[ 576/1440]    2028s      1.8s  dtlz1__NSGA-III__s05.npz
+[ 577/1440]    2028s      1.9s  dtlz1__NSGA-III__s06.npz
+[ 578/1440]    2029s      1.9s  dtlz1__NSGA-III__s08.npz
+[ 579/1440]    2029s      2.0s  dtlz1__NSGA-III__s07.npz
+[ 580/1440]    2029s      1.8s  dtlz1__NSGA-III__s09.npz
+[ 581/1440]    2029s      1.9s  dtlz1__NSGA-III__s10.npz
+[ 582/1440]    2030s      1.8s  dtlz1__NSGA-III__s11.npz
+[ 583/1440]    2030s      1.8s  dtlz1__NSGA-III__s12.npz
+[ 584/1440]    2030s      1.9s  dtlz1__NSGA-III__s13.npz
+[ 585/1440]    2031s      2.0s  dtlz1__NSGA-III__s14.npz
+[ 586/1440]    2031s      1.8s  dtlz1__NSGA-III__s15.npz
+[ 587/1440]    2031s      2.0s  dtlz1__NSGA-III__s16.npz
+[ 588/1440]    2032s      1.9s  dtlz1__NSGA-III__s17.npz
+[ 589/1440]    2032s      1.8s  dtlz1__NSGA-III__s18.npz
+[ 590/1440]    2032s      1.9s  dtlz1__NSGA-III__s19.npz
+[ 591/1440]    2033s      1.9s  dtlz1__NSGA-III__s20.npz
+[ 592/1440]    2033s      1.8s  dtlz1__NSGA-III__s21.npz
+[ 593/1440]    2033s      2.0s  dtlz1__NSGA-III__s22.npz
+[ 594/1440]    2033s      1.9s  dtlz1__NSGA-III__s23.npz
+[ 595/1440]    2034s      1.8s  dtlz1__NSGA-III__s24.npz
+[ 596/1440]    2034s      1.9s  dtlz1__NSGA-III__s25.npz
+[ 597/1440]    2034s      1.9s  dtlz1__NSGA-III__s26.npz
+[ 598/1440]    2035s      1.9s  dtlz1__NSGA-III__s27.npz
+[ 599/1440]    2035s      1.9s  dtlz1__NSGA-III__s28.npz
+[ 600/1440]    2035s      1.9s  dtlz1__NSGA-III__s29.npz
+[ 601/1440]    2038s      3.8s  dtlz2__QNSGA-II__s00.npz
+[ 602/1440]    2038s      3.8s  dtlz2__QNSGA-II__s01.npz
+[ 603/1440]    2038s      3.8s  dtlz2__QNSGA-II__s02.npz
+[ 604/1440]    2038s      3.8s  dtlz2__QNSGA-II__s03.npz
+[ 605/1440]    2039s      3.8s  dtlz2__QNSGA-II__s05.npz
+[ 606/1440]    2039s      3.9s  dtlz2__QNSGA-II__s04.npz
+[ 607/1440]    2041s      3.8s  dtlz2__QNSGA-II__s06.npz
+[ 608/1440]    2042s      3.9s  dtlz2__QNSGA-II__s07.npz
+[ 609/1440]    2042s      3.8s  dtlz2__QNSGA-II__s08.npz
+[ 610/1440]    2042s      3.8s  dtlz2__QNSGA-II__s09.npz
+[ 611/1440]    2043s      3.8s  dtlz2__QNSGA-II__s10.npz
+[ 612/1440]    2043s      3.9s  dtlz2__QNSGA-II__s11.npz
+[ 613/1440]    2045s      3.7s  dtlz2__QNSGA-II__s12.npz
+[ 614/1440]    2046s      3.7s  dtlz2__QNSGA-II__s13.npz
+[ 615/1440]    2046s      3.7s  dtlz2__QNSGA-II__s14.npz
+[ 616/1440]    2046s      3.7s  dtlz2__QNSGA-II__s15.npz
+[ 617/1440]    2047s      3.8s  dtlz2__QNSGA-II__s16.npz
+[ 618/1440]    2047s      3.8s  dtlz2__QNSGA-II__s17.npz
+[ 619/1440]    2049s      3.7s  dtlz2__QNSGA-II__s18.npz
+[ 620/1440]    2049s      3.7s  dtlz2__QNSGA-II__s19.npz
+[ 621/1440]    2050s      3.7s  dtlz2__QNSGA-II__s20.npz
+[ 622/1440]    2050s      3.7s  dtlz2__QNSGA-II__s21.npz
+[ 623/1440]    2051s      3.8s  dtlz2__QNSGA-II__s22.npz
+[ 624/1440]    2051s      3.8s  dtlz2__QNSGA-II__s23.npz
+[ 625/1440]    2052s      3.7s  dtlz2__QNSGA-II__s24.npz
+[ 626/1440]    2053s      3.8s  dtlz2__QNSGA-II__s25.npz
+[ 627/1440]    2053s      3.7s  dtlz2__QNSGA-II__s27.npz
+[ 628/1440]    2053s      3.8s  dtlz2__QNSGA-II__s26.npz
+[ 629/1440]    2054s      3.8s  dtlz2__QNSGA-II__s28.npz
+[ 630/1440]    2054s      1.9s  dtlz2__NSGA-III__s00.npz
+[ 631/1440]    2055s      3.9s  dtlz2__QNSGA-II__s29.npz
+[ 632/1440]    2055s      2.0s  dtlz2__NSGA-III__s01.npz
+[ 633/1440]    2055s      1.9s  dtlz2__NSGA-III__s02.npz
+[ 634/1440]    2055s      2.0s  dtlz2__NSGA-III__s03.npz
+[ 635/1440]    2056s      2.0s  dtlz2__NSGA-III__s04.npz
+[ 636/1440]    2056s      1.9s  dtlz2__NSGA-III__s05.npz
+[ 637/1440]    2057s      2.1s  dtlz2__NSGA-III__s06.npz
+[ 638/1440]    2057s      2.0s  dtlz2__NSGA-III__s07.npz
+[ 639/1440]    2057s      1.9s  dtlz2__NSGA-III__s08.npz
+[ 640/1440]    2057s      2.0s  dtlz2__NSGA-III__s09.npz
+[ 641/1440]    2058s      1.9s  dtlz2__NSGA-III__s10.npz
+[ 642/1440]    2058s      1.9s  dtlz2__NSGA-III__s11.npz
+[ 643/1440]    2059s      2.0s  dtlz2__NSGA-III__s12.npz
+[ 644/1440]    2059s      1.9s  dtlz2__NSGA-III__s13.npz
+[ 645/1440]    2059s      1.9s  dtlz2__NSGA-III__s14.npz
+[ 646/1440]    2059s      1.9s  dtlz2__NSGA-III__s15.npz
+[ 647/1440]    2060s      1.9s  dtlz2__NSGA-III__s16.npz
+[ 648/1440]    2060s      1.9s  dtlz2__NSGA-III__s17.npz
+[ 649/1440]    2061s      1.9s  dtlz2__NSGA-III__s18.npz
+[ 650/1440]    2061s      1.9s  dtlz2__NSGA-III__s19.npz
+[ 651/1440]    2061s      1.9s  dtlz2__NSGA-III__s20.npz
+[ 652/1440]    2061s      1.9s  dtlz2__NSGA-III__s21.npz
+[ 653/1440]    2062s      1.9s  dtlz2__NSGA-III__s22.npz
+[ 654/1440]    2062s      1.9s  dtlz2__NSGA-III__s23.npz
+[ 655/1440]    2063s      1.9s  dtlz2__NSGA-III__s24.npz
+[ 656/1440]    2063s      1.9s  dtlz2__NSGA-III__s25.npz
+[ 657/1440]    2063s      1.9s  dtlz2__NSGA-III__s26.npz
+[ 658/1440]    2063s      1.9s  dtlz2__NSGA-III__s27.npz
+[ 659/1440]    2064s      1.9s  dtlz2__NSGA-III__s28.npz
+[ 660/1440]    2064s      1.9s  dtlz2__NSGA-III__s29.npz
+[ 661/1440]    2064s      1.2s  zdt1__QMEA__s01.npz
+[ 662/1440]    2064s      1.3s  zdt1__QMEA__s00.npz
+[ 663/1440]    2064s      1.2s  zdt1__QMEA__s02.npz
+[ 664/1440]    2064s      1.2s  zdt1__QMEA__s03.npz
+[ 665/1440]    2065s      1.2s  zdt1__QMEA__s05.npz
+[ 666/1440]    2065s      1.2s  zdt1__QMEA__s06.npz
+[ 667/1440]    2065s      1.3s  zdt1__QMEA__s04.npz
+[ 668/1440]    2065s      1.2s  zdt1__QMEA__s07.npz
+[ 669/1440]    2065s      1.2s  zdt1__QMEA__s08.npz
+[ 670/1440]    2065s      1.2s  zdt1__QMEA__s09.npz
+[ 671/1440]    2066s      1.3s  zdt1__QMEA__s10.npz
+[ 672/1440]    2066s      1.3s  zdt1__QMEA__s11.npz
+[ 673/1440]    2066s      1.2s  zdt1__QMEA__s14.npz
+[ 674/1440]    2067s      1.3s  zdt1__QMEA__s13.npz
+[ 675/1440]    2067s      1.4s  zdt1__QMEA__s12.npz
+[ 676/1440]    2067s      1.3s  zdt1__QMEA__s15.npz
+[ 677/1440]    2067s      1.1s  zdt1__QMEA__s16.npz
+[ 678/1440]    2068s      1.2s  zdt1__QMEA__s18.npz
+[ 679/1440]    2068s      1.2s  zdt1__QMEA__s17.npz
+[ 680/1440]    2068s      1.3s  zdt1__QMEA__s19.npz
+[ 681/1440]    2068s      1.2s  zdt1__QMEA__s20.npz
+[ 682/1440]    2068s      1.3s  zdt1__QMEA__s21.npz
+[ 683/1440]    2069s      1.2s  zdt1__QMEA__s22.npz
+[ 684/1440]    2069s      1.3s  zdt1__QMEA__s24.npz
+[ 685/1440]    2069s      1.3s  zdt1__QMEA__s23.npz
+[ 686/1440]    2069s      1.3s  zdt1__QMEA__s26.npz
+[ 687/1440]    2069s      1.3s  zdt1__QMEA__s25.npz
+[ 688/1440]    2069s      1.2s  zdt1__QMEA__s27.npz
+[ 689/1440]    2070s      1.2s  zdt1__QMEA__s28.npz
+[ 690/1440]    2070s      1.0s  zdt2__QMEA__s00.npz
+[ 691/1440]    2070s      1.0s  zdt2__QMEA__s01.npz
+[ 692/1440]    2070s      1.0s  zdt2__QMEA__s03.npz
+[ 693/1440]    2070s      1.2s  zdt1__QMEA__s29.npz
+[ 694/1440]    2070s      1.1s  zdt2__QMEA__s02.npz
+[ 695/1440]    2071s      1.0s  zdt2__QMEA__s04.npz
+[ 696/1440]    2071s      1.0s  zdt2__QMEA__s05.npz
+[ 697/1440]    2071s      0.9s  zdt2__QMEA__s07.npz
+[ 698/1440]    2071s      1.0s  zdt2__QMEA__s08.npz
+[ 699/1440]    2071s      1.1s  zdt2__QMEA__s06.npz
+[ 700/1440]    2071s      1.1s  zdt2__QMEA__s09.npz
+[ 701/1440]    2072s      1.0s  zdt2__QMEA__s10.npz
+[ 702/1440]    2072s      1.0s  zdt2__QMEA__s11.npz
+[ 703/1440]    2072s      1.0s  zdt2__QMEA__s14.npz
+[ 704/1440]    2072s      1.1s  zdt2__QMEA__s12.npz
+[ 705/1440]    2072s      1.0s  zdt2__QMEA__s13.npz
+[ 706/1440]    2072s      1.2s  zdt2__QMEA__s15.npz
+[ 707/1440]    2073s      1.0s  zdt2__QMEA__s16.npz
+[ 708/1440]    2073s      1.0s  zdt2__QMEA__s18.npz
+[ 709/1440]    2073s      0.9s  zdt2__QMEA__s20.npz
+[ 710/1440]    2073s      1.0s  zdt2__QMEA__s19.npz
+[ 711/1440]    2073s      1.2s  zdt2__QMEA__s17.npz
+[ 712/1440]    2073s      1.0s  zdt2__QMEA__s21.npz
+[ 713/1440]    2074s      0.9s  zdt2__QMEA__s22.npz
+[ 714/1440]    2074s      1.0s  zdt2__QMEA__s23.npz
+[ 715/1440]    2074s      1.0s  zdt2__QMEA__s24.npz
+[ 716/1440]    2074s      0.9s  zdt2__QMEA__s26.npz
+[ 717/1440]    2074s      1.0s  zdt2__QMEA__s25.npz
+[ 718/1440]    2074s      1.0s  zdt2__QMEA__s27.npz
+[ 719/1440]    2075s      1.0s  zdt2__QMEA__s28.npz
+[ 720/1440]    2075s      1.0s  zdt3__QMEA__s00.npz
+[ 721/1440]    2075s      1.0s  zdt3__QMEA__s01.npz
+[ 722/1440]    2075s      1.0s  zdt2__QMEA__s29.npz
+[ 723/1440]    2075s      1.1s  zdt3__QMEA__s02.npz
+[ 724/1440]    2075s      1.0s  zdt3__QMEA__s03.npz
+[ 725/1440]    2076s      1.0s  zdt3__QMEA__s04.npz
+[ 726/1440]    2076s      1.0s  zdt3__QMEA__s05.npz
+[ 727/1440]    2076s      1.0s  zdt3__QMEA__s06.npz
+[ 728/1440]    2076s      1.0s  zdt3__QMEA__s07.npz
+[ 729/1440]    2076s      1.0s  zdt3__QMEA__s08.npz
+[ 730/1440]    2076s      1.0s  zdt3__QMEA__s09.npz
+[ 731/1440]    2077s      0.9s  zdt3__QMEA__s10.npz
+[ 732/1440]    2077s      0.9s  zdt3__QMEA__s13.npz
+[ 733/1440]    2077s      1.0s  zdt3__QMEA__s11.npz
+[ 734/1440]    2077s      1.0s  zdt3__QMEA__s12.npz
+[ 735/1440]    2077s      0.9s  zdt3__QMEA__s14.npz
+[ 736/1440]    2077s      1.0s  zdt3__QMEA__s15.npz
+[ 737/1440]    2078s      0.9s  zdt3__QMEA__s16.npz
+[ 738/1440]    2078s      0.9s  zdt3__QMEA__s17.npz
+[ 739/1440]    2078s      0.9s  zdt3__QMEA__s19.npz
+[ 740/1440]    2078s      0.9s  zdt3__QMEA__s18.npz
+[ 741/1440]    2078s      1.0s  zdt3__QMEA__s20.npz
+[ 742/1440]    2078s      0.9s  zdt3__QMEA__s21.npz
+[ 743/1440]    2079s      0.9s  zdt3__QMEA__s22.npz
+[ 744/1440]    2079s      0.9s  zdt3__QMEA__s23.npz
+[ 745/1440]    2079s      0.9s  zdt3__QMEA__s25.npz
+[ 746/1440]    2079s      1.0s  zdt3__QMEA__s24.npz
+[ 747/1440]    2079s      0.9s  zdt3__QMEA__s26.npz
+[ 748/1440]    2079s      1.0s  zdt3__QMEA__s27.npz
+[ 749/1440]    2079s      0.9s  zdt3__QMEA__s28.npz
+[ 750/1440]    2080s      0.9s  zdt3__QMEA__s29.npz
+[ 751/1440]    2080s      1.1s  zdt4__QMEA__s00.npz
+[ 752/1440]    2080s      1.0s  zdt4__QMEA__s01.npz
+[ 753/1440]    2080s      1.1s  zdt4__QMEA__s02.npz
+[ 754/1440]    2080s      0.9s  zdt4__QMEA__s04.npz
+[ 755/1440]    2081s      1.2s  zdt4__QMEA__s03.npz
+[ 756/1440]    2081s      1.0s  zdt4__QMEA__s05.npz
+[ 757/1440]    2081s      0.9s  zdt4__QMEA__s07.npz
+[ 758/1440]    2081s      1.0s  zdt4__QMEA__s06.npz
+[ 759/1440]    2081s      1.1s  zdt4__QMEA__s08.npz
+[ 760/1440]    2082s      1.0s  zdt4__QMEA__s10.npz
+[ 761/1440]    2082s      1.2s  zdt4__QMEA__s09.npz
+[ 762/1440]    2082s      0.8s  zdt4__QMEA__s13.npz
+[ 763/1440]    2082s      1.0s  zdt4__QMEA__s11.npz
+[ 764/1440]    2082s      1.0s  zdt4__QMEA__s12.npz
+[ 765/1440]    2082s      1.0s  zdt4__QMEA__s14.npz
+[ 766/1440]    2083s      1.0s  zdt4__QMEA__s16.npz
+[ 767/1440]    2083s      1.1s  zdt4__QMEA__s15.npz
+[ 768/1440]    2083s      1.1s  zdt4__QMEA__s17.npz
+[ 769/1440]    2083s      1.1s  zdt4__QMEA__s18.npz
+[ 770/1440]    2083s      1.0s  zdt4__QMEA__s19.npz
+[ 771/1440]    2083s      1.1s  zdt4__QMEA__s20.npz
+[ 772/1440]    2083s      0.8s  zdt4__QMEA__s21.npz
+[ 773/1440]    2084s      1.1s  zdt4__QMEA__s22.npz
+[ 774/1440]    2084s      1.2s  zdt4__QMEA__s23.npz
+[ 775/1440]    2084s      1.1s  zdt4__QMEA__s25.npz
+[ 776/1440]    2084s      1.2s  zdt4__QMEA__s24.npz
+[ 777/1440]    2084s      0.8s  zdt4__QMEA__s26.npz
+[ 778/1440]    2085s      0.8s  zdt4__QMEA__s28.npz
+[ 779/1440]    2085s      1.2s  zdt4__QMEA__s27.npz
+[ 780/1440]    2085s      0.9s  zdt6__QMEA__s00.npz
+[ 781/1440]    2085s      0.9s  zdt6__QMEA__s01.npz
+[ 782/1440]    2085s      0.9s  zdt6__QMEA__s02.npz
+[ 783/1440]    2085s      1.1s  zdt4__QMEA__s29.npz
+[ 784/1440]    2086s      1.0s  zdt6__QMEA__s03.npz
+[ 785/1440]    2086s      1.0s  zdt6__QMEA__s04.npz
+[ 786/1440]    2086s      0.9s  zdt6__QMEA__s05.npz
+[ 787/1440]    2086s      0.9s  zdt6__QMEA__s06.npz
+[ 788/1440]    2086s      1.0s  zdt6__QMEA__s07.npz
+[ 789/1440]    2086s      1.0s  zdt6__QMEA__s08.npz
+[ 790/1440]    2087s      1.0s  zdt6__QMEA__s09.npz
+[ 791/1440]    2087s      1.0s  zdt6__QMEA__s10.npz
+[ 792/1440]    2087s      0.8s  zdt6__QMEA__s11.npz
+[ 793/1440]    2087s      0.9s  zdt6__QMEA__s12.npz
+[ 794/1440]    2087s      0.9s  zdt6__QMEA__s13.npz
+[ 795/1440]    2087s      1.0s  zdt6__QMEA__s14.npz
+[ 796/1440]    2087s      0.8s  zdt6__QMEA__s16.npz
+[ 797/1440]    2087s      0.8s  zdt6__QMEA__s17.npz
+[ 798/1440]    2087s      0.9s  zdt6__QMEA__s15.npz
+[ 799/1440]    2088s      1.0s  zdt6__QMEA__s18.npz
+[ 800/1440]    2088s      0.9s  zdt6__QMEA__s19.npz
+[ 801/1440]    2088s      0.9s  zdt6__QMEA__s20.npz
+[ 802/1440]    2088s      0.9s  zdt6__QMEA__s21.npz
+[ 803/1440]    2088s      1.0s  zdt6__QMEA__s23.npz
+[ 804/1440]    2088s      1.0s  zdt6__QMEA__s22.npz
+[ 805/1440]    2089s      0.9s  zdt6__QMEA__s24.npz
+[ 806/1440]    2089s      1.0s  zdt6__QMEA__s25.npz
+[ 807/1440]    2089s      0.9s  zdt6__QMEA__s26.npz
+[ 808/1440]    2089s      0.9s  zdt6__QMEA__s27.npz
+[ 809/1440]    2089s      0.8s  zdt6__QMEA__s29.npz
+[ 810/1440]    2089s      1.0s  zdt6__QMEA__s28.npz
+[ 811/1440]    2090s      0.9s  knapsack__QMEA__s00.npz
+[ 812/1440]    2090s      1.0s  knapsack__QMEA__s01.npz
+[ 813/1440]    2090s      0.9s  knapsack__QMEA__s02.npz
+[ 814/1440]    2090s      0.9s  knapsack__QMEA__s03.npz
+[ 815/1440]    2090s      1.0s  knapsack__QMEA__s04.npz
+[ 816/1440]    2090s      1.0s  knapsack__QMEA__s05.npz
+[ 817/1440]    2090s      0.9s  knapsack__QMEA__s06.npz
+[ 818/1440]    2091s      1.0s  knapsack__QMEA__s07.npz
+[ 819/1440]    2091s      0.9s  knapsack__QMEA__s08.npz
+[ 820/1440]    2091s      0.9s  knapsack__QMEA__s09.npz
+[ 821/1440]    2091s      1.0s  knapsack__QMEA__s10.npz
+[ 822/1440]    2091s      1.0s  knapsack__QMEA__s12.npz
+[ 823/1440]    2091s      1.0s  knapsack__QMEA__s11.npz
+[ 824/1440]    2092s      1.0s  knapsack__QMEA__s13.npz
+[ 825/1440]    2092s      1.0s  knapsack__QMEA__s14.npz
+[ 826/1440]    2092s      1.0s  knapsack__QMEA__s15.npz
+[ 827/1440]    2092s      1.0s  knapsack__QMEA__s16.npz
+[ 828/1440]    2092s      1.0s  knapsack__QMEA__s17.npz
+[ 829/1440]    2092s      1.0s  knapsack__QMEA__s18.npz
+[ 830/1440]    2093s      1.0s  knapsack__QMEA__s19.npz
+[ 831/1440]    2093s      1.0s  knapsack__QMEA__s20.npz
+[ 832/1440]    2093s      1.0s  knapsack__QMEA__s21.npz
+[ 833/1440]    2093s      1.0s  knapsack__QMEA__s22.npz
+[ 834/1440]    2093s      1.0s  knapsack__QMEA__s23.npz
+[ 835/1440]    2093s      1.0s  knapsack__QMEA__s24.npz
+[ 836/1440]    2094s      1.0s  knapsack__QMEA__s25.npz
+[ 837/1440]    2094s      1.0s  knapsack__QMEA__s26.npz
+[ 838/1440]    2094s      1.0s  knapsack__QMEA__s27.npz
+[ 839/1440]    2094s      1.0s  knapsack__QMEA__s28.npz
+[ 840/1440]    2094s      1.0s  knapsack__QMEA__s29.npz
+[ 841/1440]    2098s      4.2s  zdt1__QNSGA-II__s00.npz
+[ 842/1440]    2098s      4.1s  zdt1__QNSGA-II__s01.npz
+[ 843/1440]    2098s      4.1s  zdt1__QNSGA-II__s02.npz
+[ 844/1440]    2098s      4.1s  zdt1__QNSGA-II__s03.npz
+[ 845/1440]    2098s      4.1s  zdt1__QNSGA-II__s04.npz
+[ 846/1440]    2098s      4.1s  zdt1__QNSGA-II__s05.npz
+[ 847/1440]    2102s      4.1s  zdt1__QNSGA-II__s07.npz
+[ 848/1440]    2102s      4.1s  zdt1__QNSGA-II__s08.npz
+[ 849/1440]    2102s      4.3s  zdt1__QNSGA-II__s06.npz
+[ 850/1440]    2102s      4.1s  zdt1__QNSGA-II__s09.npz
+[ 851/1440]    2102s      4.1s  zdt1__QNSGA-II__s10.npz
+[ 852/1440]    2103s      4.1s  zdt1__QNSGA-II__s11.npz
+[ 853/1440]    2106s      4.0s  zdt1__QNSGA-II__s12.npz
+[ 854/1440]    2106s      4.0s  zdt1__QNSGA-II__s13.npz
+[ 855/1440]    2106s      4.1s  zdt1__QNSGA-II__s14.npz
+[ 856/1440]    2106s      4.0s  zdt1__QNSGA-II__s15.npz
+[ 857/1440]    2106s      4.0s  zdt1__QNSGA-II__s16.npz
+[ 858/1440]    2107s      4.0s  zdt1__QNSGA-II__s17.npz
+[ 859/1440]    2110s      4.0s  zdt1__QNSGA-II__s18.npz
+[ 860/1440]    2110s      4.0s  zdt1__QNSGA-II__s19.npz
+[ 861/1440]    2110s      4.1s  zdt1__QNSGA-II__s20.npz
+[ 862/1440]    2110s      4.0s  zdt1__QNSGA-II__s21.npz
+[ 863/1440]    2110s      4.0s  zdt1__QNSGA-II__s22.npz
+[ 864/1440]    2111s      4.0s  zdt1__QNSGA-II__s23.npz
+[ 865/1440]    2114s      4.0s  zdt1__QNSGA-II__s24.npz
+[ 866/1440]    2114s      4.0s  zdt1__QNSGA-II__s25.npz
+[ 867/1440]    2114s      4.0s  zdt1__QNSGA-II__s27.npz
+[ 868/1440]    2114s      4.0s  zdt1__QNSGA-II__s28.npz
+[ 869/1440]    2114s      4.1s  zdt1__QNSGA-II__s26.npz
+[ 870/1440]    2115s      4.0s  zdt1__QNSGA-II__s29.npz
+[ 871/1440]    2115s      1.2s  zdt1__NSGA-III__s00.npz
+[ 872/1440]    2115s      1.2s  zdt1__NSGA-III__s01.npz
+[ 873/1440]    2116s      1.2s  zdt1__NSGA-III__s02.npz
+[ 874/1440]    2116s      1.2s  zdt1__NSGA-III__s03.npz
+[ 875/1440]    2116s      1.2s  zdt1__NSGA-III__s04.npz
+[ 876/1440]    2116s      1.2s  zdt1__NSGA-III__s05.npz
+[ 877/1440]    2116s      1.2s  zdt1__NSGA-III__s06.npz
+[ 878/1440]    2116s      1.3s  zdt1__NSGA-III__s07.npz
+[ 879/1440]    2117s      1.3s  zdt1__NSGA-III__s08.npz
+[ 880/1440]    2117s      1.4s  zdt1__NSGA-III__s09.npz
+[ 881/1440]    2117s      1.3s  zdt1__NSGA-III__s10.npz
+[ 882/1440]    2117s      1.3s  zdt1__NSGA-III__s11.npz
+[ 883/1440]    2118s      1.3s  zdt1__NSGA-III__s12.npz
+[ 884/1440]    2118s      1.3s  zdt1__NSGA-III__s13.npz
+[ 885/1440]    2118s      1.3s  zdt1__NSGA-III__s14.npz
+[ 886/1440]    2118s      1.3s  zdt1__NSGA-III__s16.npz
+[ 887/1440]    2118s      1.2s  zdt1__NSGA-III__s17.npz
+[ 888/1440]    2118s      1.4s  zdt1__NSGA-III__s15.npz
+[ 889/1440]    2119s      1.2s  zdt1__NSGA-III__s18.npz
+[ 890/1440]    2119s      1.2s  zdt1__NSGA-III__s19.npz
+[ 891/1440]    2119s      1.2s  zdt1__NSGA-III__s20.npz
+[ 892/1440]    2119s      1.2s  zdt1__NSGA-III__s22.npz
+[ 893/1440]    2119s      1.2s  zdt1__NSGA-III__s21.npz
+[ 894/1440]    2120s      1.2s  zdt1__NSGA-III__s23.npz
+[ 895/1440]    2120s      1.2s  zdt1__NSGA-III__s24.npz
+[ 896/1440]    2120s      1.2s  zdt1__NSGA-III__s25.npz
+[ 897/1440]    2121s      1.3s  zdt1__NSGA-III__s26.npz
+[ 898/1440]    2121s      1.2s  zdt1__NSGA-III__s27.npz
+[ 899/1440]    2121s      1.2s  zdt1__NSGA-III__s28.npz
+[ 900/1440]    2121s      1.2s  zdt1__NSGA-III__s29.npz
+[ 901/1440]    2124s      4.2s  zdt2__QNSGA-II__s00.npz
+[ 902/1440]    2124s      4.1s  zdt2__QNSGA-II__s01.npz
+[ 903/1440]    2125s      4.1s  zdt2__QNSGA-II__s03.npz
+[ 904/1440]    2125s      4.2s  zdt2__QNSGA-II__s02.npz
+[ 905/1440]    2125s      4.1s  zdt2__QNSGA-II__s05.npz
+[ 906/1440]    2125s      4.4s  zdt2__QNSGA-II__s04.npz
+[ 907/1440]    2128s      4.1s  zdt2__QNSGA-II__s06.npz
+[ 908/1440]    2128s      4.1s  zdt2__QNSGA-II__s07.npz
+[ 909/1440]    2129s      4.1s  zdt2__QNSGA-II__s08.npz
+[ 910/1440]    2129s      4.2s  zdt2__QNSGA-II__s09.npz
+[ 911/1440]    2129s      4.1s  zdt2__QNSGA-II__s10.npz
+[ 912/1440]    2129s      4.3s  zdt2__QNSGA-II__s11.npz
+[ 913/1440]    2132s      4.1s  zdt2__QNSGA-II__s12.npz
+[ 914/1440]    2133s      4.2s  zdt2__QNSGA-II__s13.npz
+[ 915/1440]    2133s      4.1s  zdt2__QNSGA-II__s14.npz
+[ 916/1440]    2133s      4.1s  zdt2__QNSGA-II__s15.npz
+[ 917/1440]    2133s      4.1s  zdt2__QNSGA-II__s16.npz
+[ 918/1440]    2134s      4.3s  zdt2__QNSGA-II__s17.npz
+[ 919/1440]    2137s      4.1s  zdt2__QNSGA-II__s18.npz
+[ 920/1440]    2137s      4.1s  zdt2__QNSGA-II__s19.npz
+[ 921/1440]    2137s      4.1s  zdt2__QNSGA-II__s20.npz
+[ 922/1440]    2137s      4.1s  zdt2__QNSGA-II__s21.npz
+[ 923/1440]    2137s      4.1s  zdt2__QNSGA-II__s22.npz
+[ 924/1440]    2138s      4.3s  zdt2__QNSGA-II__s23.npz
+[ 925/1440]    2141s      4.1s  zdt2__QNSGA-II__s24.npz
+[ 926/1440]    2141s      4.1s  zdt2__QNSGA-II__s25.npz
+[ 927/1440]    2141s      4.2s  zdt2__QNSGA-II__s26.npz
+[ 928/1440]    2141s      4.1s  zdt2__QNSGA-II__s28.npz
+[ 929/1440]    2141s      4.2s  zdt2__QNSGA-II__s27.npz
+[ 930/1440]    2142s      1.1s  zdt2__NSGA-III__s00.npz
+[ 931/1440]    2142s      1.1s  zdt2__NSGA-III__s01.npz
+[ 932/1440]    2142s      4.3s  zdt2__QNSGA-II__s29.npz
+[ 933/1440]    2142s      1.1s  zdt2__NSGA-III__s02.npz
+[ 934/1440]    2142s      1.1s  zdt2__NSGA-III__s03.npz
+[ 935/1440]    2142s      1.1s  zdt2__NSGA-III__s04.npz
+[ 936/1440]    2143s      1.1s  zdt2__NSGA-III__s05.npz
+[ 937/1440]    2143s      1.1s  zdt2__NSGA-III__s06.npz
+[ 938/1440]    2143s      1.1s  zdt2__NSGA-III__s07.npz
+[ 939/1440]    2143s      1.1s  zdt2__NSGA-III__s08.npz
+[ 940/1440]    2143s      1.1s  zdt2__NSGA-III__s09.npz
+[ 941/1440]    2144s      1.1s  zdt2__NSGA-III__s10.npz
+[ 942/1440]    2144s      1.1s  zdt2__NSGA-III__s11.npz
+[ 943/1440]    2144s      1.1s  zdt2__NSGA-III__s12.npz
+[ 944/1440]    2145s      1.1s  zdt2__NSGA-III__s13.npz
+[ 945/1440]    2145s      1.1s  zdt2__NSGA-III__s14.npz
+[ 946/1440]    2145s      1.1s  zdt2__NSGA-III__s15.npz
+[ 947/1440]    2145s      1.1s  zdt2__NSGA-III__s16.npz
+[ 948/1440]    2145s      1.1s  zdt2__NSGA-III__s17.npz
+[ 949/1440]    2145s      1.1s  zdt2__NSGA-III__s18.npz
+[ 950/1440]    2146s      1.1s  zdt2__NSGA-III__s20.npz
+[ 951/1440]    2146s      1.1s  zdt2__NSGA-III__s19.npz
+[ 952/1440]    2146s      1.1s  zdt2__NSGA-III__s21.npz
+[ 953/1440]    2146s      1.1s  zdt2__NSGA-III__s22.npz
+[ 954/1440]    2146s      1.1s  zdt2__NSGA-III__s23.npz
+[ 955/1440]    2146s      1.1s  zdt2__NSGA-III__s24.npz
+[ 956/1440]    2147s      1.1s  zdt2__NSGA-III__s25.npz
+[ 957/1440]    2147s      1.1s  zdt2__NSGA-III__s27.npz
+[ 958/1440]    2147s      1.2s  zdt2__NSGA-III__s26.npz
+[ 959/1440]    2147s      1.1s  zdt2__NSGA-III__s28.npz
+[ 960/1440]    2147s      1.1s  zdt2__NSGA-III__s29.npz
+[ 961/1440]    2150s      3.9s  zdt3__QNSGA-II__s00.npz
+[ 962/1440]    2151s      3.9s  zdt3__QNSGA-II__s01.npz
+[ 963/1440]    2151s      3.9s  zdt3__QNSGA-II__s02.npz
+[ 964/1440]    2151s      3.9s  zdt3__QNSGA-II__s04.npz
+[ 965/1440]    2151s      4.0s  zdt3__QNSGA-II__s03.npz
+[ 966/1440]    2151s      3.9s  zdt3__QNSGA-II__s05.npz
+[ 967/1440]    2154s      3.9s  zdt3__QNSGA-II__s06.npz
+[ 968/1440]    2155s      3.9s  zdt3__QNSGA-II__s07.npz
+[ 969/1440]    2155s      3.9s  zdt3__QNSGA-II__s08.npz
+[ 970/1440]    2155s      3.9s  zdt3__QNSGA-II__s09.npz
+[ 971/1440]    2155s      4.0s  zdt3__QNSGA-II__s10.npz
+[ 972/1440]    2155s      3.9s  zdt3__QNSGA-II__s11.npz
+[ 973/1440]    2158s      4.0s  zdt3__QNSGA-II__s12.npz
+[ 974/1440]    2159s      4.0s  zdt3__QNSGA-II__s13.npz
+[ 975/1440]    2159s      4.0s  zdt3__QNSGA-II__s14.npz
+[ 976/1440]    2159s      4.2s  zdt3__QNSGA-II__s15.npz
+[ 977/1440]    2159s      4.2s  zdt3__QNSGA-II__s16.npz
+[ 978/1440]    2159s      4.0s  zdt3__QNSGA-II__s17.npz
+[ 979/1440]    2162s      4.0s  zdt3__QNSGA-II__s18.npz
+[ 980/1440]    2163s      4.0s  zdt3__QNSGA-II__s19.npz
+[ 981/1440]    2163s      4.0s  zdt3__QNSGA-II__s20.npz
+[ 982/1440]    2163s      4.0s  zdt3__QNSGA-II__s21.npz
+[ 983/1440]    2163s      4.1s  zdt3__QNSGA-II__s22.npz
+[ 984/1440]    2163s      4.0s  zdt3__QNSGA-II__s23.npz
+[ 985/1440]    2166s      3.9s  zdt3__QNSGA-II__s24.npz
+[ 986/1440]    2166s      3.9s  zdt3__QNSGA-II__s25.npz
+[ 987/1440]    2166s      3.9s  zdt3__QNSGA-II__s26.npz
+[ 988/1440]    2167s      3.9s  zdt3__QNSGA-II__s27.npz
+[ 989/1440]    2167s      3.9s  zdt3__QNSGA-II__s29.npz
+[ 990/1440]    2167s      4.0s  zdt3__QNSGA-II__s28.npz
+[ 991/1440]    2167s      1.1s  zdt3__NSGA-III__s00.npz
+[ 992/1440]    2168s      1.1s  zdt3__NSGA-III__s01.npz
+[ 993/1440]    2168s      1.1s  zdt3__NSGA-III__s02.npz
+[ 994/1440]    2168s      1.1s  zdt3__NSGA-III__s03.npz
+[ 995/1440]    2168s      1.1s  zdt3__NSGA-III__s04.npz
+[ 996/1440]    2168s      1.1s  zdt3__NSGA-III__s05.npz
+[ 997/1440]    2168s      1.1s  zdt3__NSGA-III__s06.npz
+[ 998/1440]    2169s      1.1s  zdt3__NSGA-III__s07.npz
+[ 999/1440]    2169s      1.1s  zdt3__NSGA-III__s08.npz
+[1000/1440]    2169s      1.1s  zdt3__NSGA-III__s09.npz
+[1001/1440]    2169s      1.1s  zdt3__NSGA-III__s10.npz
+[1002/1440]    2169s      1.1s  zdt3__NSGA-III__s12.npz
+[1003/1440]    2169s      1.1s  zdt3__NSGA-III__s11.npz
+[1004/1440]    2170s      1.1s  zdt3__NSGA-III__s14.npz
+[1005/1440]    2170s      1.1s  zdt3__NSGA-III__s13.npz
+[1006/1440]    2170s      1.1s  zdt3__NSGA-III__s15.npz
+[1007/1440]    2170s      1.1s  zdt3__NSGA-III__s16.npz
+[1008/1440]    2170s      1.1s  zdt3__NSGA-III__s17.npz
+[1009/1440]    2171s      1.1s  zdt3__NSGA-III__s18.npz
+[1010/1440]    2171s      1.1s  zdt3__NSGA-III__s19.npz
+[1011/1440]    2171s      1.1s  zdt3__NSGA-III__s20.npz
+[1012/1440]    2171s      1.1s  zdt3__NSGA-III__s21.npz
+[1013/1440]    2172s      1.1s  zdt3__NSGA-III__s22.npz
+[1014/1440]    2172s      1.1s  zdt3__NSGA-III__s23.npz
+[1015/1440]    2172s      1.1s  zdt3__NSGA-III__s24.npz
+[1016/1440]    2172s      1.1s  zdt3__NSGA-III__s25.npz
+[1017/1440]    2172s      1.1s  zdt3__NSGA-III__s26.npz
+[1018/1440]    2172s      1.1s  zdt3__NSGA-III__s27.npz
+[1019/1440]    2173s      1.1s  zdt3__NSGA-III__s28.npz
+[1020/1440]    2173s      1.1s  zdt3__NSGA-III__s29.npz
+[1021/1440]    2175s      3.2s  zdt4__QNSGA-II__s01.npz
+[1022/1440]    2175s      3.6s  zdt4__QNSGA-II__s00.npz
+[1023/1440]    2175s      3.0s  zdt4__QNSGA-II__s03.npz
+[1024/1440]    2175s      3.4s  zdt4__QNSGA-II__s02.npz
+[1025/1440]    2176s      3.1s  zdt4__QNSGA-II__s04.npz
+[1026/1440]    2176s      3.3s  zdt4__QNSGA-II__s05.npz
+[1027/1440]    2178s      3.2s  zdt4__QNSGA-II__s06.npz
+[1028/1440]    2178s      3.0s  zdt4__QNSGA-II__s09.npz
+[1029/1440]    2179s      3.4s  zdt4__QNSGA-II__s08.npz
+[1030/1440]    2179s      3.4s  zdt4__QNSGA-II__s07.npz
+[1031/1440]    2179s      3.1s  zdt4__QNSGA-II__s10.npz
+[1032/1440]    2179s      3.3s  zdt4__QNSGA-II__s11.npz
+[1033/1440]    2181s      3.0s  zdt4__QNSGA-II__s12.npz
+[1034/1440]    2182s      3.3s  zdt4__QNSGA-II__s13.npz
+[1035/1440]    2182s      3.0s  zdt4__QNSGA-II__s15.npz
+[1036/1440]    2182s      3.4s  zdt4__QNSGA-II__s14.npz
+[1037/1440]    2182s      3.3s  zdt4__QNSGA-II__s16.npz
+[1038/1440]    2183s      3.5s  zdt4__QNSGA-II__s17.npz
+[1039/1440]    2184s      2.9s  zdt4__QNSGA-II__s18.npz
+[1040/1440]    2185s      3.2s  zdt4__QNSGA-II__s20.npz
+[1041/1440]    2185s      3.2s  zdt4__QNSGA-II__s19.npz
+[1042/1440]    2185s      3.0s  zdt4__QNSGA-II__s21.npz
+[1043/1440]    2185s      3.2s  zdt4__QNSGA-II__s22.npz
+[1044/1440]    2186s      3.1s  zdt4__QNSGA-II__s23.npz
+[1045/1440]    2187s      3.0s  zdt4__QNSGA-II__s24.npz
+[1046/1440]    2188s      3.2s  zdt4__QNSGA-II__s25.npz
+[1047/1440]    2188s      3.1s  zdt4__QNSGA-II__s26.npz
+[1048/1440]    2188s      3.0s  zdt4__QNSGA-II__s27.npz
+[1049/1440]    2188s      1.0s  zdt4__NSGA-III__s00.npz
+[1050/1440]    2188s      3.1s  zdt4__QNSGA-II__s28.npz
+[1051/1440]    2189s      1.0s  zdt4__NSGA-III__s01.npz
+[1052/1440]    2189s      1.0s  zdt4__NSGA-III__s02.npz
+[1053/1440]    2189s      3.1s  zdt4__QNSGA-II__s29.npz
+[1054/1440]    2189s      1.0s  zdt4__NSGA-III__s03.npz
+[1055/1440]    2189s      1.0s  zdt4__NSGA-III__s04.npz
+[1056/1440]    2189s      1.0s  zdt4__NSGA-III__s05.npz
+[1057/1440]    2190s      1.0s  zdt4__NSGA-III__s07.npz
+[1058/1440]    2190s      1.0s  zdt4__NSGA-III__s06.npz
+[1059/1440]    2190s      1.0s  zdt4__NSGA-III__s08.npz
+[1060/1440]    2190s      1.0s  zdt4__NSGA-III__s09.npz
+[1061/1440]    2190s      1.0s  zdt4__NSGA-III__s10.npz
+[1062/1440]    2190s      1.0s  zdt4__NSGA-III__s11.npz
+[1063/1440]    2191s      1.0s  zdt4__NSGA-III__s12.npz
+[1064/1440]    2191s      1.0s  zdt4__NSGA-III__s14.npz
+[1065/1440]    2191s      1.1s  zdt4__NSGA-III__s13.npz
+[1066/1440]    2191s      1.0s  zdt4__NSGA-III__s15.npz
+[1067/1440]    2191s      1.0s  zdt4__NSGA-III__s16.npz
+[1068/1440]    2191s      1.0s  zdt4__NSGA-III__s17.npz
+[1069/1440]    2192s      1.0s  zdt4__NSGA-III__s18.npz
+[1070/1440]    2192s      1.0s  zdt4__NSGA-III__s19.npz
+[1071/1440]    2192s      1.1s  zdt4__NSGA-III__s20.npz
+[1072/1440]    2192s      1.0s  zdt4__NSGA-III__s21.npz
+[1073/1440]    2192s      1.0s  zdt4__NSGA-III__s22.npz
+[1074/1440]    2193s      1.0s  zdt4__NSGA-III__s23.npz
+[1075/1440]    2193s      1.0s  zdt4__NSGA-III__s24.npz
+[1076/1440]    2193s      1.0s  zdt4__NSGA-III__s25.npz
+[1077/1440]    2193s      1.0s  zdt4__NSGA-III__s27.npz
+[1078/1440]    2193s      1.0s  zdt4__NSGA-III__s26.npz
+[1079/1440]    2193s      1.0s  zdt4__NSGA-III__s28.npz
+[1080/1440]    2193s      1.0s  zdt4__NSGA-III__s29.npz
+[1081/1440]    2196s      2.6s  zdt6__QNSGA-II__s00.npz
+[1082/1440]    2196s      2.5s  zdt6__QNSGA-II__s02.npz
+[1083/1440]    2196s      2.5s  zdt6__QNSGA-II__s01.npz
+[1084/1440]    2196s      2.5s  zdt6__QNSGA-II__s04.npz
+[1085/1440]    2196s      2.7s  zdt6__QNSGA-II__s03.npz
+[1086/1440]    2196s      2.5s  zdt6__QNSGA-II__s05.npz
+[1087/1440]    2198s      2.8s  zdt6__QNSGA-II__s06.npz
+[1088/1440]    2199s      2.9s  zdt6__QNSGA-II__s08.npz
+[1089/1440]    2199s      3.0s  zdt6__QNSGA-II__s07.npz
+[1090/1440]    2199s      2.9s  zdt6__QNSGA-II__s09.npz
+[1091/1440]    2199s      2.9s  zdt6__QNSGA-II__s11.npz
+[1092/1440]    2199s      3.6s  zdt6__QNSGA-II__s10.npz
+[1093/1440]    2201s      2.6s  zdt6__QNSGA-II__s12.npz
+[1094/1440]    2201s      2.6s  zdt6__QNSGA-II__s13.npz
+[1095/1440]    2201s      2.7s  zdt6__QNSGA-II__s15.npz
+[1096/1440]    2201s      2.8s  zdt6__QNSGA-II__s14.npz
+[1097/1440]    2202s      2.7s  zdt6__QNSGA-II__s16.npz
+[1098/1440]    2204s      4.3s  zdt6__QNSGA-II__s17.npz
+[1099/1440]    2204s      2.8s  zdt6__QNSGA-II__s19.npz
+[1100/1440]    2204s      3.0s  zdt6__QNSGA-II__s18.npz
+[1101/1440]    2204s      2.8s  zdt6__QNSGA-II__s20.npz
+[1102/1440]    2204s      2.8s  zdt6__QNSGA-II__s21.npz
+[1103/1440]    2204s      2.8s  zdt6__QNSGA-II__s22.npz
+[1104/1440]    2207s      2.9s  zdt6__QNSGA-II__s23.npz
+[1105/1440]    2207s      2.7s  zdt6__QNSGA-II__s26.npz
+[1106/1440]    2207s      2.9s  zdt6__QNSGA-II__s25.npz
+[1107/1440]    2207s      2.8s  zdt6__QNSGA-II__s27.npz
+[1108/1440]    2207s      2.7s  zdt6__QNSGA-II__s28.npz
+[1109/1440]    2208s      3.8s  zdt6__QNSGA-II__s24.npz
+[1110/1440]    2208s      1.2s  zdt6__NSGA-III__s00.npz
+[1111/1440]    2208s      1.1s  zdt6__NSGA-III__s02.npz
+[1112/1440]    2208s      1.1s  zdt6__NSGA-III__s01.npz
+[1113/1440]    2208s      1.1s  zdt6__NSGA-III__s03.npz
+[1114/1440]    2209s      1.1s  zdt6__NSGA-III__s04.npz
+[1115/1440]    2209s      1.1s  zdt6__NSGA-III__s05.npz
+[1116/1440]    2209s      1.1s  zdt6__NSGA-III__s06.npz
+[1117/1440]    2209s      1.1s  zdt6__NSGA-III__s07.npz
+[1118/1440]    2209s      1.3s  zdt6__NSGA-III__s08.npz
+[1119/1440]    2209s      2.8s  zdt6__QNSGA-II__s29.npz
+[1120/1440]    2210s      1.0s  zdt6__NSGA-III__s09.npz
+[1121/1440]    2210s      1.0s  zdt6__NSGA-III__s10.npz
+[1122/1440]    2210s      1.0s  zdt6__NSGA-III__s12.npz
+[1123/1440]    2210s      1.0s  zdt6__NSGA-III__s11.npz
+[1124/1440]    2211s      1.1s  zdt6__NSGA-III__s13.npz
+[1125/1440]    2211s      1.0s  zdt6__NSGA-III__s14.npz
+[1126/1440]    2211s      1.0s  zdt6__NSGA-III__s15.npz
+[1127/1440]    2211s      1.0s  zdt6__NSGA-III__s16.npz
+[1128/1440]    2211s      1.0s  zdt6__NSGA-III__s17.npz
+[1129/1440]    2211s      1.0s  zdt6__NSGA-III__s18.npz
+[1130/1440]    2212s      1.0s  zdt6__NSGA-III__s19.npz
+[1131/1440]    2212s      1.0s  zdt6__NSGA-III__s20.npz
+[1132/1440]    2212s      1.0s  zdt6__NSGA-III__s21.npz
+[1133/1440]    2212s      1.0s  zdt6__NSGA-III__s22.npz
+[1134/1440]    2212s      1.0s  zdt6__NSGA-III__s24.npz
+[1135/1440]    2212s      1.0s  zdt6__NSGA-III__s23.npz
+[1136/1440]    2213s      1.0s  zdt6__NSGA-III__s25.npz
+[1137/1440]    2213s      1.0s  zdt6__NSGA-III__s26.npz
+[1138/1440]    2213s      1.0s  zdt6__NSGA-III__s27.npz
+[1139/1440]    2213s      1.0s  zdt6__NSGA-III__s28.npz
+[1140/1440]    2213s      1.0s  zdt6__NSGA-III__s29.npz
+[1141/1440]    2216s      4.0s  knapsack__QNSGA-II__s00.npz
+[1142/1440]    2216s      3.7s  knapsack__QNSGA-II__s01.npz
+[1143/1440]    2216s      3.8s  knapsack__QNSGA-II__s02.npz
+[1144/1440]    2217s      3.7s  knapsack__QNSGA-II__s03.npz
+[1145/1440]    2217s      3.7s  knapsack__QNSGA-II__s05.npz
+[1146/1440]    2217s      3.8s  knapsack__QNSGA-II__s04.npz
+[1147/1440]    2220s      3.7s  knapsack__QNSGA-II__s07.npz
+[1148/1440]    2220s      3.8s  knapsack__QNSGA-II__s06.npz
+[1149/1440]    2220s      3.8s  knapsack__QNSGA-II__s08.npz
+[1150/1440]    2220s      3.6s  knapsack__QNSGA-II__s10.npz
+[1151/1440]    2220s      3.9s  knapsack__QNSGA-II__s09.npz
+[1152/1440]    2221s      3.7s  knapsack__QNSGA-II__s11.npz
+[1153/1440]    2224s      3.7s  knapsack__QNSGA-II__s13.npz
+[1154/1440]    2224s      3.8s  knapsack__QNSGA-II__s12.npz
+[1155/1440]    2224s      3.6s  knapsack__QNSGA-II__s16.npz
+[1156/1440]    2224s      3.7s  knapsack__QNSGA-II__s15.npz
+[1157/1440]    2224s      3.9s  knapsack__QNSGA-II__s14.npz
+[1158/1440]    2224s      3.8s  knapsack__QNSGA-II__s17.npz
+[1159/1440]    2228s      3.9s  knapsack__QNSGA-II__s19.npz
+[1160/1440]    2228s      4.2s  knapsack__QNSGA-II__s18.npz
+[1161/1440]    2228s      3.9s  knapsack__QNSGA-II__s22.npz
+[1162/1440]    2228s      3.9s  knapsack__QNSGA-II__s20.npz
+[1163/1440]    2228s      3.7s  knapsack__QNSGA-II__s23.npz
+[1164/1440]    2228s      4.0s  knapsack__QNSGA-II__s21.npz
+[1165/1440]    2231s      3.7s  knapsack__QNSGA-II__s24.npz
+[1166/1440]    2232s      3.8s  knapsack__QNSGA-II__s25.npz
+[1167/1440]    2232s      3.8s  knapsack__QNSGA-II__s26.npz
+[1168/1440]    2232s      3.7s  knapsack__QNSGA-II__s29.npz
+[1169/1440]    2232s      3.8s  knapsack__QNSGA-II__s27.npz
+[1170/1440]    2232s      3.8s  knapsack__QNSGA-II__s28.npz
+[1171/1440]    2233s      1.9s  knapsack__NSGA-III__s00.npz
+[1172/1440]    2234s      2.0s  knapsack__NSGA-III__s01.npz
+[1173/1440]    2234s      2.0s  knapsack__NSGA-III__s03.npz
+[1174/1440]    2234s      2.0s  knapsack__NSGA-III__s04.npz
+[1175/1440]    2234s      2.0s  knapsack__NSGA-III__s05.npz
+[1176/1440]    2234s      2.2s  knapsack__NSGA-III__s02.npz
+[1177/1440]    2235s      2.0s  knapsack__NSGA-III__s06.npz
+[1178/1440]    2236s      2.1s  knapsack__NSGA-III__s07.npz
+[1179/1440]    2236s      2.0s  knapsack__NSGA-III__s08.npz
+[1180/1440]    2236s      2.0s  knapsack__NSGA-III__s09.npz
+[1181/1440]    2236s      2.0s  knapsack__NSGA-III__s10.npz
+[1182/1440]    2236s      2.1s  knapsack__NSGA-III__s11.npz
+[1183/1440]    2237s      2.0s  knapsack__NSGA-III__s12.npz
+[1184/1440]    2238s      2.0s  knapsack__NSGA-III__s13.npz
+[1185/1440]    2238s      2.0s  knapsack__NSGA-III__s14.npz
+[1186/1440]    2238s      2.0s  knapsack__NSGA-III__s15.npz
+[1187/1440]    2238s      1.9s  knapsack__NSGA-III__s16.npz
+[1188/1440]    2238s      2.0s  knapsack__NSGA-III__s17.npz
+[1189/1440]    2239s      2.0s  knapsack__NSGA-III__s18.npz
+[1190/1440]    2240s      2.0s  knapsack__NSGA-III__s19.npz
+[1191/1440]    2240s      2.0s  knapsack__NSGA-III__s20.npz
+[1192/1440]    2240s      1.9s  knapsack__NSGA-III__s22.npz
+[1193/1440]    2240s      2.0s  knapsack__NSGA-III__s21.npz
+[1194/1440]    2240s      2.0s  knapsack__NSGA-III__s23.npz
+[1195/1440]    2241s      2.0s  knapsack__NSGA-III__s24.npz
+[1196/1440]    2242s      2.0s  knapsack__NSGA-III__s25.npz
+[1197/1440]    2242s      2.0s  knapsack__NSGA-III__s26.npz
+[1198/1440]    2242s      2.0s  knapsack__NSGA-III__s28.npz
+[1199/1440]    2242s      2.0s  knapsack__NSGA-III__s27.npz
+[1200/1440]    2242s      2.0s  knapsack__NSGA-III__s29.npz
+[1201/1440]    2243s      1.6s  dtlz1__NSGA-II__s00.npz
+[1202/1440]    2243s      1.6s  dtlz1__NSGA-II__s01.npz
+[1203/1440]    2243s      1.6s  dtlz1__NSGA-II__s02.npz
+[1204/1440]    2243s      1.6s  dtlz1__NSGA-II__s03.npz
+[1205/1440]    2243s      1.6s  dtlz1__NSGA-II__s04.npz
+[1206/1440]    2244s      1.8s  dtlz1__NSGA-II__s05.npz
+[1207/1440]    2245s      1.8s  dtlz1__NSGA-II__s06.npz
+[1208/1440]    2245s      1.9s  dtlz1__NSGA-II__s07.npz
+[1209/1440]    2245s      1.7s  dtlz1__NSGA-II__s08.npz
+[1210/1440]    2245s      1.8s  dtlz1__NSGA-II__s09.npz
+[1211/1440]    2245s      2.0s  dtlz1__NSGA-II__s10.npz
+[1212/1440]    2246s      1.8s  dtlz1__NSGA-II__s11.npz
+[1213/1440]    2246s      1.7s  dtlz1__NSGA-II__s12.npz
+[1214/1440]    2247s      1.7s  dtlz1__NSGA-II__s14.npz
+[1215/1440]    2247s      1.7s  dtlz1__NSGA-II__s15.npz
+[1216/1440]    2247s      1.6s  dtlz1__NSGA-II__s16.npz
+[1217/1440]    2247s      2.0s  dtlz1__NSGA-II__s13.npz
+[1218/1440]    2247s      1.7s  dtlz1__NSGA-II__s17.npz
+[1219/1440]    2248s      1.6s  dtlz1__NSGA-II__s18.npz
+[1220/1440]    2248s      1.6s  dtlz1__NSGA-II__s19.npz
+[1221/1440]    2249s      1.6s  dtlz1__NSGA-II__s20.npz
+[1222/1440]    2249s      1.6s  dtlz1__NSGA-II__s21.npz
+[1223/1440]    2249s      1.7s  dtlz1__NSGA-II__s22.npz
+[1224/1440]    2249s      1.7s  dtlz1__NSGA-II__s23.npz
+[1225/1440]    2249s      1.6s  dtlz1__NSGA-II__s24.npz
+[1226/1440]    2250s      1.6s  dtlz1__NSGA-II__s25.npz
+[1227/1440]    2250s      1.6s  dtlz1__NSGA-II__s26.npz
+[1228/1440]    2250s      1.6s  dtlz1__NSGA-II__s27.npz
+[1229/1440]    2250s      1.7s  dtlz1__NSGA-II__s28.npz
+[1230/1440]    2251s      1.6s  dtlz1__NSGA-II__s29.npz
+[1231/1440]    2251s      1.8s  dtlz2__NSGA-II__s00.npz
+[1232/1440]    2252s      2.2s  dtlz2__NSGA-II__s01.npz
+[1233/1440]    2252s      2.3s  dtlz2__NSGA-II__s02.npz
+[1234/1440]    2253s      2.3s  dtlz2__NSGA-II__s03.npz
+[1235/1440]    2253s      2.7s  dtlz2__NSGA-II__s04.npz
+[1236/1440]    2253s      2.5s  dtlz2__NSGA-II__s05.npz
+[1237/1440]    2254s      2.3s  dtlz2__NSGA-II__s06.npz
+[1238/1440]    2254s      1.9s  dtlz2__NSGA-II__s07.npz
+[1239/1440]    2254s      1.8s  dtlz2__NSGA-II__s08.npz
+[1240/1440]    2254s      1.7s  dtlz2__NSGA-II__s09.npz
+[1241/1440]    2255s      1.7s  dtlz2__NSGA-II__s10.npz
+[1242/1440]    2255s      1.7s  dtlz2__NSGA-II__s11.npz
+[1243/1440]    2255s      1.6s  dtlz2__NSGA-II__s12.npz
+[1244/1440]    2256s      1.7s  dtlz2__NSGA-II__s13.npz
+[1245/1440]    2256s      1.6s  dtlz2__NSGA-II__s14.npz
+[1246/1440]    2256s      1.6s  dtlz2__NSGA-II__s15.npz
+[1247/1440]    2256s      1.6s  dtlz2__NSGA-II__s16.npz
+[1248/1440]    2257s      1.7s  dtlz2__NSGA-II__s17.npz
+[1249/1440]    2257s      1.6s  dtlz2__NSGA-II__s18.npz
+[1250/1440]    2257s      1.7s  dtlz2__NSGA-II__s19.npz
+[1251/1440]    2257s      1.6s  dtlz2__NSGA-II__s20.npz
+[1252/1440]    2258s      1.6s  dtlz2__NSGA-II__s21.npz
+[1253/1440]    2258s      1.6s  dtlz2__NSGA-II__s22.npz
+[1254/1440]    2258s      1.7s  dtlz2__NSGA-II__s23.npz
+[1255/1440]    2258s      1.6s  dtlz2__NSGA-II__s24.npz
+[1256/1440]    2259s      1.6s  dtlz2__NSGA-II__s26.npz
+[1257/1440]    2259s      1.7s  dtlz2__NSGA-II__s25.npz
+[1258/1440]    2259s      1.6s  dtlz2__NSGA-II__s27.npz
+[1259/1440]    2260s      1.1s  zdt1__NSGA-II__s00.npz
+[1260/1440]    2260s      1.6s  dtlz2__NSGA-II__s28.npz
+[1261/1440]    2260s      1.7s  dtlz2__NSGA-II__s29.npz
+[1262/1440]    2260s      1.1s  zdt1__NSGA-II__s01.npz
+[1263/1440]    2260s      1.0s  zdt1__NSGA-II__s03.npz
+[1264/1440]    2260s      1.1s  zdt1__NSGA-II__s02.npz
+[1265/1440]    2261s      1.1s  zdt1__NSGA-II__s04.npz
+[1266/1440]    2261s      1.0s  zdt1__NSGA-II__s05.npz
+[1267/1440]    2261s      1.1s  zdt1__NSGA-II__s06.npz
+[1268/1440]    2261s      1.1s  zdt1__NSGA-II__s07.npz
+[1269/1440]    2261s      1.1s  zdt1__NSGA-II__s08.npz
+[1270/1440]    2261s      1.1s  zdt1__NSGA-II__s09.npz
+[1271/1440]    2262s      1.0s  zdt1__NSGA-II__s10.npz
+[1272/1440]    2262s      1.1s  zdt1__NSGA-II__s11.npz
+[1273/1440]    2262s      1.1s  zdt1__NSGA-II__s12.npz
+[1274/1440]    2262s      1.1s  zdt1__NSGA-II__s13.npz
+[1275/1440]    2262s      1.0s  zdt1__NSGA-II__s14.npz
+[1276/1440]    2262s      1.1s  zdt1__NSGA-II__s15.npz
+[1277/1440]    2263s      1.1s  zdt1__NSGA-II__s16.npz
+[1278/1440]    2263s      1.1s  zdt1__NSGA-II__s17.npz
+[1279/1440]    2263s      1.1s  zdt1__NSGA-II__s18.npz
+[1280/1440]    2263s      1.1s  zdt1__NSGA-II__s19.npz
+[1281/1440]    2263s      1.1s  zdt1__NSGA-II__s20.npz
+[1282/1440]    2263s      1.0s  zdt1__NSGA-II__s21.npz
+[1283/1440]    2264s      1.1s  zdt1__NSGA-II__s22.npz
+[1284/1440]    2264s      1.1s  zdt1__NSGA-II__s23.npz
+[1285/1440]    2264s      1.1s  zdt1__NSGA-II__s24.npz
+[1286/1440]    2264s      1.1s  zdt1__NSGA-II__s25.npz
+[1287/1440]    2264s      1.0s  zdt1__NSGA-II__s26.npz
+[1288/1440]    2264s      1.0s  zdt1__NSGA-II__s27.npz
+[1289/1440]    2265s      1.0s  zdt1__NSGA-II__s28.npz
+[1290/1440]    2265s      1.1s  zdt1__NSGA-II__s29.npz
+[1291/1440]    2265s      1.1s  zdt2__NSGA-II__s00.npz
+[1292/1440]    2265s      1.1s  zdt2__NSGA-II__s02.npz
+[1293/1440]    2266s      1.1s  zdt2__NSGA-II__s01.npz
+[1294/1440]    2266s      1.1s  zdt2__NSGA-II__s03.npz
+[1295/1440]    2266s      1.1s  zdt2__NSGA-II__s04.npz
+[1296/1440]    2266s      1.1s  zdt2__NSGA-II__s05.npz
+[1297/1440]    2267s      1.1s  zdt2__NSGA-II__s07.npz
+[1298/1440]    2267s      1.1s  zdt2__NSGA-II__s08.npz
+[1299/1440]    2267s      1.1s  zdt2__NSGA-II__s06.npz
+[1300/1440]    2267s      1.1s  zdt2__NSGA-II__s09.npz
+[1301/1440]    2267s      1.1s  zdt2__NSGA-II__s10.npz
+[1302/1440]    2267s      1.1s  zdt2__NSGA-II__s11.npz
+[1303/1440]    2268s      1.0s  zdt2__NSGA-II__s12.npz
+[1304/1440]    2268s      1.1s  zdt2__NSGA-II__s13.npz
+[1305/1440]    2268s      1.1s  zdt2__NSGA-II__s14.npz
+[1306/1440]    2268s      1.0s  zdt2__NSGA-II__s15.npz
+[1307/1440]    2268s      1.1s  zdt2__NSGA-II__s16.npz
+[1308/1440]    2268s      1.1s  zdt2__NSGA-II__s17.npz
+[1309/1440]    2269s      1.0s  zdt2__NSGA-II__s18.npz
+[1310/1440]    2269s      1.1s  zdt2__NSGA-II__s19.npz
+[1311/1440]    2269s      1.1s  zdt2__NSGA-II__s21.npz
+[1312/1440]    2269s      1.1s  zdt2__NSGA-II__s20.npz
+[1313/1440]    2269s      1.1s  zdt2__NSGA-II__s22.npz
+[1314/1440]    2269s      1.1s  zdt2__NSGA-II__s23.npz
+[1315/1440]    2270s      1.1s  zdt2__NSGA-II__s24.npz
+[1316/1440]    2270s      1.1s  zdt2__NSGA-II__s25.npz
+[1317/1440]    2270s      1.1s  zdt2__NSGA-II__s26.npz
+[1318/1440]    2270s      1.1s  zdt2__NSGA-II__s27.npz
+[1319/1440]    2270s      1.1s  zdt2__NSGA-II__s28.npz
+[1320/1440]    2270s      1.1s  zdt2__NSGA-II__s29.npz
+[1321/1440]    2271s      1.1s  zdt3__NSGA-II__s00.npz
+[1322/1440]    2271s      1.1s  zdt3__NSGA-II__s01.npz
+[1323/1440]    2271s      1.1s  zdt3__NSGA-II__s02.npz
+[1324/1440]    2271s      1.1s  zdt3__NSGA-II__s03.npz
+[1325/1440]    2271s      1.0s  zdt3__NSGA-II__s04.npz
+[1326/1440]    2271s      1.0s  zdt3__NSGA-II__s05.npz
+[1327/1440]    2272s      1.0s  zdt3__NSGA-II__s06.npz
+[1328/1440]    2272s      1.0s  zdt3__NSGA-II__s08.npz
+[1329/1440]    2272s      1.0s  zdt3__NSGA-II__s07.npz
+[1330/1440]    2272s      1.1s  zdt3__NSGA-II__s09.npz
+[1331/1440]    2272s      1.0s  zdt3__NSGA-II__s10.npz
+[1332/1440]    2273s      1.0s  zdt3__NSGA-II__s11.npz
+[1333/1440]    2273s      1.0s  zdt3__NSGA-II__s12.npz
+[1334/1440]    2273s      1.0s  zdt3__NSGA-II__s13.npz
+[1335/1440]    2273s      1.0s  zdt3__NSGA-II__s14.npz
+[1336/1440]    2273s      1.1s  zdt3__NSGA-II__s15.npz
+[1337/1440]    2273s      1.1s  zdt3__NSGA-II__s16.npz
+[1338/1440]    2274s      1.0s  zdt3__NSGA-II__s17.npz
+[1339/1440]    2274s      1.0s  zdt3__NSGA-II__s19.npz
+[1340/1440]    2274s      1.0s  zdt3__NSGA-II__s18.npz
+[1341/1440]    2274s      1.0s  zdt3__NSGA-II__s20.npz
+[1342/1440]    2274s      1.1s  zdt3__NSGA-II__s21.npz
+[1343/1440]    2274s      1.0s  zdt3__NSGA-II__s22.npz
+[1344/1440]    2275s      1.1s  zdt3__NSGA-II__s23.npz
+[1345/1440]    2275s      1.1s  zdt3__NSGA-II__s24.npz
+[1346/1440]    2275s      1.1s  zdt3__NSGA-II__s25.npz
+[1347/1440]    2275s      1.1s  zdt3__NSGA-II__s26.npz
+[1348/1440]    2275s      1.1s  zdt3__NSGA-II__s27.npz
+[1349/1440]    2276s      1.1s  zdt3__NSGA-II__s28.npz
+[1350/1440]    2276s      1.1s  zdt3__NSGA-II__s29.npz
+[1351/1440]    2276s      1.0s  zdt4__NSGA-II__s00.npz
+[1352/1440]    2276s      1.0s  zdt4__NSGA-II__s01.npz
+[1353/1440]    2276s      1.0s  zdt4__NSGA-II__s02.npz
+[1354/1440]    2276s      1.1s  zdt4__NSGA-II__s03.npz
+[1355/1440]    2277s      1.1s  zdt4__NSGA-II__s04.npz
+[1356/1440]    2277s      1.1s  zdt4__NSGA-II__s05.npz
+[1357/1440]    2277s      1.1s  zdt4__NSGA-II__s06.npz
+[1358/1440]    2277s      1.1s  zdt4__NSGA-II__s07.npz
+[1359/1440]    2277s      1.1s  zdt4__NSGA-II__s08.npz
+[1360/1440]    2278s      1.1s  zdt4__NSGA-II__s09.npz
+[1361/1440]    2278s      1.0s  zdt4__NSGA-II__s10.npz
+[1362/1440]    2278s      1.1s  zdt4__NSGA-II__s11.npz
+[1363/1440]    2278s      1.1s  zdt4__NSGA-II__s13.npz
+[1364/1440]    2278s      1.1s  zdt4__NSGA-II__s12.npz
+[1365/1440]    2278s      1.1s  zdt4__NSGA-II__s14.npz
+[1366/1440]    2279s      1.1s  zdt4__NSGA-II__s15.npz
+[1367/1440]    2279s      1.1s  zdt4__NSGA-II__s16.npz
+[1368/1440]    2279s      1.0s  zdt4__NSGA-II__s17.npz
+[1369/1440]    2279s      1.0s  zdt4__NSGA-II__s18.npz
+[1370/1440]    2279s      1.1s  zdt4__NSGA-II__s19.npz
+[1371/1440]    2279s      1.1s  zdt4__NSGA-II__s20.npz
+[1372/1440]    2280s      1.2s  zdt4__NSGA-II__s21.npz
+[1373/1440]    2280s      1.2s  zdt4__NSGA-II__s22.npz
+[1374/1440]    2280s      1.2s  zdt4__NSGA-II__s23.npz
+[1375/1440]    2280s      1.1s  zdt4__NSGA-II__s24.npz
+[1376/1440]    2280s      1.1s  zdt4__NSGA-II__s26.npz
+[1377/1440]    2280s      1.2s  zdt4__NSGA-II__s25.npz
+[1378/1440]    2281s      1.0s  zdt4__NSGA-II__s27.npz
+[1379/1440]    2281s      1.0s  zdt4__NSGA-II__s28.npz
+[1380/1440]    2281s      1.1s  zdt4__NSGA-II__s29.npz
+[1381/1440]    2281s      1.0s  zdt6__NSGA-II__s00.npz
+[1382/1440]    2281s      1.0s  zdt6__NSGA-II__s01.npz
+[1383/1440]    2282s      1.0s  zdt6__NSGA-II__s02.npz
+[1384/1440]    2282s      1.1s  zdt6__NSGA-II__s03.npz
+[1385/1440]    2282s      1.1s  zdt6__NSGA-II__s04.npz
+[1386/1440]    2282s      1.0s  zdt6__NSGA-II__s05.npz
+[1387/1440]    2282s      1.0s  zdt6__NSGA-II__s06.npz
+[1388/1440]    2282s      1.0s  zdt6__NSGA-II__s07.npz
+[1389/1440]    2283s      1.0s  zdt6__NSGA-II__s08.npz
+[1390/1440]    2283s      1.0s  zdt6__NSGA-II__s10.npz
+[1391/1440]    2283s      1.1s  zdt6__NSGA-II__s09.npz
+[1392/1440]    2283s      1.0s  zdt6__NSGA-II__s11.npz
+[1393/1440]    2283s      1.0s  zdt6__NSGA-II__s12.npz
+[1394/1440]    2283s      1.0s  zdt6__NSGA-II__s13.npz
+[1395/1440]    2284s      1.0s  zdt6__NSGA-II__s14.npz
+[1396/1440]    2284s      1.0s  zdt6__NSGA-II__s15.npz
+[1397/1440]    2284s      1.0s  zdt6__NSGA-II__s16.npz
+[1398/1440]    2284s      1.0s  zdt6__NSGA-II__s17.npz
+[1399/1440]    2284s      1.0s  zdt6__NSGA-II__s18.npz
+[1400/1440]    2284s      1.0s  zdt6__NSGA-II__s19.npz
+[1401/1440]    2284s      1.0s  zdt6__NSGA-II__s20.npz
+[1402/1440]    2285s      1.0s  zdt6__NSGA-II__s21.npz
+[1403/1440]    2285s      1.0s  zdt6__NSGA-II__s22.npz
+[1404/1440]    2285s      1.0s  zdt6__NSGA-II__s23.npz
+[1405/1440]    2285s      1.0s  zdt6__NSGA-II__s24.npz
+[1406/1440]    2285s      1.0s  zdt6__NSGA-II__s25.npz
+[1407/1440]    2285s      1.0s  zdt6__NSGA-II__s26.npz
+[1408/1440]    2286s      1.1s  zdt6__NSGA-II__s27.npz
+[1409/1440]    2286s      1.1s  zdt6__NSGA-II__s28.npz
+[1410/1440]    2286s      1.1s  zdt6__NSGA-II__s29.npz
+[1411/1440]    2287s      1.8s  knapsack__NSGA-II__s00.npz
+[1412/1440]    2287s      1.9s  knapsack__NSGA-II__s01.npz
+[1413/1440]    2287s      1.8s  knapsack__NSGA-II__s02.npz
+[1414/1440]    2288s      1.8s  knapsack__NSGA-II__s03.npz
+[1415/1440]    2288s      1.9s  knapsack__NSGA-II__s04.npz
+[1416/1440]    2288s      1.8s  knapsack__NSGA-II__s05.npz
+[1417/1440]    2289s      1.9s  knapsack__NSGA-II__s06.npz
+[1418/1440]    2289s      1.8s  knapsack__NSGA-II__s08.npz
+[1419/1440]    2289s      1.8s  knapsack__NSGA-II__s07.npz
+[1420/1440]    2290s      1.8s  knapsack__NSGA-II__s09.npz
+[1421/1440]    2290s      1.8s  knapsack__NSGA-II__s11.npz
+[1422/1440]    2290s      1.9s  knapsack__NSGA-II__s10.npz
+[1423/1440]    2291s      1.9s  knapsack__NSGA-II__s12.npz
+[1424/1440]    2291s      1.8s  knapsack__NSGA-II__s13.npz
+[1425/1440]    2291s      1.8s  knapsack__NSGA-II__s14.npz
+[1426/1440]    2292s      1.8s  knapsack__NSGA-II__s15.npz
+[1427/1440]    2292s      1.8s  knapsack__NSGA-II__s16.npz
+[1428/1440]    2292s      1.9s  knapsack__NSGA-II__s17.npz
+[1429/1440]    2293s      1.7s  knapsack__NSGA-II__s18.npz
+[1430/1440]    2293s      1.8s  knapsack__NSGA-II__s19.npz
+[1431/1440]    2293s      1.8s  knapsack__NSGA-II__s20.npz
+[1432/1440]    2293s      1.7s  knapsack__NSGA-II__s21.npz
+[1433/1440]    2293s      1.8s  knapsack__NSGA-II__s22.npz
+[1434/1440]    2294s      1.9s  knapsack__NSGA-II__s23.npz
+[1435/1440]    2294s      1.8s  knapsack__NSGA-II__s24.npz
+[1436/1440]    2294s      1.8s  knapsack__NSGA-II__s25.npz
+[1437/1440]    2295s      1.8s  knapsack__NSGA-II__s26.npz
+[1438/1440]    2295s      1.8s  knapsack__NSGA-II__s27.npz
+[1439/1440]    2295s      1.7s  knapsack__NSGA-II__s28.npz
+[1440/1440]    2295s      1.7s  knapsack__NSGA-II__s29.npz
+done in 2295s

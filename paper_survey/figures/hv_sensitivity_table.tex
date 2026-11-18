@@ -1,0 +1,15 @@
+\begin{tabular}{lccccc}
+\toprule
+Strategy & \multicolumn{3}{c}{Mean rank (wins)} & Same winner & Mean $\tau$ \\
+ & NSGA-II & NSGA-III & SMS-EMOA & as paper & vs.\ paper \\
+\midrule
+Adaptive (per run) & 2.07 (21) & 2.35 (11) & 1.59 (43) & 33\% & 0.16 \\
+Shared min--max, $r=1.01$ & 1.59 (38) & 2.56 (7) & 1.85 (30) & 95\% & 0.96 \\
+Shared min--max, $r=1.1$ (paper) & 1.57 (40) & 2.52 (6) & 1.91 (29) & 100\% & 1.00 \\
+Shared min--max, $r=1.5$ & 1.60 (39) & 2.45 (9) & 1.95 (27) & 92\% & 0.82 \\
+Shared min--max, $r=2.0$ & 1.59 (41) & 2.39 (8) & 2.03 (26) & 87\% & 0.78 \\
+Shared, ideal fixed at 0, $r=1.1$ & 1.55 (42) & 2.47 (8) & 1.99 (25) & 93\% & 0.82 \\
+Unnormalized, $r=1.1\times$nadir & 1.55 (40) & 2.49 (6) & 1.96 (29) & 89\% & 0.73 \\
+IGD$^+$ vs.\ pooled front & 1.69 (38) & 2.57 (5) & 1.73 (32) & 80\% & 0.73 \\
+\bottomrule
+\end{tabular}

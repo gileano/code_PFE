@@ -12,8 +12,8 @@ out in Section~\ref{sec:introduction:contributions}, preceded by a
 bibliometric overview.
 
 \textbf{Field overview}: Section~\ref{sec:bibliometric} mapped 2{,}250
-QIEA papers from 1996--2026. Multi-objective work is under a tenth of
-the field but its share has roughly doubled since 2024, and in the
+QIEA papers from 1996--2026. Multi-objective work is about a tenth of
+the field (9.1\% after correcting for screening errors measured by an audit sample, 8.9--11.7\% across the uncorrected variants) but its share has roughly doubled since 2024, and in the
 keyword network it clusters with application domains rather than with
 the operator and convergence vocabulary of QIEA design -- an early
 signal of the pattern the rest of the survey documents in detail.
@@ -27,29 +27,45 @@ and application domain.
 \textbf{RQ2} (comparison): Section~\ref{sec:feature-comparison} applied
 those axes systematically across the surveyed methods, and in doing so
 surfaced patterns the taxonomy alone had only implied: selection
-mechanisms that are varied but never reference-point-based,
-strength-based, or hypervolume-driven, with the most recent methods
-converging on NSGA-II's crowding distance; several highly cited methods
-that do not state how they combine their objectives; and a benchmarking culture in which methods are routinely
+mechanisms that are varied but, among the methods examined, never
+reference-point-based, strength-based, or hypervolume-driven, with the
+most recent methods converging on NSGA-II's crowding distance; two
+methods that, read in full, turn out to aggregate their objectives into
+a fixed weighted sum, and two highly cited methods whose abstracts do
+not say how they combine their objectives; and a benchmarking culture in which methods are routinely
 compared against that same classical baseline but rarely against their
 own QIEA-MOO siblings.
 
 \textbf{RQ3} (limitations): Section~\ref{sec:critical-analysis} traced
 that pattern, and several others like it, into per-category weaknesses
--- among them a Q-bit representation whose performance degrades as the
-number of decision variables grows on continuous problems -- and three
+-- among them a Q-bit representation whose results on continuous
+problems were observed to be weaker with more decision variables, a
+finding not yet tested by a controlled sweep -- and three
 cross-cutting problems -- reproducibility gaps, weak benchmarking
 practices, and scalability claims rarely stress-tested -- that recur
 across the field regardless of which taxonomy category a given method
 falls into. Comparing the surveyed methods with their single-objective
 baseline added one more: the rotation gate's reference solution, which
 has an obvious choice with one objective, is the component that changes
-most with several, yet only three of the surveyed methods
-document how they choose it.
+most with several, yet only six choices are documented across the
+surveyed methods, only two comparisons between them exist, and the
+recent NSGA-II-based methods leave it unspecified.
 
-\textbf{RQ4} (a concrete instance):
-Section~\ref{sec:case-study} grounded several of these abstract claims
-in a concrete worked example: this project's own block-partitioned
+\textbf{RQ4} (measurements):
+Section~\ref{sec:case-study:benchmark} tested whether these limitations
+cost performance. Two QIEA-MOO designs re-implemented from their
+documented components -- QMEA-style and QNSGA-II-style -- were
+significantly worse than NSGA-II, NSGA-III, MOEA/D and SMS-EMOA in 26
+of 32 hypervolume comparisons each at an equal evaluation budget, failed
+on the multimodal ZDT4 and DTLZ1, and were only slightly worse on the
+smooth ZDT1--ZDT3. Their one clear win, on ZDT6, and most of their
+multimodal failure were traced by a binary-coded NSGA-II control to the
+16-bit binary decoding rather than to the quantum-inspired operator.
+Within the scope of that experiment, the representation limitation is
+the largest, the operator gap is real, and the burden of proof lies with
+QIEA-MOO designs to show an advantage against both real- and
+binary-coded classical MOEAs. Section~\ref{sec:case-study} also
+grounded several methodological claims in a concrete worked example: this project's own block-partitioned
 quantum-circuit-optimization pipeline, itself a direct extension of
 \citet{ghlib2026scalable}'s scalable, block-partitioned NSGA-II
 framework. It is worth restating plainly what that case study was and was
@@ -60,7 +76,10 @@ silently mislead a cross-algorithm comparison, and how easily a
 reproducibility gap can hide even inside careful, tested development.
 It was not this survey's primary evidence, and none of its numbers
 should be read as a benchmark result for QIEA-MOO methods themselves,
-which the case study's own pipeline does not use. Full empirical
+which the case study's own pipeline does not use. Its hypervolume
+ranking proved robust to the choice of a shared reference point and
+fragile only to an adaptive one
+(Section~\ref{sec:case-study:hypervolume}). Full empirical
 validation of that pipeline -- including the mutation-scheme and
 hybrid-local-search ablations Section~\ref{sec:case-study:mutation}
 explicitly left unresolved, pending re-verification on the pipeline's
@@ -68,9 +87,11 @@ corrected code -- is the responsibility of a separate, forthcoming
 empirical results paper, not this one.
 
 Section~\ref{sec:open-challenges} closed by turning the critical
-analysis forward rather than only backward: untested pairings between
-the Q-bit representation and the reference-point, strength-based, and
-hypervolume-driven selection paradigms,
+analysis forward rather than only backward: untested pairings, among
+the surveyed methods, between the Q-bit representation and the
+reference-point, strength-based, and hypervolume-driven selection
+paradigms (an earlier SPEA2-based QIEA is reported secondhand but could
+not be verified),
 an interference-based operator not yet demonstrated in the
 multi-objective setting, concrete extensions
 to the case-study pipeline drawn from adjacent quantum-computing

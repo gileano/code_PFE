@@ -16,10 +16,11 @@ binary problem simply observes each Q-bit, \citet{olvera2023continuous}
 must additionally decode each observed binary string into
 floating-point values, fixing how many Q-bits represent each variable
 -- a design decision with no equivalent in the original
-formalism~\citep{han2002qea} to constrain it, and one with a measurable
-cost: the same study found the quantum-inspired variants' performance
-degrading as the number of decision variables, and so of Q-bits,
-grew. Two papers that both
+formalism~\citep{han2002qea} to constrain it, and one with a possible
+cost: the same study observed weaker quantum-inspired results on its
+10-variable problems and attributed them to uncertainty growing with
+the number of Q-bits, though without a controlled sweep over the
+number of variables. Two papers that both
 describe themselves as using ``the Q-bit representation'' may therefore
 be doing meaningfully different things once a continuous problem is
 involved, which weakens how much a shared representation label actually
@@ -36,14 +37,21 @@ combinatorial problems specifically.
 already noted that interference, named alongside superposition and
 entanglement as a general source of QIEA design inspiration
 (Section~\ref{sec:introduction}), has no dedicated implementation in the
-multi-objective methods surveyed here, even though the earliest
+multi-objective methods examined here (eight of the 13 from abstracts
+only; \citet{kim2006qmea}'s abstract names interference among QMEA's
+principles without saying how, and \citet{wang2014powertrain}'s
+flowchart names a ``quantum interference'' step that their text never
+defines), even though the earliest
 single-objective QIEA was built around an interference
-crossover~\citep{narayanan1996qiga}. Taken together with how much of each surveyed
-method's actual variation step reduces to the single rotation-gate
-update rule from \citet{han2002qea} -- superposition-based sampling in
-\citet{guzel2022qnsga2} and entanglement-driven crossover in
-\citet{kumar2026eahqnsga2} are each one additional operator layered on
-top of, not a replacement for, that same rotation gate -- this raises a
+crossover~\citep{narayanan1996qiga}. Taken together with how much of
+each surveyed method's actual variation step reduces to the single
+rotation-gate update rule from \citet{han2002qea} -- superposition-based
+sampling in \citet{guzel2022qnsga2} and the coupling of correlated
+decision variables in \citet{kumar2026eahqnsga2} are each one
+additional operator layered on top of, not a replacement for, that same
+rotation gate, and \citet{olvera2023continuous}'s SQMEA, which replaces
+the rotation gate with an H/X-gate crossover, is the one confirmed
+departure from it -- this raises a
 concrete risk for the field: that ``quantum-inspired'' is doing more
 rhetorical work in motivating a paper's framing than algorithmic work in
 its actual contribution, since the operator-type axis in practice offers
@@ -56,15 +64,36 @@ methods use a range of selection mechanisms -- NSGA-II's crowding
 distance, Pareto ranking with an archive, preference-based archive
 selection, an adaptive grid, decomposition, and weighted sums
 (Section~\ref{sec:taxonomy:selection}) -- but two weaknesses stand out.
-First, four of the surveyed methods, all among the most cited, do not state in
-their abstracts how their objectives are combined at
-all~\citep{wang2014powertrain,mousavi2019uav,deng2020gate,hussain2022moqiga}.
-A reader cannot tell from the abstract whether such a method searches
-for a Pareto front or optimizes a single weighted objective, which is
-the most basic fact about a multi-objective method. Second, none of the
-surveyed methods pairs the Q-bit representation with NSGA-III's
-reference-point niching, SPEA2's density estimator, or SMS-EMOA's
-hypervolume-driven selection. This gap is worth weighing
+First, not every method presented as multi-objective searches for a
+Pareto front. Table~\ref{tab:objective-handling} classifies the 13 by
+how they handle their objectives, and by the evidence the
+classification rests on. Seven rank by Pareto dominance, with or without
+an archive, preference or grid (for APMQEA and QNSGA-II this is inferred
+from a secondary summary or from the method's name); one decomposes the problem in the
+MOEA/D manner; one combines a weighted sum in its Q-bit component with
+Pareto sorting in its permutation component. These are genuine
+multi-objective methods: they return a set of trade-off solutions.
+Two methods, by contrast, are single-objective in practice, whatever
+their framing. \citet{mousavi2019uav} fold three criteria into one
+fixed-weight sum (their Eq.~8) and rotate toward its single best
+solution, and \citet{wang2014powertrain} state that they convert their
+two objectives into a single one by a normalized weighted sum (their
+Eq.~15); both return one solution per weight setting. For two methods,
+both among the most cited, the abstracts do not say whether they rank
+by Pareto dominance or aggregate, and the full texts could not be
+obtained~\citep{deng2020gate,hussain2022moqiga}. That a reader cannot
+settle this from the abstract -- the most basic fact about a
+multi-objective method -- is itself a reporting weakness, and both
+full texts that did settle it (the powertrain and UAV QGAs) showed
+aggregation. Second, among the methods examined (eight of the 13 from
+abstracts only), none pairs
+the Q-bit representation with NSGA-III's reference-point niching,
+SPEA2's density estimator, or SMS-EMOA's hypervolume-driven selection.
+An earlier exception may exist outside the surveyed set:
+\citet{li2007hqga}'s group describes, in a technical report, a 2005
+quantum-inspired multi-objective framework by Meshoul, Mahdi and
+Batouche as ``based on SPEA2''; that paper could not be obtained, so the
+pairing is reported secondhand and not verified here. This gap is worth weighing
 against results that postdate most of the surveyed
 QIEA-MOO papers: \citet{deng2025nsga3guarantees} give NSGA-III the first
 proven approximation guarantees of its lineage, and
@@ -74,15 +103,46 @@ benchmark problem where NSGA-II's best proven guarantee is only
 roughly a factor of two. Neither result implies NSGA-II's
 crowding-distance selection is a poor empirical choice in general, and
 neither has been evaluated in combination with a Q-bit representation
-specifically -- but they do mean the QIEA-MOO literature surveyed here
-has not yet adopted the two selection paradigms that now have the
-strongest theoretical grounding, while its most recent methods have converged on
-NSGA-II's.
+specifically -- but they do mean the QIEA-MOO methods surveyed here
+have not adopted the two selection paradigms that now have the
+strongest theoretical grounding, while the most recent of them have
+converged on NSGA-II's.
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{How the surveyed methods handle their objectives, with the
+    evidence each classification rests on (FT: full text; Abs: abstract;
+    Sec: secondary source). ``Genuinely MO'' means the method searches
+    for a set of trade-off solutions rather than a single aggregated
+    optimum.}
+  \label{tab:objective-handling}
+  \begin{tabularx}{\textwidth}{@{}p{3.4cm}Xp{1.0cm}p{1.6cm}@{}}
+    \toprule
+    Method & Objective handling & Basis & Genuinely MO? \\
+    \midrule
+    QMEA~\citep{kim2006qmea} & Pareto dominance, external archive & Abs, Sec & Yes \\
+    HQGA~\citep{li2007hqga} & Random weighted sum (Q-bit part) + non-dominated sorting (permutation part) & Abs & Yes (hybrid) \\
+    MQEA-PS~\citep{kim2011mqeaps} & Non-dominated sorting; preference-based archive & Abs & Yes \\
+    MOQEA~\citep{zhang2012moqeavrp} & Pareto dominance (``Challenge Cup'' rules); fixed-size archive truncated by a self-adaptive grid & FT & Yes \\
+    APMQEA~\citep{lu2013apmqea} & Pareto-based (secondary summary only) & Sec & Probably \\
+    Powertrain QGA~\citep{wang2014powertrain} & Normalized fixed-weight sum, explicitly converted to one objective (Eq.~15) & FT & No \\
+    UAV QGA~\citep{mousavi2019uav} & Fixed-weight sum with penalty (Eq.~8) & FT & No \\
+    IPOQEA~\citep{deng2020gate} & Not stated & Abs & Unknown \\
+    MOQIGA~\citep{hussain2022moqiga} & Not stated & Abs & Unknown \\
+    QNSGA-II~\citep{guzel2022qnsga2} & Non-dominated sorting + crowding (inferred from NSGA-II) & Abs & Yes (inferred) \\
+    Olvera et al.~\citep{olvera2023continuous} & Non-dominated sorting + crowding; archive (QMOEA, SQMEA) & FT & Yes \\
+    MOQEA/D~\citep{deng2024moqead} & Decomposition into scalar subproblems & Abs & Yes \\
+    EAH-QNSGA-II~\citep{kumar2026eahqnsga2} & Non-dominated sorting + crowding; archive; local search ranks moves by a weighted sum, accepts by dominance & FT & Yes \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
 \textbf{Hybridization with classical MOEAs.} Hybridization in the
-three NSGA-II-based methods is uniformly shallow in the same direction: a Q-bit
+three NSGA-II-based methods is shallow in the same direction: a Q-bit
 representation and one or two quantum-inspired operators are grafted
-onto an otherwise unmodified classical MOEA loop
+onto NSGA-II's selection, which is kept unchanged (Kumar et al.\ add an
+external archive and a per-generation local search around it)
 (Section~\ref{sec:taxonomy:hybridization}), rather than the classical
 algorithm's selection or archiving logic itself being redesigned around
 what a quantum-inspired representation makes available (for instance,
@@ -96,16 +156,17 @@ objectives -- so a deeper integration has been shown to be possible,
 but the recent methods have not followed it. A second, related weakness is
 evaluative rather than architectural: as already noted from
 Table~\ref{tab:feature-comparison-performance}
-(Section~\ref{sec:feature-comparison}), every reported performance claim
-in the surveyed set that could be confirmed compares the proposed method
-against a classical baseline -- NSGA-II in most cases, conventional
-planning approaches in \citet{kumar2026eahqnsga2}'s case -- and no two
-independently published QIEA-MOO methods among those surveyed are
-benchmarked against each other in the sources gathered for this survey.
-The only QIEA-MOO-to-QIEA-MOO comparisons are against the authors' own
-variants: \citet{kim2011mqeaps} against their earlier MQEA, and
-\citet{olvera2023continuous} across three variants they adapted
-themselves. A field in which new
+(Section~\ref{sec:feature-comparison}), the reported performance claims
+that could be confirmed compare the proposed method mainly against
+classical baselines, NSGA-II in most cases, and no two independently
+published QIEA-MOO methods among those surveyed are benchmarked against
+each other in the sources gathered for this survey. Comparisons with
+other quantum-inspired methods are rare: \citet{kim2011mqeaps} compare
+against their own earlier MQEA, \citet{olvera2023continuous} across
+three variants they adapted themselves, and
+\citet{kumar2026eahqnsga2} against quantum-inspired PSO, quantum-inspired
+Jaya and EAQGA (alongside NSGA-II and MOEA/D), over 30 runs but without
+significance tests. A field in which new
 methods are routinely shown to beat the same baseline, but rarely
 compared against their own siblings, cannot yet support a claim about
 which hybridization choice is preferable within the QIEA-MOO cluster
@@ -121,9 +182,10 @@ quantum problem domain, as in this survey's own case study
 (Section~\ref{sec:case-study}) and its foundational
 reference~\citep{ghlib2026scalable}. Within the first cluster, most
 papers additionally validate on a single problem or a single real-world
-instance -- one EV-charging-siting case study, one airport's
-operational data~\citep{deng2020gate}, one vehicle
-design~\citep{wang2014powertrain} -- rather than a shared benchmark
+instance -- one airport's operational data~\citep{deng2020gate}, one
+vehicle design~\citep{wang2014powertrain}, a few data sets of one
+charging-siting problem~\citep{kumar2026eahqnsga2} -- rather than a
+shared benchmark
 suite spanning multiple problem sizes or domains; the continuous-space
 study of \citet{olvera2023continuous}, with its 16-problem standard
 suite, and MQEA-PS's use of the DTLZ suite~\citep{kim2011mqeaps} are the
@@ -150,18 +212,30 @@ multi-objective method has to replace that target with something chosen
 from a set of non-dominated solutions, and this choice decides where on
 the front each Q-bit individual is pulled. It is therefore as much a
 part of the method's diversity mechanism as its crowding distance or
-archive. Yet among the surveyed methods, only three answers are
-documented -- a random draw from a non-dominated archive in the
-QMEA/MQEA line~\citep{kim2009mqea,ryu2014dmqea}, a randomly weighted sum
-of the objectives in \citet{li2007hqga}'s hybrid, and one
-single-objective subproblem per Q-bit string in
-\citet{deng2024moqead}'s MOQEA/D. The only comparison between
-alternatives is within the MQEA line, where \citet{kim2011mqeaps}
-change which solutions enter the archive the references are drawn from
-(preference-based instead of dominance-based) and report better results.
-No method compares choosing the reference by crowding distance, by
-reference direction, or by hypervolume contribution. The
-selection-axis finding above (four of the most-cited methods do not
+archive. Among the surveyed methods, six answers are documented
+(Section~\ref{sec:taxonomy:objectives}): a random draw from a
+non-dominated archive in the QMEA/MQEA
+line~\citep{kim2009mqea,ryu2014dmqea} and in
+\citet{zhang2012moqeavrp}'s MOQEA; a randomly weighted sum of the
+objectives in \citet{li2007hqga}'s hybrid; one single-objective
+subproblem per Q-bit string in \citet{deng2024moqead}'s MOQEA/D; the
+single best solution of a fixed weighted sum in
+\citet{mousavi2019uav} and \citet{wang2014powertrain}; and, in \citet{olvera2023continuous}, either a
+crowding-distance tournament between two first-front solutions or a
+block-wise assignment of archive members sorted by the first decision
+variable. Two comparisons between alternatives exist.
+\citet{kim2011mqeaps} change which solutions enter the archive the
+references are drawn from (preference-based instead of dominance-based)
+and report better results, and \citet{olvera2023continuous} find the
+sorted, block-wise assignment better than the crowding-distance
+tournament. No method compares choosing the reference by reference
+direction or by hypervolume contribution. For the other methods the
+choice is not documented; \citet{kumar2026eahqnsga2}'s full text, for
+example, uses an $x_{\mathrm{best}}$ in its rotation rule without
+defining it for three objectives. \citet{olvera2023continuous} make the
+same observation: ``in the literature, there is no clear information of
+the procedure to select the `best individual'\,'' (p.~13158). The
+selection-axis finding above (two of the most-cited methods do not
 state how they combine objectives) has a counterpart here: the part of
 the algorithm that is genuinely new in the multi-objective setting is
 also the part least often specified or studied.
@@ -173,9 +247,17 @@ criterion~\citep{han2004hepsilon}. In a multi-objective setting, that
 same convergence means the population is collapsing onto one point of a
 front it is supposed to cover. Mechanisms that slow or bound it, such as
 the H$_\epsilon$ gate's floor on each probability~\citep{han2004hepsilon},
-were designed for the single-objective case. No surveyed
-QIEA-MOO method was found that adapts them to, or evaluates them for, the
-multi-objective case.
+were designed for the single-objective case. No surveyed QIEA-MOO
+method was found that adapts them to, or evaluates them for, the
+multi-objective case. The closest is \citet{olvera2023continuous}'s
+SQMEA, whose crossover puts every Q-bit on which an individual and its
+reference agree back into equal superposition with a Hadamard gate
+-- a built-in brake on convergence, applied every generation rather
+than triggered by stagnation. \citet{zhang2012moqeavrp} take a
+different route to the same end: they shrink the rotation angle in
+crowded regions of the front, in proportion to the number of archive
+members sharing a grid cell, so that convergence slows where the front
+is already covered.
 
 \textbf{Single-objective benchmarks transfer more directly than
 single-objective results.} The 0/1 knapsack problem is used on both
@@ -234,9 +316,12 @@ instance of a broader benchmarking weakness: comparisons in this
 literature are typically run against one baseline, on one problem or
 instance, without the kind of multi-seed statistical treatment that
 would distinguish a genuine improvement from run-to-run variance.
-\citet{olvera2023continuous}'s 30-run, hypothesis-tested comparison on
-a standard benchmark suite shows the more rigorous alternative is
-feasible within this literature. Even that, however, would not by
+\citet{olvera2023continuous}'s 30-run comparison on a standard
+benchmark suite shows that a broader protocol is feasible within this
+literature, although their tests pool the 16 per-problem means into one
+t-test per algorithm pair at $\alpha=0.001$, rather than testing each
+problem, and \citet{kumar2026eahqnsga2}'s 30-run comparison reports no
+significance tests at all. Even a fully per-problem protocol would not by
 itself close the gap: \citet{patrausanu2026thomae} observe that ZDT, DTLZ,
 WFG, and CEC all exhibit only smooth variation between a solution's
 inputs and its objective values, and propose discrete multidimensional
@@ -268,10 +353,12 @@ application-domain discussion are each evaluated at a single scale
 rather than across a size sweep, so a method's reported performance says
 little about how it would behave on a substantially larger instance of
 the same problem. Where problem size does vary, the signal is not
-reassuring: \citet{olvera2023continuous}'s quantum-inspired variants
-lost ground as the number of decision variables increased, which the
-authors attribute to the Q-bit representation's intrinsic uncertainty
-growing with the number of Q-bits. This survey's own case study again illustrates the point
+reassuring: \citet{olvera2023continuous} observe weaker
+quantum-inspired results on their 10-variable problems and theorize
+that the Q-bit representation's uncertainty grows with the number of
+Q-bits -- an observation across different problems rather than a
+controlled sweep, but the only size-related evidence in the surveyed
+set. This survey's own case study again illustrates the point
 concretely, on the quantum-circuit-optimization side rather than the
 QIEA-MOO side: its own fidelity-estimation subsystem required distinct,
 per-circuit-family scaling fixes and qubit-count ceilings before it

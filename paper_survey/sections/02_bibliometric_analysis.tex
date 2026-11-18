@@ -15,10 +15,19 @@ contextual background against which those methods are evaluated.
 \subsection{Data and Method}
 \label{sec:bibliometric:method}
 
-OpenAlex~\citep{priem2022openalex}, a fully open index of
-scholarly works covering all major publishers, was queried on 3 October 2026. Two
-queries were run against titles and abstracts, restricted to
-publication years 1996--2026:
+\paragraph{Database.}
+A single database was used: OpenAlex~\citep{priem2022openalex}, a
+fully open index of scholarly works that aggregates Crossref, PubMed,
+institutional repositories and publisher feeds and covers all major
+publishers. It was chosen over Scopus and Web of Science because the
+authors had no subscription to either, and because an open index lets
+every query and every record be released with the paper and re-run by
+anyone. It was queried through its public API
+(\texttt{api.openalex.org/works}) on 3 October 2026, using the
+\texttt{title\_and\_abstract.search} filter, which matches the query
+against each record's title and abstract (hyphens inside phrases are
+ignored, so ``quantum-inspired'' also matches ``quantum inspired''), and
+the \texttt{publication\_year:1996-2026} filter. Two queries were run:
 \begin{itemize}
   \item \textbf{QIEA query:} \texttt{"quantum-inspired evolutionary" OR
     "quantum-inspired genetic" OR "quantum evolutionary algorithm" OR
@@ -33,25 +42,72 @@ publication years 1996--2026:
     \emph{to} quantum problems), and is used only for the publication
     trend.
 \end{itemize}
-Each result set was then cleaned in four steps. (1) Only peer-reviewed
-document types were kept (journal articles, conference papers, book
-chapters, books, reviews, and dissertations), dropping preprints,
-software, and datasets; this removed, among others, several dozen
-near-duplicate repository uploads dated 2026. (2) Only English-language
-records were kept, matching Section~\ref{sec:introduction:scope}. (3)
-Each record's title and abstract, as returned by OpenAlex, was checked
-locally for the query terms. OpenAlex also matches records on text it
-does not return, such as some publisher-withheld abstracts, and this
-step removed off-topic matches (e.g.\ quantum-dot physics papers) at the
-cost of also dropping some genuine records whose abstract is not
-available. (4) Records with the same normalized title were merged,
-keeping the most-cited version. The cleaning reduced the QIEA query
-from 2{,}835 records to 2{,}250 papers, and the broad query from 935
-to 558.
+\paragraph{Eligibility criteria.}
+A record was \emph{included} if (i) it is a journal article, conference
+paper, book chapter, book, review, or dissertation (OpenAlex
+\texttt{type} field); (ii) it is in English, or OpenAlex gives no
+language; (iii) one of the query phrases occurs in the title or
+abstract that OpenAlex actually returns for it; and (iv) it was
+published in 1996--2026. A record was \emph{excluded} if it is a
+preprint, dataset, software deposit, or other non-peer-reviewed item,
+if OpenAlex marks it as retracted or as paratext (front matter, tables
+of contents), or if it is a deposit on the Zenodo repository (which
+alone contributed about 60 near-duplicate uploads dated 2026).
 
-A paper was tagged multi-objective if its title, abstract, or keywords
-mention multi-, many-, bi-, two-, three-, or four-objective
-optimization or Pareto optimality. Keyword clusters were built from
+\paragraph{Screening and deduplication.}
+Screening was automated and applied in the order of
+Figure~\ref{fig:bibliometric-flow}, which gives the number of records
+removed at each step for the QIEA query. (1) Document type, retraction
+and paratext ($-181$). (2) Language ($-51$). (3) Term verification: the
+title and abstract returned by OpenAlex were checked locally against
+the case-insensitive regular expression
+\begin{quote}\small\ttfamily
+quantum[\textbackslash s-]+inspired[\textbackslash s-]+(evolutionary|genetic)\\
+| quantum[\textbackslash s-]+(evolutionary|genetic)[\textbackslash s-]+algorithm\\
+| \textbackslash bQIEAs?\textbackslash b
+\end{quote}
+\noindent OpenAlex
+also matches records on text it does not return, such as some
+publisher-withheld abstracts or full texts; this step removed such
+off-topic matches (e.g.\ quantum-dot physics papers) at the cost of also
+dropping some genuine records whose abstract is not available ($-262$).
+(4) Deduplication: titles were normalized (lower-cased, all
+non-alphanumeric characters removed) and records with the same
+normalized title were merged, keeping the most-cited version, which
+merges conference and journal versions published under the same title
+and duplicate OpenAlex entries ($-91$). The QIEA query went from
+2{,}835 records to 2{,}250 papers, and the broad query from 935 to 558
+(type $-180$, language $-12$, terms $-166$, duplicates $-19$). Two
+publication years that OpenAlex gives incorrectly for early papers were
+corrected by hand from their DOIs. The 2{,}250 papers were not
+screened individually; the 13 papers selected for in-depth analysis
+(Section~\ref{sec:introduction:scope}) were checked one by one, and the
+accuracy of the automated screening was measured on an audit sample
+(below).
+
+\begin{figure}[H]
+  \centering
+  \input{figures/bibliometric_flow.tex}
+  \caption{Identification and screening of the QIEA corpus
+    (PRISMA-style). Counts are produced by
+    \texttt{bibliometric\_analysis.py} from the OpenAlex records
+    retrieved on 3 October 2026.}
+  \label{fig:bibliometric-flow}
+\end{figure}
+
+\paragraph{Multi-objective tagging.}
+A paper was tagged multi-objective if its title, abstract, or OpenAlex
+keywords match the case-insensitive expression
+\begin{quote}\small\ttfamily
+(multi|many|bi|two|three|four|tri)[\textbackslash s-]*objective
+| \textbackslash bpareto
+\end{quote}
+\noindent i.e.\ mention multi-,
+many-, bi-, two-, three-, or four-objective optimization or Pareto
+optimality. The robustness of this rule is tested in
+Section~\ref{sec:bibliometric:trend}.
+
+\paragraph{Keyword clusters and citations.} Keyword clusters were built from
 the keywords OpenAlex assigns to each paper: synonyms were merged, the
 query terms themselves (present in nearly every record) were removed,
 and keywords occurring in at least 20 papers were kept. This gave 55
@@ -81,6 +137,100 @@ the 2{,}250 papers (9.6\%) are tagged multi-objective. The share was
 16.6\% over 2024--2026 (61 of 367 papers). The recent recovery of the
 field as a whole is therefore disproportionately multi-objective, which
 is part of the case for a survey focused on QIEA-for-MOO specifically.
+
+Because the share rests on a text match and on one set of query
+phrases, it was recomputed under alternative choices
+(Table~\ref{tab:bibliometric-robustness}). Changing the tagging rule
+moves it by less than one percentage point: 8.9\% when only titles and
+keywords are searched, 9.8\% when ``multiple objectives'',
+``conflicting objectives'', ``multi-criteria'' and ``non-dominated''
+are also accepted, and 10.0\% when the 355 papers without an abstract
+are left out. The query phrases matter more. They do not match QIEAs
+named after their host algorithm: QNSGA-II~\citep{guzel2022qnsga2}
+(``quantum computing-inspired approach'') and
+EAH-QNSGA-II~\citep{kumar2026eahqnsga2} (``quantum-inspired NSGA-II'')
+are both absent from the corpus. A supplementary query,
+\begin{quote}\small\ttfamily
+("quantum-inspired" OR "quantum computing-inspired") AND\\
+("NSGA" OR "MOEA" OR "evolutionary" OR "genetic algorithm"\\
+\hspace*{1em}OR "differential evolution"),
+\end{quote}
+\noindent cleaned in the same way, retrieves both of them and 354 papers not in the QIEA corpus,
+25.1\% of which are tagged multi-objective. Added to the corpus, they
+raise the overall share to 11.7\% (304 of 2{,}604) and the 2024--2026
+share to 20.2\%. Not all of these extra papers are QIEAs, however --
+the query also matches, for example, quantum-inspired particle swarm
+papers -- so these figures overstate the effect; the audit below
+corrects for it.
+
+\paragraph{Audit of the automated screening.}
+To measure the screening's error, a stratified random sample of 120
+records -- 40 tagged multi-objective, 40 not tagged, and 40 retrieved
+only by the supplementary query -- was checked against primary records
+(script \texttt{bibliometric\_audit.py}, audit sheet
+\texttt{data/audit\_sample.csv}). For each record, title, year, venue
+and document type were compared with Crossref and the publisher's
+landing page, and relevance was judged from the publisher's abstract
+where it could be retrieved (47 records), otherwise from the OpenAlex
+abstract (67) or the title (6). The audit was carried out with AI
+assistance (Claude), consistent with the disclosure in
+Section~\ref{sec:introduction:scope}. A random subset of 20 records
+(stratified, 7/7/6) was then re-checked by hand by the first author
+against the publishers' pages, who agreed with all of the AI-assisted
+labels (20 of 20). Four
+results matter. (i) Of the core corpus records, 90\% (tagged) and
+92\% (not tagged) are genuine QIEA papers; the false positives are
+papers that use a QIEA only as a baseline, surveys, and other
+quantum-inspired metaheuristics such as ant colony optimization.
+(ii) The multi-objective tag is accurate: 92\% of tagged records are
+multi-objective (95\% Wilson interval 80--97\%), and none of the 39
+decidable untagged records is (upper bound 9\%). Several true
+positives combine their objectives in a weighted sum while calling
+themselves multi-objective, as two of the surveyed methods do
+(Section~\ref{sec:critical-analysis:per-category}). (iii) Only 33\%
+of the supplementary query's extra records are QIEAs; most are
+quantum-inspired swarm, annealing or other non-evolutionary methods.
+(iv) Metadata errors are rare: no title mismatches, two year mismatches
+(OpenAlex giving the year before the publisher's), one document-type
+mismatch, and one record whose abstract belongs to a different paper;
+the main defect is a missing venue, mostly for IEEE conference papers
+(12 of 37 and 12 of 31 checkable core records). Fourteen records had no
+reachable primary record (mostly CNKI pages). Scaling each stratum's
+audited rates to its size gives an audit-corrected multi-objective
+share of genuine QIEA papers of 9.1\% (bootstrap 95\% interval
+7.8--10.5\%) for the corpus, and 10.7\% (8.8--13.0\%) when the
+genuine QIEAs found only by the supplementary query are added. The
+conclusions drawn above therefore hold: multi-objective work is about
+one QIEA paper in ten (9--11\% after correction, 8.9--11.7\% across
+all uncorrected variants), and its share has about doubled in
+2024--2026.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Sensitivity of the multi-objective share of the QIEA corpus
+    to the tagging rule and the query, and after correcting for
+    screening errors measured by the audit. Sources:
+    \texttt{data/bibliometric\_summary.json} (\texttt{mo\_robustness})
+    and \texttt{data/audit\_summary.json}.
+    The supplementary query was retrieved on 18 November 2026.}
+  \label{tab:bibliometric-robustness}
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Variant & Multi-objective & Papers & Share \\
+    \midrule
+    Rule of Section~\ref{sec:bibliometric:method} (reported) & 215 & 2{,}250 & 9.6\% \\
+    Title and keywords only & 201 & 2{,}250 & 8.9\% \\
+    Extended term list & 220 & 2{,}250 & 9.8\% \\
+    Papers with an abstract only & 190 & 1{,}895 & 10.0\% \\
+    Supplementary query, papers not in corpus & 89 & 354 & 25.1\% \\
+    Corpus plus supplementary query & 304 & 2{,}604 & 11.7\% \\
+    \midrule
+    Audit-corrected, corpus & -- & -- & 9.1\% \\
+    Audit-corrected, corpus plus supplementary & -- & -- & 10.7\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 The broad query (Figure~\ref{fig:bibliometric-trend}(b)) follows a
 different curve: between 7 and 24 papers a year over 2005--2020, then a
@@ -356,9 +506,19 @@ rather than one optimum.
 \subsection{Limitations of the Analysis}
 \label{sec:bibliometric:limitations}
 
-Four limitations apply. OpenAlex has broad coverage but imperfect
-metadata (e.g.\ occasional incorrect publication years), so some
-errors may remain in the long tail. The keywords are assigned automatically, not by
+Seven limitations apply. Only one database was searched; OpenAlex's
+coverage is broad, but the counts are not directly comparable with
+Scopus- or Web-of-Science-based studies. The query phrases miss QIEAs
+named after their host algorithm (``quantum-inspired NSGA-II''), which
+are more often multi-objective than the rest; the supplementary query
+of Section~\ref{sec:bibliometric:trend} bounds the effect on the
+multi-objective share. Screening was automated: about one record in
+ten of the corpus is not a QIEA paper (Section~\ref{sec:bibliometric:trend}),
+so counts are approximate, and the audit itself was AI-assisted, with
+only 20 of its 120 records verified by hand, and based on publisher
+abstracts for only 47 of them. OpenAlex has broad
+coverage but imperfect metadata (e.g.\ occasional incorrect publication
+years), so some errors may remain in the long tail. The keywords are assigned automatically, not by
 authors, so the clusters describe OpenAlex's reading of each abstract.
 The multi-objective tag is a text match, which will miss papers that
 describe several objectives without these terms and include some that

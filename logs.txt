@@ -1,6 +1,6 @@
 PROJECT LOG — Quantum Circuit Optimization with Genetic Algorithms
 Generated: 2026-08-18
-Last updated: 2026-10-27
+Last updated: 2026-11-18
 
 NOTE ON THIS FILE (2026-09-07): condensed from a much longer (~1700-line)
 narrative at user request -- it had grown too big to be useful. Kept: current
@@ -108,6 +108,40 @@ generate_report.py tables energy_proxies_by_circuit/_by_algorithm:
   (qaoa_maxcut) to 394s (hw_efficient_ansatz) mean per run.
 - Energy itself is not measured; RAPL logging in run_experiment.py was
   considered and deliberately skipped for now.
+
+UPDATE (2026-10-28 to 2026-11-18): survey migrated to the MDPI template,
+submitted to Processes, and returned with a MAJOR REVISION (2 reviewers,
+~10-day deadline; full record in journal.txt, 2026-11-18 entry). The
+225-run baseline now lives in paper_survey/data/baseline_225/
+(generate_report.py reproduces its tables byte-identically).
+Pipeline-relevant findings from the revision:
+- The baseline is effectively BI-objective: the third objective
+  (C = chromosome length) is 12 in every front of all 225 runs, because
+  point mutation never changes chromosome length. Only the swap/add/
+  delete mutation schemes make C vary. Candidate (untested) explanation
+  for NSGA-III's weak fair HV: its 91 Das-Dennis reference directions
+  span a 3-objective simplex while every solution lies on a 2-objective
+  edge. Test in the empirical paper: NSGA-III with 2-objective reference
+  directions, or with variable-length mutation.
+- HV reference-point sensitivity (paper_survey/hv_sensitivity.py, reads
+  baseline_225 front_raw): the fair-HV ranking NSGA-II < SMS-EMOA <
+  NSGA-III (mean rank over 75 runs) holds under every shared reference
+  point (1.01-2.0), an ideal point fixed at 0, no normalization, and
+  IGD+; 80-95% same per-run winner as the paper's r=1.1. Adaptive
+  per-run HV agrees with it in only 33% of runs. The NSGA-II vs
+  SMS-EMOA margin is small (IGD+ mean rank 1.69 vs 1.73); NSGA-III last
+  is robust.
+- Block sizes in the baseline: 1-7 qubits (5.0 blocks per run on
+  average), so per-block exact fidelity costs <= 4^7 per gate.
+- Injection threshold actually used by the baseline: fid_threshold =
+  0.9999 (run_experiment default), not the 0.999 function default.
+- New, separate from the pipeline: paper_survey/qiea_benchmark/
+  (QMEA-style and QNSGA-II-style QIEAs vs pymoo NSGA-II/III, MOEA/D,
+  SMS-EMOA + binary-coded NSGA-II control; ZDT/DTLZ/knapsack, 30 seeds;
+  ./run_all.sh ~40 min). QIEAs significantly worse in 26/32 HV
+  comparisons each; their ZDT6 win is ~97% a 16-bit binary-encoding
+  effect. Not part of M1_finale; relevant if the empirical paper ever
+  adds a Q-bit block optimizer.
 
 ROADMAP:
 1. OPEN: start empirical-paper results write-up.
@@ -338,6 +372,9 @@ OPEN ITEMS (consolidated)
   open checks listed there). See PRIORITY SHIFT above.
 - Optional: fixed-reference per-generation HV for plot_moo_history (see
   2026-10-23 UPDATE above).
+- Empirical paper: test the constant-C explanation for NSGA-III (see
+  2026-11-18 UPDATE); report fronts as bi-objective when mutation_scheme
+  is "point", or switch the baseline to a variable-length scheme.
 - Explain NSGA-III's ~1.9x end-to-end wall-clock (see PRIORITY SHIFT
   UPDATEs; the stage split is measured, the cause is not) -- relevant
   to the empirical paper, not blocking the survey. Next step: time what

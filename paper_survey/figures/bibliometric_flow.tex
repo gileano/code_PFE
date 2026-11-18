@@ -1,0 +1,22 @@
+% PRISMA-style flow of the QIEA corpus (Section 2.1). Counts from
+% data/bibliometric_summary.json ("filter_steps" and "mo_robustness"),
+% written by bibliometric_analysis.py.
+\begin{tikzpicture}[
+    font=\footnotesize,
+    box/.style={draw, rounded corners=2pt, align=center, text width=5.0cm, minimum height=0.85cm},
+    excl/.style={draw, dashed, align=left, text width=5.2cm, minimum height=0.85cm},
+    arr/.style={-{Stealth[length=2mm]}},
+    node distance=0.45cm and 0.6cm]
+  \node[box] (id)   {\textbf{Identification}\\ OpenAlex, title+abstract search,\\ 1996--2026: $n=2{,}835$};
+  \node[box, below=of id] (s1) {Peer-reviewed records: $n=2{,}654$};
+  \node[box, below=of s1] (s2) {English-language records: $n=2{,}603$};
+  \node[box, below=of s2] (s3) {Query terms present in returned\\ title/abstract: $n=2{,}341$};
+  \node[box, below=of s3] (inc) {\textbf{Included (QIEA corpus)}\\ unique titles: $n=2{,}250$};
+  \node[box, below=of inc] (mo) {Tagged multi-objective: $n=215$ (9.6\%)\\ $\rightarrow$ in-depth set: 10 most-cited\\ MO QIEA papers (+3 recent, Sec.~\ref{sec:introduction:scope})};
+  \node[excl, right=of s1] (e1) {Excluded $n=181$: preprints, datasets,\\ software, repository uploads,\\ retracted records, paratext};
+  \node[excl, right=of s2] (e2) {Excluded $n=51$: non-English};
+  \node[excl, right=of s3] (e3) {Excluded $n=262$: query terms not in\\ the returned title/abstract\\ (off-topic, or no abstract)};
+  \node[excl, right=of inc] (e4) {Merged $n=91$: duplicate titles\\ (most-cited version kept)};
+  \foreach \a/\b in {id/s1, s1/s2, s2/s3, s3/inc, inc/mo} \draw[arr] (\a) -- (\b);
+  \foreach \a/\b in {s1/e1, s2/e2, s3/e3, inc/e4} \draw[arr] (\a.east) -- (\b.west);
+\end{tikzpicture}

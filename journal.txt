@@ -37,7 +37,7 @@ Load-bearing points not obvious from the bib alone:
   Sections 2-5.
 
 =====================================================================
-DRAFT STATUS (as of 2026-10-27)
+DRAFT STATUS (as of 2026-11-18)
 =====================================================================
 All 8 sections drafted (Sections 1-2 on 2026-09-10, 3-8 on 2026-09-11),
 followed by a full narrative-coherence review (2026-09-11) and a
@@ -396,26 +396,122 @@ plus Energy Systems, using the two hypothetical Section 7 scenarios.
 Processes is single-blind, so author names stay. Regular submission, no
 Special Issue.
 
-Known remaining weaknesses (as of 2026-10-08; the earlier three -- only 5
-methods, gilea2026waste rows, drafting language -- are resolved, see above):
-- Most rows of the 13-method Section 5 tables rest on abstracts only;
-  hussain2022moqiga and lu2013apmqea abstracts still not retrieved
-  (supervisor says they exist; ScienceDirect blocks automated access --
-  user could paste them). "(no abstract available)" removed from the
-  table 2026-10-23; cells still read "Not confirmed".
-- Finish anonymization for double-blind review if the venue needs it
-  (GitHub URL, Sibiu affiliation, self-citations; see 2026-10-27).
-- Check the target venue's AI-disclosure policy against the narrowed
-  Acknowledgements (2026-10-27).
-- Open from the 2026-10-23 pass: verify the FADSE subsection and the
-  "inherited from Ghlib" list; make github.com/gileano/code_PFE public
-  before submission (cited in Section 7); ask the supervisor why he
-  highlighted six references without comment (deng2020gate, li2007hqga,
-  ding2008qcircuits, krylov2019qeqea, chou2022qcsynthesis,
-  li2025aqeaqas).
-- chou2022qcsynthesis full text not seen (closed access): if it is
-  multi-objective, the "no MO QIEA on a quantum problem" claim (abstract,
-  4.6, 8.1) must change.
+2026-11-18: MAJOR REVISION for Processes (paper_survey/review1.txt,
+review2.txt; ~10-day deadline). Response letter:
+paper_survey/Response_to_Reviewers.docx (styled from the user's
+Review_Feedback_190126.docx; reviewer text red, answers green), generated
+with response_review{1,2}.txt by make_response_docx.py -- edit the text
+there, not the .docx. Build: 64 pages, no undefined refs.
+- R1.1/R2.5 bibliometrics: full eligibility/screening restored (PRISMA
+  flow = Fig 1, figures/bibliometric_flow.tex; supervisor's 2026-10-23 cut
+  reversed, user agreed). MO-share robustness (Table 1): 8.9-10.0% across
+  tagging rules; query misses host-named hybrids (QNSGA-II, EAH-QNSGA-II
+  absent from corpus) -> supplementary "expanded" query (retrieved
+  2026-11-18) gives up to 11.7%; abstract/conclusion now "about a tenth
+  (8.9-11.7%)". OpenAlex now needs an API key for cursor paging; script
+  falls back to page paging (OPENALEX_API_KEY optional). Manual audit:
+  bibliometric_audit.py, data/audit_sample.csv (120 records, 3 strata).
+  User asked Claude to do the audit -> done AI-ASSISTED (checked_by
+  column; disclosed in Sec 2.2 and in R2.5). Results: ~90% of core
+  records are genuine QIEAs; MO tag 92% precise, 0/39 misses; only 33%
+  of supplementary-query extras are QIEAs (mostly quantum-inspired
+  swarm/annealing); metadata errors rare (2 years, 1 type, 1 wrong
+  abstract; missing venue for many IEEE conference papers); 14 records
+  unreachable (CNKI). Audit-corrected MO share 9.1% [7.8, 10.5] (core),
+  10.7% [8.8, 13.0] (core + genuine supplementary QIEAs) -- replaces the
+  earlier "up to 11.7%" upper estimate. The user then hand-checked the
+  20 spot_check rows (4,5,7,10,21,26,35,43,44,46,54,64,73,78,85,86,96,
+  107,108,120) against publisher pages: 20/20 agree (human_check column;
+  reported in Sec 2.2 + R2.5; summarize prints human_spot_check).
+  CSV gotcha: LibreOffice's default import also splits on ";" -- notes
+  with semicolons shifted columns in rows 2,15,19,... (hid row 85 from the
+  filter); repaired, user's saved copy kept as
+  data/audit_sample.user_saved.csv. Import with Comma only.
+- AI disclosure (Sec 1.1 + Acknowledgments) extended to this revision's
+  uses AND, at the user's decision (2026-11-18), to drafting/revising
+  parts of the text and the LaTeX manuscript -- supersedes the
+  2026-10-27 narrowing. R2.5 says so.
+- R1.2: axis-boundaries paragraph + Table 4 in Section 4.
+- R1.3/R1.4/R2.1: full texts found for only 3 of 13 (Olvera, Mousavi,
+  Kumar; paper_survey/fulltexts/, gitignored; detail in
+  fulltext_extraction.md). Corrections applied in Secs 4-9: Mousavi =
+  fixed weighted sum (not genuinely MO); 6 documented rotation-reference
+  choices + 2 comparisons; SQMEA has no rotation gate, uses H gate in
+  crossover; Kumar per-generation local search, 4 data sets, 5 baselines.
+  New Table 8 (objective handling, all 13). Claims scoped to "methods
+  examined; 10 of 13 from abstracts". Meshoul et al. 2005 (SPEA2-based
+  Q-bit, secondhand via Li & Rudolph) mentioned as unverified.
+  Later the same day the user added zhang2012moqeavrp + wang2014powertrain
+  (Hindawi OA) -> 5 of 13 read in full, 8 abstract-only. Zhang = Pareto
+  (archive + self-adaptive grid, crowding-scaled rotation angle); Wang =
+  fixed weighted sum ("single objective"), flowchart names an undefined
+  "quantum interference" step. Counts now: weighted sum 2 (Mousavi,
+  Wang), unknown 2 (deng2020gate, hussain2022moqiga); interference claim
+  = "no MO method defines one; two name one without defining it".
+  Meshoul + chou2022qcsynthesis still "wait" (gap claim kept as "no QIEA
+  explicitly framed as MO").
+- R1.5: new Sec 7.3 formulation/constraints/algorithm choice/complexity.
+  FINDING: chromosome-length objective C is constant (=12) in all 225
+  baseline runs (point mutation) -> baseline effectively bi-objective;
+  offered in 8.1 as candidate explanation for NSGA-III's last place
+  (91 3-obj reference directions vs a 2-obj edge). Untested.
+- R1.6: hv_sensitivity.py (data/hv_sensitivity_*.csv, Table 14): ranking
+  NSGA-II < SMS-EMOA < NSGA-III (mean rank) under every shared reference
+  point (1.01-2.0), ideal-at-0, unnormalized, and IGD+; 80-95% same
+  per-run winner; adaptive HV agrees only 33%. NSGA-II vs SMS-EMOA gap
+  small (IGD+ 1.69 vs 1.73).
+- R1.7/R2.3: equation-level formulations for both hypothetical scenarios
+  (still no runs, by choice).
+- R1.8: quantum-inspired vs quantum vs classical-on-quantum-problem
+  paragraph in 8.1 (no quantum advantage from Q-bits).
+- R1.9/R2.4: Sec 8.5 rewritten with peers (PlatEMO/pymoo/jMetal) and
+  implemented-vs-planned Table 17. User confirmed (incl. that
+  patrausanu2024frameworks supports it): FADSE is jMetal-based
+  and ships classical MOEAs; only distributed evaluation (+checkpointing)
+  implemented; QIEAs, adaptive operators, scheduler, benchmark interfaces
+  planned. Abstract FADSE sentence rewritten (user approved).
+- R1.10/R2.2: NEW BENCHMARK, Sec 7.1 (sections/07a_benchmark.tex;
+  paper_survey/qiea_benchmark/, one command ./run_all.sh, ~40 min).
+  QMEA-style + QNSGA-II-style re-implementations vs pymoo NSGA-II/III,
+  MOEA/D, SMS-EMOA (+ binary-coded NSGA-II control), ZDT1-4/6, DTLZ1-2,
+  KP 250-2, 30 seeds, equal budgets. QIEAs significantly worse in 26/32
+  HV comparisons each; fail on ZDT4/DTLZ1; ZDT6 win ~97% encoding effect
+  (control); QNSGA-II best knapsack IGD. Section 7 retitled "Benchmarking
+  Case Studies" and reframed (pipeline = classical MOEA on quantum
+  problem, kept for methodology). Abstract, intro (RQ4), conclusion
+  updated. Bib +5 (ishibuchi2015igdplus, zitzler2000zdt, deb2005dtlz,
+  blank2020pymoo, holm1979; Crossref-checked except Holm, no DOI).
+- Build after all of the above: 66 pages, no undefined refs, no new
+  overfull boxes (benchmark tables extend into MDPI's left margin).
+  Response_to_Reviewers.docx: 11 pages, no pending (highlighted)
+  passages left. NEXT: user reviews everything, then commit.
+- Highlighted-changes PDF for the revision: `./build.sh diff [REV]` ->
+  paper_survey/main_highlighted.pdf (67 pages; latexdiff against the
+  submitted commit 7bd0a1ec by default; red strike-through = removed,
+  blue underline = added). latexdiff skips the preamble, where MDPI keeps
+  \abstract/\keyword, so latexdiff_preamble.py diffs those separately
+  via a placeholder. Tables scaled with \resizebox (Tables 10-11) show only
+  their caption as new. Generated files are gitignored, like main.pdf.
+- Not committed (user confirms commits).
+
+Known remaining weaknesses (as of 2026-11-18; older items resolved or
+superseded are dropped -- see the dated entries above for their history):
+- 8 of the 13 in-depth methods still rest on abstracts (closed access):
+  kim2006qmea, li2007hqga, kim2011mqeaps, lu2013apmqea, deng2020gate,
+  hussain2022moqiga, deng2024moqead, guzel2022qnsga2.
+- chou2022qcsynthesis full text not seen: if it is multi-objective, the
+  "no QIEA explicitly framed as MO on a quantum problem" claim (abstract,
+  4.6, 8.1) must change. Meshoul et al. 2005 (SPEA2-based, secondhand)
+  unverified.
+- Make github.com/gileano/code_PFE public before resubmission (cited in
+  Section 7); the "inherited from Ghlib" list is still from repo history.
+- Supervisor's six highlighted references (deng2020gate, li2007hqga,
+  ding2008qcircuits, krylov2019qeqea, chou2022qcsynthesis, li2025aqeaqas)
+  are "for further research" (user, 2026-11-18) -- no action needed now.
+- Abstract is over MDPI's ~200 words (user's choice since 2026-10-30).
+- (Superseded: anonymization -- Processes is single-blind; AI disclosure
+  -- GenAI paragraph in Section 1.1 + Acknowledgments, and the audit's
+  AI assistance is disclosed in Section 2.2.)
 - Top-10 most-cited paragraphs in Section 2 are abstract-based.
 - (Resolved: the 13-row Section 5 tables are page-breakable xltabular,
   so fitting on one page is no longer required.)

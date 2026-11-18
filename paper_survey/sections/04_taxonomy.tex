@@ -24,6 +24,80 @@ five axes, Section~\ref{sec:taxonomy:objectives} sets out the contrast
 between single- and multi-objective QIEAs, which cuts across all of
 them.
 
+\paragraph{Axis boundaries.}
+To keep the axes from overlapping, each of the first three is tied to
+one component of the generic evolutionary loop
+(initialize $\rightarrow$ decode and evaluate $\rightarrow$ select
+$\rightarrow$ vary $\rightarrow$ repeat), and the fourth describes where
+the loop as a whole comes from rather than any component
+(Table~\ref{tab:taxonomy-axes}). The \emph{representation} axis covers
+only what an individual stores and how it is turned into an evaluable
+solution: Q-bit amplitudes or angles, the observation (collapse) step,
+and any decoding to integers, permutations or reals. The
+\emph{operator} axis covers how the stored state is changed: rotation
+gates, NOT and Hadamard-type gates, $H_\epsilon$ bounds, interference,
+migration, and the crossover and mutation applied to observed
+solutions. The \emph{selection} axis covers which solutions survive,
+are archived, or guide the search: how objectives are compared or
+combined (Pareto dominance, weighted aggregation, decomposition,
+preference), ranking, density estimation, and archive maintenance. The
+\emph{hybridization} axis records provenance: whether the loop is
+inherited from a named classical MOEA, built specifically for the
+method, or merged with another metaheuristic. Three boundary cases
+recur, and are resolved as follows. (i) The rotation gate's
+\emph{reference solution} belongs to the operator axis, since it fixes
+the direction of variation, even when it is drawn from an archive that
+the selection axis maintains; the archive itself belongs to selection.
+(ii) A method that substitutes Q-bit operators into NSGA-II is coded
+twice, once per axis, without double counting: selection
+``dominance + crowding'', hybridization ``named-MOEA variant''. The
+selection axis states what the mechanism is; the hybridization axis
+states that it was inherited unchanged. (iii) A permutation, integer or
+real-valued component that runs \emph{alongside} a Q-bit component
+(as in \citet{li2007hqga}) is a hybridization with another
+metaheuristic, whereas decoding Q-bits into such values is
+representation.
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{The five taxonomy axes, the part of the algorithm each one
+    covers, and the values used to code the surveyed methods in
+    Section~\ref{sec:feature-comparison}.}
+  \label{tab:taxonomy-axes}
+  \begin{tabularx}{\textwidth}{@{}p{2.2cm}p{3.6cm}X@{}}
+    \toprule
+    Axis & Covers & Values \\
+    \midrule
+    Representation & Genotype and genotype-to-solution mapping
+      & Q-bit (amplitude or angle) observed to binary; Q-bit decoded to
+        integer, permutation or real; real-valued quantum-inspired
+        (e.g.\ sampling around a quantum ``center''); domain-specific,
+        non-quantum \\
+    Operator & Variation of the stored state
+      & Rotation gate (lookup table, adaptive or fixed angle; reference
+        solution: best-so-far, archive member, weighted objective,
+        other); NOT/Hadamard/$H_\epsilon$; interference; entanglement-
+        inspired coupling; migration; classical crossover/mutation on
+        observed solutions \\
+    Selection & Survival, archiving and objective handling
+      & Objective handling: Pareto dominance, weighted aggregation,
+        decomposition, preference, not stated. Mechanism: crowding
+        distance, external archive, grid, reference points,
+        strength/density, indicator (hypervolume) \\
+    Hybridization & Origin of the overall loop
+      & Named-MOEA variant (selection inherited unchanged); bespoke
+        multi-objective QIEA; hybrid with another metaheuristic (GA,
+        PSO, local search) \\
+    Application & Problem evaluated on
+      & Problem class (benchmark, knapsack, scheduling, routing,
+        design, \ldots) and decision-variable type (binary, integer,
+        permutation, continuous, mixed); classical vs.\
+        quantum-computing problem \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
 \subsection{Single- vs.\ Multi-Objective QIEAs}
 \label{sec:taxonomy:objectives}
 
@@ -46,7 +120,9 @@ ones, so every QIEA-MOO method must decide which of them each Q-bit
 individual rotates toward. The QMEA/MQEA line of work answers by
 updating each Q-bit individual toward non-dominated solutions in an
 archive~\citep{kim2009mqea}, drawn at random, a step its authors call
-global random migration~\citep{ryu2014dmqea}. This turns
+global random migration~\citep{ryu2014dmqea}; \citet{zhang2012moqeavrp}'s
+MOQEA does the same, drawing the reference at random from its
+non-dominated set (their Section~3.5). This turns
 the reference choice into a diversity mechanism in its own right:
 different individuals are pulled toward different parts of the front
 rather than all toward one point. \citet{li2007hqga}'s hybrid
@@ -56,16 +132,35 @@ objectives with randomly drawn weights, so that for each weight vector
 there is again a single best solution to rotate toward.
 \citet{deng2024moqead}'s MOQEA/D gives a third: it decomposes the
 problem into single-objective subproblems and assigns each Q-bit string
-its own, so each string again has a single best solution. Outside the
-surveyed methods, \citet{ho2013vectorqea} go further and redesign the
-QEA for multiple objectives, with a fitness assignment that counts how
-many objectives a solution improves and by how much, and a redesigned
-rotation-angle update. For the
-NSGA-II-hybridized methods
-(Section~\ref{sec:taxonomy:hybridization}), the sources gathered for
-this survey describe the outer NSGA-II loop in detail but do not, at
-the level of detail that could be confirmed, state how the rotation gate's
-reference solution is chosen.
+its own, so each string again has a single best solution.
+\citet{mousavi2019uav} give a fourth, degenerate answer: they fold
+their three criteria into one fixed-weight sum (their Eq.~8) and rotate
+every individual toward the single best solution of that sum, which
+makes the method single-objective in practice. \citet{wang2014powertrain}
+do the same with two objectives: they convert the problem into a
+single objective by a normalized weighted sum (their Eq.~15) and take
+the best individual of that sum as the next generation's evolutionary
+goal (their Figure~2). The full text of
+\citet{olvera2023continuous} documents two more. In their adaptation of
+QEMEA, the reference is the winner of a binary tournament between two
+random first-front solutions, decided by crowding distance (their
+Section~3.1); in QMOEA and in their proposed SQMEA, archive and
+population are both sorted by the first decision variable and archive
+members are assigned to individuals block-wise (Sections~3.2
+and~3.3.2). They compare the two and report that the sorted, block-wise
+assignment works better. That makes six documented answers among the
+surveyed methods. \citet{olvera2023continuous} themselves note that
+``in the literature, there is no clear information of the procedure to
+select the `best individual'\,'' (p.~13158). Outside the surveyed
+methods, \citet{ho2013vectorqea} go further and redesign the QEA for
+multiple objectives, with a fitness assignment that counts how many
+objectives a solution improves and by how much, and a redesigned
+rotation-angle update. For the NSGA-II-hybridized methods
+(Section~\ref{sec:taxonomy:hybridization}) the question stays open:
+\citet{kumar2026eahqnsga2}'s full text gives the rotation angle in terms
+of $f(x_{\mathrm{best}})-f(x)$ but defines neither $x_{\mathrm{best}}$
+nor the scalar $f$ for its three objectives, and the abstract of
+\citet{guzel2022qnsga2} does not address it.
 
 Two smaller differences follow from the same cause. First, the
 single-objective QEA keeps one reference solution per individual, while
@@ -102,7 +197,16 @@ decision vector is real-valued rather than binary:
 but add an explicit decoding step after it, converting each observed
 binary string into floating-point decision variables before fitness
 evaluation -- so that the precision with which a real value can be
-represented is bounded by how many Q-bits are allotted to it.
+represented is bounded by how many Q-bits are allotted to it (16 per
+variable in their experiments; their SQMEA instead measures a single
+quantum register into integer genes). Permutation problems need a
+further step: \citet{zhang2012moqeavrp} give each customer of their
+routing problem $\lceil\log_2 L\rceil$ Q-bits, observe them into
+integers, use those integers as random keys to sort the customers into
+a route, and then split the route among vehicles as capacity and time
+windows require (their Sections~3.3--3.4); \citet{wang2014powertrain}
+decode Q-bits into eleven real-valued design parameters without stating
+the number of Q-bits per parameter.
 Representations can therefore be placed along a range: at one extreme,
 purely binary (combinatorial) problems, where the observed bit string
 \emph{is} the solution and no decoding is needed; at the other,
@@ -128,20 +232,33 @@ this distinction is revisited under application domain
 
 The operator axis asks which quantum-mechanical phenomenon a method
 draws its variation operator from. The dominant choice by far, across
-essentially every method surveyed, is the rotation-gate operator of
+the surveyed methods whose operators could be determined, is the rotation-gate operator of
 Eq.~\ref{eq:qgate}, which nudges each Q-bit's amplitude pair toward
 whichever basis state a lookup table favors given the current
 individual's fitness relative to the best solution found so
-far~\citep{han2002qea,vivek2025fss}. Beyond the rotation gate, two
+far~\citep{han2002qea,vivek2025fss}. Its angle is usually fixed or
+follows a schedule; \citet{zhang2012moqeavrp} instead tie it to
+diversity, setting $\theta=0.5s\pi/n$, where $n$ is the number of
+archive members sharing the reference's grid cell, so that rotation is
+large in sparse regions and small in crowded ones (their Eq.~3.7). The one confirmed exception is
+\citet{olvera2023continuous}'s proposed SQMEA, which uses no rotation
+gate at all: it initializes its register with Hadamard gates and varies
+it by a crossover that applies a Hadamard gate wherever an individual
+and its archive-assigned reference agree and an X gate elsewhere
+(their Algorithm~6); their adaptations of QEMEA and QMOEA keep an
+$R_y$ rotation with a linearly decreasing angle plus X-gate mutation.
+Beyond the rotation gate, two
 further quantum phenomena recur, layered on top of rather than replacing
 it: superposition, exploited by \citet{guzel2022qnsga2}'s QNSGA-II to
 diversify sampling around the current population and reportedly speed
-convergence relative to a plain NSGA-II baseline, and entanglement,
-exploited by \citet{kumar2026eahqnsga2}'s EAH-QNSGA-II as an
-entanglement-driven crossover operator that couples pairs of individuals
-more tightly than independent single-point crossover would, combined
-with an adaptive (rather than fixed-table) quantum rotation step and a
-local-search refinement pass. The word
+convergence relative to a plain NSGA-II baseline (from its abstract;
+the full text could not be obtained), and entanglement, exploited by
+\citet{kumar2026eahqnsga2}'s EAH-QNSGA-II as an operator that couples
+pairs of correlated decision variables (candidate sites) within one
+Q-bit individual through a $(|00\rangle+|11\rangle)$-style joint
+update, combined with an adaptive, $\tanh$-scaled rotation step,
+classical crossover and mutation, and a hybrid local search applied to
+archive members after every generation. The word
 ``superposition'' alone does not mark a method as quantum-inspired,
 however: \citet{florea2023superposition}'s ``superposition of
 populations'' runs NSGA-II and SPEA2 concurrently, each producing a
@@ -149,8 +266,18 @@ share of every generation set by its recent solution quality, with no
 quantum-inspired representation or operator involved. Interference -- the third quantum
 phenomenon named alongside superposition and entanglement in
 Section~\ref{sec:introduction} as a general source of QIEA design
-inspiration -- has no multi-objective method in the currently surveyed
-set built explicitly around it as a variation operator. It does appear
+inspiration -- has no multi-objective method in the surveyed set built
+explicitly around it as a variation operator, among the methods
+examined (eight of the 13 from abstracts only). Two methods name it
+without defining it. The abstract of
+\citet{kim2006qmea} lists interference, with uncertainty and
+superposition, among the principles QMEA employs; whether that refers
+to a distinct operator or to the rotation-gate update, as in Han and
+Kim's own framing, could not be checked without the full text. The
+flowchart of \citet{wang2014powertrain} (their Figure~2) includes a
+step ``perform quantum interference'' between the evaluation and the
+rotation-gate update, but the text neither defines nor describes it,
+and their method is single-objective in practice (see below). It does appear
 on the single-objective side, and earlier than the rotation gate itself:
 \citet{narayanan1996qiga}'s quantum-inspired genetic algorithm for the
 travelling salesman problem, the earliest QIEA covered here, keeps several
@@ -172,11 +299,14 @@ reference-point-based, strength/density-based, decomposition-based, and
 hypervolume-driven. Across the surveyed methods, selection is
 more varied than the recent literature alone suggests. The three recent
 NSGA-II-based methods inherit NSGA-II's selection \emph{unchanged}:
-\citet{guzel2022qnsga2}'s QNSGA-II and \citet{kumar2026eahqnsga2}'s
-EAH-QNSGA-II both retain its crowding distance verbatim, as do the three
-continuous-space algorithms of \citet{olvera2023continuous}, applying
-their quantum-inspired operators only to how new candidates are
-generated, not to how the population is ranked or pruned. The older
+\citet{guzel2022qnsga2}'s QNSGA-II (inferred from its abstract, which
+does not describe selection), \citet{kumar2026eahqnsga2}'s
+EAH-QNSGA-II, and the three continuous-space algorithms of
+\citet{olvera2023continuous} rank by non-dominated sorting and crowding
+distance, applying their quantum-inspired operators to how new
+candidates are generated, not to how the population is ranked. Kumar et
+al.\ and two of Olvera et al.'s algorithms (QMOEA and SQMEA) add an
+external elitist archive truncated by crowding distance. The older
 QMEA/MQEA line ranks by Pareto dominance and keeps an external
 non-dominated archive~\citep{kim2006qmea,kim2009mqea}, and MQEA-PS
 fills that archive by user preference instead of
@@ -186,10 +316,17 @@ PESA~\citep{knowles2000paes,corne2000pesa}. \citet{deng2024moqead}'s
 MOQEA/D decomposes the problem into single-objective subproblems, the
 MOEA/D paradigm. \citet{li2007hqga} combine a randomly weighted sum of
 the objectives, in their Q-bit component, with non-dominated sorting and
-population trimming in a permutation-based component. The remaining
-four methods do not state their selection mechanism in their
-abstracts~\citep{wang2014powertrain,mousavi2019uav,deng2020gate,hussain2022moqiga}.
-What none of the surveyed methods does is pair a Q-bit representation with
+population trimming in a permutation-based component.
+\citet{mousavi2019uav} use a fixed-weight sum of their three criteria
+with a constraint penalty (their Eq.~8) and no Pareto ranking, so their
+method is single-objective in practice; so is
+\citet{wang2014powertrain}'s, which explicitly converts its two
+objectives into one by a normalized weighted sum (their Eq.~15). The
+remaining two methods do not state their selection mechanism in their
+abstracts~\citep{deng2020gate,hussain2022moqiga},
+and their full texts could not be obtained.
+Among the methods examined (eight of the 13 from abstracts only), none
+pairs a Q-bit representation with
 reference-point-based (NSGA-III-style), strength/density-based
 (SPEA2-style), or hypervolume-driven (SMS-EMOA-style) selection, even
 though the first two have recently gained the strongest theoretical
@@ -197,6 +334,12 @@ guarantees of their lineages
 (Section~\ref{sec:critical-analysis:per-category}).
 Section~\ref{sec:critical-analysis} treats this absence as a candidate
 limitation rather than evidence that these paradigms are unsuitable.
+Nothing in the Q-bit representation prevents them: selection acts on
+the observed, ordinary solutions and their objective values, not on the
+Q-bits, so any classical selection scheme can replace crowding distance
+in the same way the NSGA-II hybrids adopted it. The absence therefore
+concerns the original algorithms, not what a modification or hybrid
+could add.
 This project's own case study pairs all three of NSGA-II, NSGA-III, and
 SMS-EMOA selection with a classical (non-quantum-inspired) chromosome,
 so it demonstrates the reverse pairing is viable, but on the domain-
@@ -217,11 +360,13 @@ itself as an explicit variant of a single classical MOEA -- NSGA-II in
 every case found -- with the Q-bit
 representation and one or two
 quantum-inspired operators substituted into the generation step, while
-the outer non-dominated-sorting-plus-crowding-distance loop is left
-otherwise intact (\citet{guzel2022qnsga2},
-\citet{kumar2026eahqnsga2}). \citet{olvera2023continuous} follow the
+the outer non-dominated-sorting-plus-crowding-distance selection is
+kept (\citet{guzel2022qnsga2}, as far as its abstract shows;
+\citet{kumar2026eahqnsga2}, who add an external archive and a
+per-generation local search around it). \citet{olvera2023continuous} follow the
 same pattern twice over: their proposed SQMEA is explicitly a
-quantum-inspired version of NSGA-II, and NSGA-II (in both binary- and
+quantum-inspired version of NSGA-II (with an added archive and an
+H/X-gate crossover in place of the rotation gate), and NSGA-II (in both binary- and
 floating-point-coded form) is also one of the classical baselines they
 compare against.
 A second design point, older and more common among the most-cited
@@ -267,7 +412,8 @@ allocation~\citep{deng2020gate,deng2024moqead}, robot path
 planning~\citep{kim2011mqeaps}, UAV task
 allocation~\citep{mousavi2019uav}, electric-vehicle powertrain
 design~\citep{wang2014powertrain}, and electric-vehicle
-charging-station siting~\citep{kumar2026eahqnsga2}. In every one
+charging-station siting, on three public charging-session data sets and
+the IEEE 33-bus distribution system~\citep{kumar2026eahqnsga2}. In every one
 of these, ``quantum'' describes the algorithm's inspiration, not the
 problem: knapsacks, schedules, routes, airport gates, vehicles, and
 charging networks are entirely classical objects. The second cluster is the
@@ -282,10 +428,19 @@ circuits at the gate level~\citep{ding2008qcircuits}, design or
 synthesize circuits for given gate
 libraries~\citep{krylov2019qeqea,chou2022qcsynthesis}, and search
 parameterized-circuit architectures for quantum neural
-networks~\citep{li2025aqeaqas}. This survey did not, however, find a
-\emph{multi-objective} QIEA applied to a quantum-computing problem
-domain, even though such problems are naturally multi-objective --
+networks~\citep{li2025aqeaqas}. One of these is not clearly
+single-objective: \citet{chou2022qcsynthesis}'s abstract speaks of
+finding ``optimal solutions on an efficient frontier'', and how it
+handles its objectives could not be determined without the full text,
+which could not be obtained. This survey did not, however, find a QIEA
+explicitly framed as \emph{multi-objective} and applied to a
+quantum-computing problem domain, even though such problems are naturally multi-objective --
 fidelity against depth and gate count in this survey's own case study.
 Whether that combination would offer any advantage over either cluster
 alone is an open question, revisited as a candidate future direction
-in Section~\ref{sec:open-challenges}.
+in Section~\ref{sec:open-challenges}. Both clusters run on classical
+hardware: in the second, the quantum circuit is the object being
+optimized and its fidelity is computed by classical simulation, so
+neither cluster involves quantum computation, and a Q-bit encoding of a
+circuit would not change that (Section~\ref{sec:open-challenges:raised}
+discusses this distinction).

@@ -1,0 +1,202 @@
+\subsection{QIEA-MOO versus Classical MOEAs on Standard Benchmarks}
+\label{sec:case-study:benchmark}
+
+Sections~\ref{sec:taxonomy}--\ref{sec:critical-analysis} identify
+limitations of QIEA-MOO -- binary Q-bit decoding of continuous
+variables, a single operator family with no diversity-restoring
+mechanism, and selection inherited from NSGA-II or built around an
+archive -- but a survey alone cannot say whether they cost optimization
+performance or are only gaps in the literature. This subsection
+measures it. Because the surveyed methods' code is not public
+(Section~\ref{sec:critical-analysis:cross-cutting}), two representative
+designs were re-implemented from their documented components and
+compared with four classical MOEAs at an equal evaluation budget.
+
+\paragraph{Algorithms.}
+Both QIEAs use Han and Kim's Q-bit chromosome~\citep{han2002qea},
+observation into a bit string, the rotation gate with Han and Kim's
+lookup table and a fixed angle $\Delta\theta=0.01\pi$, and the
+$H_\epsilon$ bound~\citep{han2004hepsilon}; continuous variables are
+decoded from 16 Q-bits each, as in
+\citet{olvera2023continuous}. They differ in the two components the
+survey found to vary most. The \emph{QMEA-style} algorithm, following
+the QMEA/MQEA line~\citep{kim2006qmea,kim2009mqea,ryu2014dmqea}, keeps an
+external archive of non-dominated solutions and rotates each Q-bit
+individual toward an archive member drawn at random. The
+\emph{QNSGA-II-style} algorithm, following the NSGA-II
+hybrids~\citep{guzel2022qnsga2,kumar2026eahqnsga2}, merges the observed
+solutions into a parent population reduced by unmodified NSGA-II
+non-dominated sorting and crowding distance. The classical algorithms
+are pymoo's~\citep{blank2020pymoo} NSGA-II, NSGA-III, MOEA/D and
+SMS-EMOA (steady-state, as originally proposed) with default operators
+(SBX and polynomial mutation on continuous problems; two-point crossover
+and bit-flip mutation on the knapsack). A seventh algorithm,
+\emph{NSGA-II (bin)}, is a control: NSGA-II with two-point crossover and
+bit-flip mutation operating on exactly the QIEAs' bit strings and
+16-bit decoding, so that the effect of the binary representation can be
+separated from the effect of the quantum-inspired operator.
+Table~\ref{tab:qiea-benchmark-design} lists which components follow the
+literature and which are the authors' choices, since the sources leave
+several of them unspecified (Section~\ref{sec:critical-analysis:so-to-mo}).
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{Components of the two re-implemented QIEA-MOO designs:
+    documented in the surveyed sources, or chosen by the authors where
+    the sources are silent. Full details in
+    \texttt{qiea\_benchmark/README.md}.}
+  \label{tab:qiea-benchmark-design}
+  \begin{tabularx}{\textwidth}{@{}p{3.6cm}Xp{2.0cm}@{}}
+    \toprule
+    Component & Setting & Source \\
+    \midrule
+    Q-bit chromosome, observation & Han--Kim Q-bits, initial
+      probability $0.5$~\citep{han2002qea} & Documented \\
+    Rotation gate & Han--Kim lookup table, fixed $\Delta\theta=0.01\pi$
+      & Documented (SO) \\
+    ``$f(x)\geq f(b)$'' with several objectives & $x$ weakly dominates
+      the reference $b$ & Our choice \\
+    $H_\epsilon$ bound & probabilities kept in $[\epsilon,1-\epsilon]$,
+      $\epsilon=1/L$ & Documented; value our choice \\
+    Continuous decoding & 16 bits per variable, plain binary
+      & Bits documented; code our choice \\
+    Q-bit individuals & 10 (Han--Kim practice), fixed by a pilot on
+      separate seeds; returned set of 100 (92) as for the MOEAs
+      & Our choice \\
+    Other variation & none (observation is the only source of new
+      solutions) & Our choice \\
+    QMEA-style reference & random archive member & Documented \\
+    QMEA-style archive bound & 100 (92), nearest-neighbour truncation
+      & Our choice \\
+    QNSGA-II-style selection & NSGA-II sorting and crowding, unchanged
+      & Documented \\
+    QNSGA-II-style reference & winner of a crowded binary tournament
+      & Our choice \\
+    Superposition sampling, entanglement, adaptive angles &
+      not implemented & Omitted \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{Problems, budget, and indicators.}
+The test problems are ZDT1--ZDT4 and ZDT6~\citep{zitzler2000zdt}
+(two objectives, 30 or 10 variables), DTLZ1 and
+DTLZ2~\citep{deb2005dtlz} (three objectives, 7 and 12 variables) in
+pymoo's default sizes, and a bi-objective 0/1 knapsack with 250 items,
+generated as in~\citet{zitzler1999spea} with the same greedy repair for
+every algorithm, since QIEAs are binary-native and QMEA was designed for
+it. Every algorithm gets 25{,}000 evaluations on the bi-objective
+problems and 40{,}000 on DTLZ, a population (or archive) of 100 (92 for
+three objectives), and 30 independent runs with seeds 0--29. The
+indicators follow Section~\ref{sec:background:moo}: hypervolume with a
+fixed per-problem normalization and a fixed reference point of $1.1$ on
+every axis -- never an adaptive one
+(Section~\ref{sec:case-study:hypervolume}); IGD against the true
+Pareto front (for the knapsack, against the union of all non-dominated
+solutions found); spacing; and wall-clock time. Each QIEA is compared
+with each classical MOEA by a two-sided Wilcoxon rank-sum test,
+Holm-corrected~\citep{holm1979} over the 64 comparisons of each
+indicator; the comparisons with the control form a separate family of
+16. The 1{,}680 runs took about 40 minutes on the laptop of
+Section~\ref{sec:case-study:pipeline}. Code, raw results and the script
+that regenerates
+Tables~\ref{tab:qiea-benchmark-hv-igd}--\ref{tab:qiea-benchmark-spacing-time}
+and Figure~\ref{fig:qiea-benchmark-fronts} are released in
+\texttt{paper\_survey/qiea\_benchmark/}.
+
+\input{figures/qiea_benchmark_hv_igd.tex}
+
+\paragraph{Results.}
+Table~\ref{tab:qiea-benchmark-hv-igd} gives hypervolume and IGD. Against
+the four classical MOEAs, both QIEAs are significantly worse in 26 of
+32 hypervolume comparisons each, and in 22 (QMEA) and 23 (QNSGA-II) of
+32 IGD comparisons; 117 of the 123 significant differences have
+corrected $p<10^{-6}$. The results fall into four groups.
+\begin{itemize}
+  \item \emph{Multimodal problems (ZDT4, DTLZ1).} Both QIEAs fail: their
+    fronts never reach the region bounded by the reference point
+    (hypervolume 0) and their IGD is two to three orders of magnitude
+    worse than any classical MOEA. The control shows where most of
+    this comes from: NSGA-II on the same bit strings also fails
+    (hypervolume $0.03$ and $0.01$), while real-coded NSGA-II solves both.
+    The binary representation is therefore the main cause, and the
+    quantum-inspired operator adds to it -- the QIEAs' IGD is still
+    significantly worse than the control's.
+  \item \emph{Smooth continuous problems (ZDT1--ZDT3).} The QIEAs are
+    consistently but only slightly worse (e.g.\ ZDT1 hypervolume
+    $0.864$ and $0.866$ against $0.869$--$0.872$). At equal encoding,
+    QNSGA-II-style is even with or better than the control on ZDT1 and
+    ZDT2, while QMEA-style is worse.
+  \item \emph{ZDT6.} Both QIEAs are significantly better than all four
+    classical MOEAs. The control shows this is almost entirely an
+    encoding effect: ZDT6's optimal distance variables lie at the lower
+    bound, which the all-zero bit string encodes exactly. Against
+    NSGA-II (bin), the QIEAs' hypervolume lead shrinks from $0.014$ to
+    $0.0004$ -- still statistically significant, but about 3\% of the
+    gap to real-coded NSGA-II.
+  \item \emph{DTLZ2 and the knapsack.} The outcome is mixed. On DTLZ2,
+    QMEA-style ties NSGA-II on hypervolume and beats NSGA-II and
+    SMS-EMOA on IGD, but is worse than NSGA-III and MOEA/D; QNSGA-II-style
+    is worse than all four. On the knapsack, the QIEAs beat MOEA/D on
+    hypervolume but lose to NSGA-II and SMS-EMOA, while QNSGA-II-style
+    has the significantly best IGD. Figure~\ref{fig:qiea-benchmark-fronts}
+    shows why the two indicators disagree there: the QIEAs' fronts
+    advance further into the middle of the trade-off but cover a
+    narrower range of it than NSGA-II's or SMS-EMOA's.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\linewidth]{figures/qiea_benchmark_fronts.pdf}
+  \caption{Final non-dominated sets of the median-hypervolume run of each
+    of the six main algorithms on ZDT1 (left; all close to the true
+    front) and the 250-item knapsack (right; the QIEAs, circles and
+    squares, push further into the centre of the front but cover a
+    narrower range). Source: \texttt{qiea\_benchmark/} (30 runs per
+    algorithm).}
+  \label{fig:qiea-benchmark-fronts}
+\end{figure}
+
+\input{figures/qiea_benchmark_spacing_time.tex}
+
+Spacing (Table~\ref{tab:qiea-benchmark-spacing-time}) is mixed and
+must be read with hypervolume and IGD: on ZDT4 and DTLZ1 it rewards the
+QIEAs' evenly spaced fronts even though they are far from the Pareto
+front. Since the benchmark functions are cheap, wall-clock time measures
+each algorithm's own overhead: the QMEA-style algorithm and NSGA-II/III
+take about 1--2\,s per run, the QNSGA-II-style algorithm about 3--4\,s
+(it performs one NSGA-II survival step per 10 evaluations instead of per
+100), MOEA/D 8--22\,s and steady-state SMS-EMOA 29--53\,s. None of the
+QIEAs' disadvantages is bought back by a lower cost.
+
+\paragraph{What the benchmark implies for the survey.}
+Within the scope of this experiment, the limitations identified by the
+survey translate into measurable performance losses, not only into gaps
+in the literature. The representation limitation is the largest: the
+binary decoding of continuous variables, which
+\citet{olvera2023continuous} already suspected, is what makes the QIEAs
+fail on multimodal problems and what produces their only clear win, and
+the control shows the two effects are the same phenomenon. Beyond the
+representation, the rotation gate with $H_\epsilon$ as the only source
+of variation does not restore diversity once Q-bits converge, which is
+the operator gap of Section~\ref{sec:critical-analysis:per-category}.
+Selection matters too: with the same representation and operator, the
+NSGA-II-based design reaches a higher mean hypervolume than the
+archive-based one on ZDT1--ZDT3 and the knapsack, but a lower one on
+DTLZ2 (these two designs were not tested against each other
+statistically). These results
+do not show that quantum-inspired algorithms cannot be competitive: the
+re-implementations omit superposition sampling, entanglement-inspired
+operators and adaptive angles, which the recent methods use but do not
+specify in reproducible detail, and the QIEAs' two free parameters were
+set by a pilot run while the classical MOEAs used defaults -- a bias in
+the QIEAs' favour. Further limits are that only two- and three-objective
+unconstrained problems were tested, that the knapsack IGD is relative to
+the best solutions found rather than to the true front, and that a
+binary control with Gray coding or shifted ZDT variants was not run.
+What the benchmark does show is that the burden of proof lies with
+QIEA-MOO: a new design should be compared against both real-coded and
+binary-coded classical MOEAs at an equal budget, which among the
+surveyed papers only \citet{olvera2023continuous} do
+(Section~\ref{sec:critical-analysis:cross-cutting}).

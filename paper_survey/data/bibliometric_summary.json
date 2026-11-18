@@ -1,11 +1,13 @@
 {
   "retrieved": {
     "core": "2026-10-03",
-    "broad": "2026-10-03"
+    "broad": "2026-10-03",
+    "expanded": "2026-11-18"
   },
   "queries": {
     "core": "title_and_abstract.search:(\"quantum-inspired evolutionary\" OR \"quantum-inspired genetic\" OR \"quantum evolutionary algorithm\" OR \"quantum genetic algorithm\" OR QIEA),publication_year:1996-2026",
-    "broad": "title_and_abstract.search:((\"evolutionary computation\" OR \"evolutionary algorithm\" OR \"genetic algorithm\") AND (\"quantum computing\" OR \"quantum computer\")),publication_year:1996-2026"
+    "broad": "title_and_abstract.search:((\"evolutionary computation\" OR \"evolutionary algorithm\" OR \"genetic algorithm\") AND (\"quantum computing\" OR \"quantum computer\")),publication_year:1996-2026",
+    "expanded": "title_and_abstract.search:((\"quantum-inspired\" OR \"quantum computing-inspired\") AND (\"NSGA\" OR \"MOEA\" OR \"evolutionary\" OR \"genetic algorithm\" OR \"differential evolution\")),publication_year:1996-2026"
   },
   "filter_steps": {
     "core": [
@@ -51,11 +53,59 @@
         "deduplicated",
         558
       ]
+    ],
+    "expanded": [
+      [
+        "retrieved",
+        1551
+      ],
+      [
+        "peer-reviewed types",
+        1428
+      ],
+      [
+        "English",
+        1400
+      ],
+      [
+        "terms verified in title/abstract",
+        1180
+      ],
+      [
+        "deduplicated",
+        1155
+      ]
     ]
   },
   "core_total": 2250,
   "core_multi_objective": 215,
   "broad_total": 558,
+  "mo_robustness": {
+    "paper_rule": [
+      215,
+      2250
+    ],
+    "title_or_keywords_only": [
+      201,
+      2250
+    ],
+    "loose_rule": [
+      220,
+      2250
+    ],
+    "records_with_abstract_only": [
+      190,
+      1895
+    ],
+    "expanded_query_new_records": [
+      89,
+      354
+    ],
+    "core_plus_expanded": [
+      304,
+      2604
+    ]
+  },
   "core_first_year": 1996,
   "core_per_year": {
     "1996": 1,

@@ -22,6 +22,13 @@ cells report what each paper itself states, not an independent
 re-derivation or reproduction of its results. Where a paper does not
 state a quantity clearly enough to cite with confidence, the cell is
 marked ``not confirmed'' rather than filled with an unverified number.
+Full texts could be obtained legally for five of the 13 papers
+\citep{zhang2012moqeavrp,wang2014powertrain,mousavi2019uav,olvera2023continuous,kumar2026eahqnsga2}; their
+rows are filled from the full text, and a cell reads ``not reported''
+only where the full text omits the quantity. The other eight rows rest on
+abstracts and on secondary sources where noted, so ``not confirmed''
+there means that the full text was not available, not that the authors
+omitted the information.
 That so many cells end up marked this way, in what is meant to be the
 survey's most concrete deliverable, is itself evidence for a pattern
 Section~\ref{sec:critical-analysis} treats as a cross-cutting limitation:
@@ -86,9 +93,9 @@ returns to.
     QMEA~\citep{kim2006qmea} &
       Q-bit chromosome, observed to a binary decision vector &
       Rotation gate toward archive solutions drawn at
-      random~\citep{kim2009mqea,ryu2014dmqea} &
-      Pareto-dominance ranking with an external non-dominated archive (no
-      crowding distance) &
+      random (documented for the later MQEA~\citep{kim2009mqea,ryu2014dmqea});
+      abstract names ``uncertainty, superposition, and interference'' &
+      Pareto-dominance ranking with an external non-dominated archive &
       Multi-objective 0/1 knapsack (combinatorial) \\
     HQGA~\citep{li2007hqga} &
       Q-bit chromosome, observed to binary, then random-key decoded to a
@@ -105,25 +112,39 @@ returns to.
       preferences) &
       DTLZ benchmarks; fuzzy path planner for a soccer robot \\
     MOQEA~\citep{zhang2012moqeavrp} &
-      Not confirmed beyond the abstract &
-      Not confirmed beyond the abstract &
-      Non-dominated set built by ``Challenge Cup'' rules; self-adaptive
-      grid for diversity &
-      Multi-objective vehicle routing with customer satisfaction \\
+      Q-bits observed to integers ($\lceil\log_2 L\rceil$ per
+      customer), used as random keys to build a customer permutation;
+      route split among vehicles by capacity and time windows &
+      Han--Kim lookup-table rotation toward a non-dominated solution drawn
+      at random; angle $0.5s\pi/n$ adapted to grid crowding $n$; Q-bit
+      individuals of archive members copied into the population &
+      Pareto dominance (non-dominated set by ``Challenge Cup'' rules);
+      external archive of fixed size, truncated by a self-adaptive grid
+      (most crowded cell first) &
+      Multi-depot vehicle routing with fuzzy customer satisfaction (two
+      objectives) \\
     APMQEA~\citep{lu2013apmqea} &
       Not confirmed &
       Not confirmed &
       Adaptive population size; other details not confirmed &
       Multi-objective 0/1 knapsack (combinatorial) \\
     QGA for powertrain design~\citep{wang2014powertrain} &
-      Not confirmed &
-      Quantum genetic algorithm (details not in the abstract) &
-      Not stated (vehicle dynamics and economy as the two indexes) &
-      Dual-motor electric-vehicle powertrain matching \\
+      Q-bits decoded to 11 real design parameters (bits per parameter
+      not reported) &
+      Rotation-gate (``quantum revolving door'') update toward the best
+      individual (angle not reported); a ``quantum interference'' step
+      named in the flowchart but not defined &
+      Normalized fixed-weight sum of acceleration time and driving range
+      (Eq.~15), explicitly converting the problem to a single objective;
+      no Pareto ranking &
+      Dual-motor electric-vehicle powertrain matching (simulator-based) \\
     QGA for UAV coalitions~\citep{mousavi2019uav} &
-      Not confirmed &
-      QEA-inspired leader--follower coalition formation &
-      Not stated (three objectives: resource use, reliability, trust) &
+      Q-bit string observed to binary, one Q-bit per bit &
+      Han--Kim rotation gate toward the single best solution (angle not
+      reported); no crossover or mutation &
+      Fixed-weight sum of three criteria (resource use, reliability,
+      trust) with a constraint penalty (Eq.~8); no Pareto ranking, so
+      single-objective in practice &
       Task allocation in large-scale UAV networks \\
     IPOQEA~\citep{deng2020gate} &
       QEA individual (encoding details not confirmed beyond the
@@ -140,15 +161,22 @@ returns to.
       deadlines \\
     QNSGA-II~\citep{guzel2022qnsga2} &
       Q-bit chromosome layered onto an NSGA-II individual &
-      Rotation gate + superposition-based sampling &
-      NSGA-II crowding distance, unmodified &
+      Superposition-based sampling (``evolving the probabilistic
+      model''); rotation gate inferred, not stated in the abstract &
+      NSGA-II crowding distance (inferred from the name; not stated in
+      the abstract) &
       General-purpose multi-objective benchmarks (not itemized in
       abstract-level notes) \\
     Continuous QIEA-MOO~\citep{olvera2023continuous} &
-      Q-bit chromosome observed to binary, then decoded to
-      floating-point decision variables &
-      Rotation gate (lookup-table direction, dynamic angle magnitude) &
-      NSGA-II-style fast non-dominated sorting + crowding distance &
+      Q-bit chromosome observed to binary (16 Q-bits per variable),
+      then decoded to floating-point; SQMEA measures a single register
+      into integer genes &
+      QEMEA/QMOEA adaptations: $R_y$ rotation (lookup-table direction,
+      linearly decreasing angle) + X-gate mutation. Proposed SQMEA: no
+      rotation gate; Hadamard initialization and an H/X-gate crossover
+      against an archive-assigned reference &
+      NSGA-II-style fast non-dominated sorting + crowding distance; plus
+      an external crowding-truncated archive (QMOEA, SQMEA) &
       16 standard bi-objective continuous benchmarks (e.g.\ ZDT,
       LZ09), 4 of them constrained \\
     MOQEA/D~\citep{deng2024moqead} &
@@ -159,11 +187,14 @@ returns to.
       Multi-objective knapsack; large-scale airport gate assignment \\
     EAH-QNSGA-II~\citep{kumar2026eahqnsga2} &
       Q-bit chromosome layered onto an NSGA-II individual &
-      Adaptive rotation gate + entanglement-driven crossover +
-      post-hoc local search &
-      NSGA-II crowding distance, unmodified &
-      Electric-vehicle charging-station siting (real-world
-      infrastructure) \\
+      Adaptive ($\tanh$-scaled) rotation gate toward an undefined
+      $x_{\mathrm{best}}$ + entanglement operator coupling pairs of
+      correlated decision variables + classical crossover/mutation +
+      hybrid local search on archive members after every generation &
+      NSGA-II non-dominated sorting + crowding distance, plus an external
+      elitist archive (size 100) pruned by crowding distance &
+      Electric-vehicle charging-station siting: three public
+      charging-session data sets and the IEEE 33-bus system \\
 \end{xltabular}
 \endgroup
 
@@ -198,9 +229,7 @@ returns to.
   \endlastfoot
 
     QMEA~\citep{kim2006qmea} &
-      Not confirmed; direct Pareto ranking without NSGA-II's fast
-      non-dominated sort suggests a per-generation cost at or above
-      NSGA-II's, not below it &
+      Not confirmed &
       Evaluated only on the knapsack instance sizes used in the
       original paper; not confirmed &
       Not confirmed &
@@ -221,10 +250,13 @@ returns to.
       Better than MQEA with dominance-based selection, NSGA-II, and
       MOPBIL on DTLZ and path planning (self-reported) \\
     MOQEA~\citep{zhang2012moqeavrp} &
-      Not confirmed &
-      Classical benchmark instances; sizes not confirmed &
-      Not confirmed &
-      Reported effective (self-reported; baselines not confirmed) \\
+      Not reported &
+      Three multi-depot VRPTW benchmark instances (pr01, pr02, pr07;
+      48--96 customers), desired times generated at random &
+      Not reported (2000 iterations, population 30) &
+      Lower cost and higher satisfaction than one MOEA (HMOEA) on two
+      instances, comparing only each method's least-cost solution; no
+      indicators, number of runs or tests reported (self-reported) \\
     APMQEA~\citep{lu2013apmqea} &
       Not confirmed &
       Not confirmed &
@@ -232,16 +264,24 @@ returns to.
       Solutions close to the Pareto front with a good spread (secondary
       summary only) \\
     QGA for powertrain design~\citep{wang2014powertrain} &
-      Not confirmed &
-      One vehicle design &
-      Good global search and convergence (self-reported) &
-      15.6\% lower energy use than a conventional single-speed electric
-      vehicle (a design outcome, not an algorithm comparison) \\
+      Not reported (each evaluation is a Matlab/Simulink--AVL-Cruise
+      co-simulation) &
+      One vehicle design, 11 parameters &
+      Objective stable after 400 iterations (population 100; one
+      convergence curve) &
+      Optimized design 8.21\% lower cycle energy and 8.81\% longer range
+      than the preliminary design; no algorithm baseline, single run
+      (self-reported) \\
     QGA for UAV coalitions~\citep{mousavi2019uav} &
-      Not confirmed &
-      Simulations with large numbers of UAVs &
-      Not confirmed &
-      Better than the compared models across scenarios (self-reported) \\
+      Not reported (``a low level of computational complexity''
+      asserted only) &
+      8--128 UAVs and 2--24 tasks (Table~4; the text gives 8--124 and
+      4--24); one run setting per scale; no multi-objective indicators &
+      Not reported &
+      90--97\% of tasks completed vs.\ 80--92\% for NSGA-II, 39--67\% for
+      a distance-based heuristic and 46--50\% for merge-and-split; fewer
+      resource violations; population 200, 500 iterations, 30 missions;
+      no statistical tests (self-reported) \\
     IPOQEA~\citep{deng2020gate} &
       Not confirmed &
       Evaluated on one airport's operational data (Baiyun Airport);
@@ -252,28 +292,30 @@ returns to.
     MOQIGA~\citep{hussain2022moqiga} &
       Not confirmed & Not confirmed & Not confirmed & Not confirmed \\
     QNSGA-II~\citep{guzel2022qnsga2} &
-      Inherits NSGA-II's per-generation non-dominated-sorting cost,
-      since selection is left unmodified (Section~\ref{sec:taxonomy:selection});
-      the superposition-sampling step adds low-order per-Q-bit overhead &
+      Not confirmed; if selection is NSGA-II's (inferred), its
+      per-generation non-dominated-sorting cost &
       Not confirmed &
       Reported to converge faster than a plain NSGA-II baseline; the
       magnitude and statistical significance of that claim are not
       independently confirmed here &
       Improved convergence speed relative to NSGA-II (self-reported) \\
     Continuous QIEA-MOO~\citep{olvera2023continuous} &
-      Inherits NSGA-II's non-dominated-sorting cost; the proposed SQMEA
-      uses a single quantum register, requiring fewer qubits than the
-      other two variants &
-      Performance of the quantum-inspired variants degrades as the
-      number of decision variables (and hence Q-bits) grows, attributed
-      by the authors to the representation's intrinsic uncertainty;
-      bi-objective only &
+      No complexity analysis reported; the proposed SQMEA uses a single
+      quantum register, requiring fewer qubits than the other two
+      variants &
+      The authors observe weaker quantum-inspired results on their
+      10-variable problems (e.g.\ ZDT3, LZ09\_F5) and theorize that the
+      representation's uncertainty grows with the number of Q-bits; no
+      controlled sweep over the number of variables; bi-objective only &
       Floating-point NSGA-II converged faster overall; quantum-inspired
       variants converged more slowly on ZDT3 &
       Three QIEA-MOO variants compared against each other and against
-      NSGA-II and SMPSO (30 runs, t-tests): no statistically significant
-      difference from NSGA-II; SQMEA best of the three QIEA variants on
-      constrained problems and complicated Pareto sets \\
+      real- and binary-coded NSGA-II and SMPSO on GD, $\varepsilon^+$,
+      $\Delta$, IGD and HV (30 runs; Welch t-tests at $\alpha=0.001$ on
+      the 16 per-problem means, pooled across problems): no
+      statistically significant difference from NSGA-II; SQMEA best of
+      the three QIEA variants on constrained problems and complicated
+      Pareto sets; constraint handling not reported; code on request \\
     MOQEA/D~\citep{deng2024moqead} &
       Not confirmed &
       ``Large-scale'' knapsack and gate-assignment instances; sizes not
@@ -282,16 +324,20 @@ returns to.
       Effective on large-scale knapsack; good gate assignments
       (self-reported) \\
     EAH-QNSGA-II~\citep{kumar2026eahqnsga2} &
-      Inherits NSGA-II's per-generation cost plus entanglement-crossover
-      and local-search overhead; the local-search pass is structurally
-      analogous to the local-search refinement in this survey's own case
-      study (Section~\ref{sec:case-study:mutation}), applied after the
-      main GA loop rather than during it &
-      Evaluated on a single real-world EV-charging-siting case study;
-      scaling behavior beyond that instance not confirmed &
-      Not confirmed &
-      Reports improved siting trade-offs on its case study relative to
-      baseline planning approaches; specific metrics not confirmed here \\
+      NSGA-II's per-generation cost plus entanglement (linear in
+      population size) and a local search run after every generation;
+      10--15\% more run time than NSGA-II (self-reported). Unlike the
+      case study's post-hoc local search
+      (Section~\ref{sec:case-study:mutation}), it runs inside the loop &
+      Four data sets (three charging-session sets, IEEE 33-bus); no
+      sweep over problem size &
+      HV-vs-generation plots: faster, more stable convergence than
+      NSGA-II and MOEA/D (self-reported) &
+      Against NSGA-II, MOEA/D, quantum-inspired PSO, quantum-inspired
+      Jaya and EAQGA: HV 0.77--0.85 vs.\ 0.58--0.61 for NSGA-II; 30
+      runs, mean $\pm$ std, no significance tests; voltage constraint
+      enforced only for the proposed method; ablation values
+      inconsistent with the main tables \\
 \end{xltabular}
 \endgroup
 
@@ -303,27 +349,41 @@ distance~\citep{guzel2022qnsga2,olvera2023continuous,kumar2026eahqnsga2},
 Pareto ranking with an external archive~\citep{kim2006qmea}, preference-based
 archive selection~\citep{kim2011mqeaps}, an adaptive
 grid~\citep{zhang2012moqeavrp}, decomposition~\citep{deng2024moqead},
-and weighted sums~\citep{li2007hqga}. What is absent is equally clear:
-none uses reference-point (NSGA-III-style), strength-based
-(SPEA2-style), or hypervolume-driven (SMS-EMOA-style) selection. Second,
-four of the surveyed methods, all among the most cited, do not say in their
-abstracts how their several objectives are combined at
-all~\citep{wang2014powertrain,mousavi2019uav,deng2020gate,hussain2022moqiga}
--- whether by Pareto ranking or by collapsing them into one weighted
-objective, which would make the method single-objective in practice.
-Third, reported performance is predominantly self-comparative -- a
-proposed method against a classical baseline, usually NSGA-II -- rather
-than cross-compared against other QIEA-MOO methods: in the sources
-gathered for this survey, the only such comparisons are against the
-authors' own variants, as when \citet{kim2011mqeaps} compare MQEA-PS
-with its predecessor MQEA. \citet{olvera2023continuous} are an
-instructive partial exception: they compare three QIEA-MOO variants
-against each other as well as against NSGA-II and SMPSO, over 16
-standard benchmark problems, 30 runs each, with statistical hypothesis
-testing -- and it is precisely this more careful protocol that surfaces
-a limitation (degrading performance as the number of decision variables
-grows) that single-instance evaluations elsewhere in the table are not
-positioned to detect. These observations recur as cross-cutting
+and weighted sums~\citep{li2007hqga,wang2014powertrain,mousavi2019uav}. What is absent is
+equally clear among the methods examined (eight of the 13 from abstracts
+only): none uses reference-point (NSGA-III-style), strength-based
+(SPEA2-style), or hypervolume-driven (SMS-EMOA-style) selection.
+Second, how objectives are combined is not uniformly Pareto-based.
+The full texts of \citet{mousavi2019uav} and \citet{wang2014powertrain}
+show fixed-weight sums of the objectives with no Pareto ranking --
+Wang and Sun state explicitly that they convert the two-objective
+problem into a single objective -- which makes both methods
+single-objective in practice despite their multi-objective framing,
+and two further methods, both among the most cited, do not say in
+their abstracts whether they rank by Pareto dominance or collapse the
+objectives into one weighted
+objective~\citep{deng2020gate,hussain2022moqiga}.
+Section~\ref{sec:critical-analysis:per-category} classifies all 13 by
+objective handling. Third, reported performance is predominantly
+self-comparative -- a proposed method against a classical baseline,
+usually NSGA-II -- rather than cross-compared against other QIEA-MOO
+methods, and sometimes not even that: \citet{zhang2012moqeavrp} compare
+only each method's least-cost solution with one MOEA, and
+\citet{wang2014powertrain} compare the optimized vehicle design with
+the preliminary one, with no algorithm baseline at all. \citet{kim2011mqeaps} compare MQEA-PS with its predecessor
+MQEA, and \citet{kumar2026eahqnsga2} compare against three other
+quantum-inspired algorithms (quantum-inspired PSO and Jaya, and EAQGA)
+as well as NSGA-II and MOEA/D, but over 30 runs without significance
+tests. \citet{olvera2023continuous} are an instructive partial
+exception: they compare three QIEA-MOO variants against each other as
+well as against NSGA-II and SMPSO, over 16 standard benchmark problems,
+30 runs each. Their tests, however, pool the 16 per-problem means into
+one t-test per pair at $\alpha=0.001$, a weak design under which a
+non-significant result is unsurprising, and their observation that the
+quantum-inspired variants do worse on the 10-variable problems -- which
+they explain by the representation's uncertainty growing with the
+number of Q-bits -- rests on a comparison across different problems,
+not on a controlled sweep over the number of variables. These observations recur as cross-cutting
 limitations in Section~\ref{sec:critical-analysis:cross-cutting}.
 
 Table~\ref{tab:feature-comparison-so} sets the single-objective
@@ -335,13 +395,21 @@ Table~\ref{tab:feature-comparison-taxonomy}, it shows that the
 representation and operator columns barely move between single- and
 multi-objective QIEAs (Q-bit chromosome plus rotation gate on both
 sides, with \citet{narayanan1996qiga}'s pre-Q-bit interference
-crossover the one exception), while the reference-solution question
-has a single obvious answer on the single-objective side and, on the
-multi-objective side, only three documented answers among the surveyed
-methods: random draws from a non-dominated archive in the QMEA/MQEA
-line~\citep{kim2009mqea,ryu2014dmqea}, random objective weights in
-\citet{li2007hqga}, and one single-objective subproblem per Q-bit string
-in \citet{deng2024moqead}.
+crossover on the single-objective side and \citet{olvera2023continuous}'s
+rotation-free SQMEA on the multi-objective side the exceptions), while
+the reference-solution question has a single obvious answer on the
+single-objective side and, on the multi-objective side, six documented
+answers among the surveyed methods
+(Section~\ref{sec:taxonomy:objectives}): random draws from a
+non-dominated archive in the QMEA/MQEA
+line~\citep{kim2009mqea,ryu2014dmqea} and in
+\citet{zhang2012moqeavrp}, random objective weights in
+\citet{li2007hqga}, one single-objective subproblem per Q-bit string in
+\citet{deng2024moqead}, the single best solution of a fixed weighted sum
+in \citet{mousavi2019uav} and \citet{wang2014powertrain}, and, in \citet{olvera2023continuous}, a
+crowding-distance tournament between two first-front solutions or a
+block-wise assignment of archive members sorted by the first decision
+variable.
 
 The table also shows, on the single-objective side, the scaling
 limitation that Section~\ref{sec:critical-analysis:cross-cutting}
@@ -354,11 +422,13 @@ locations (routes and genetic-algorithm baseline from
 \citet{banciu2025icstcc}), at about 3.85 times the running time. The authors attribute
 the loss to the repair step: as the number of cities grows, more of
 each tour is produced by repairing duplicates than by observing
-Q-bits, and the population loses diversity. This mirrors
-\citet{olvera2023continuous}'s finding for continuous problems, where
-the quantum-inspired variants also lost ground as the number of decision
-variables grew: in both cases the cost of turning Q-bits into a valid
-solution grows with problem size.
+Q-bits, and the population loses diversity. This is consistent with
+\citet{olvera2023continuous}'s observation for continuous problems,
+where the quantum-inspired variants did worse on their 10-variable
+problems (an observation across problems, which they explain by
+representation uncertainty, not a controlled sweep): in both cases the
+cost of turning Q-bits into a valid solution plausibly grows with
+problem size.
 
 \begin{table}[H]
   \centering

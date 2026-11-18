@@ -25,7 +25,8 @@
 % Packages not already loaded by the MDPI class (which loads graphicx,
 % amsmath, amssymb, booktabs, tabularx, array, changepage, enumitem, tikz,
 % natbib, hyperref, cleveref, geometry, caption, float, ...).
-\usetikzlibrary{quantikz2} % circuit diagram in Section 5 (figures/qft_example.tex)
+\usetikzlibrary{quantikz2}
+\usetikzlibrary{positioning,arrows.meta} % PRISMA-style flow figure (Section 2) % circuit diagram in Section 5 (figures/qft_example.tex)
 \usepackage{xltabular} % page-breakable tabularx (Section 5 comparison tables)
 \usepackage{needspace}
 
@@ -55,33 +56,38 @@ chromosome representations and quantum rotation-gate operators to
 improve the search efficiency and diversity of classical evolutionary
 algorithms. Their multi-objective optimization (MOO) branch, active
 since at least 2003, remains sparse and has no dedicated survey. A bibliometric analysis of 2{,}250 QIEA
-papers from 1996--2026 shows multi-objective work making up under a
+papers from 1996--2026 shows multi-objective work making up about a
 tenth of the field, its share roughly doubling since 2024. This
 work proposes a five-axis taxonomy of QIEA-for-MOO methods (solution
 representation, operator type, selection mechanism, hybridization, and
 application domain), applies it in a feature comparison with
 single-objective QIEAs as a baseline, and critically analyzes the
-field's limitations. Selection mechanisms vary widely, yet none is
-reference-point- or hypervolume-based; several widely cited methods do
-not state how they aggregate objectives, and systematic benchmarking is
-scarce. An illustrative case study, a block-partitioned
-quantum-circuit-optimization pipeline extended with NSGA-III and
-SMS-EMOA, shows how an adaptive hypervolume reference point can change
-a cross-algorithm ranking. Two hypothetical application scenarios, a
-chemical plant and an industrial microgrid, show that these limitations
+field's limitations. Selection mechanisms vary widely, yet none of
+those examined is reference-point- or hypervolume-based; two widely
+cited methods do not state how they aggregate objectives, two
+aggregate them into a fixed weighted sum, and systematic benchmarking
+is scarce. A benchmark of two re-implemented QIEA-MOO designs against
+NSGA-II, NSGA-III, MOEA/D and SMS-EMOA at equal evaluation budgets shows
+that these limitations cost performance: the QIEAs are significantly
+worse in 26 of 32 hypervolume comparisons each, fail on multimodal
+problems, and owe their one clear win to the binary encoding rather than
+to the quantum-inspired operator. A block-partitioned
+quantum-circuit-optimization case study shows that an adaptive
+hypervolume reference point can change a cross-algorithm ranking,
+whereas rankings under shared reference points are robust. Two
+hypothetical application scenarios, a chemical plant and an industrial
+microgrid, formulated mathematically, suggest that these limitations
 bite hardest on mixed-variable, constrained, and expensive-to-evaluate
-problems. Finally, building on the identified gap---no multi-objective
-QIEA has yet been applied to a quantum-computing problem domain---and on
+problems. Finally, building on the identified gap---no QIEA explicitly
+framed as multi-objective has yet been applied to a quantum-computing
+problem domain---and on
 a synthesis of key features in existing platforms, this paper outlines
-future research avenues and details ongoing developments within FADSE
+future research avenues, including planned extensions of FADSE
 (Framework for Automatic Design Space Exploration), an open-source
-platform developed at Lucian Blaga University of Sibiu. By providing a
-standardized infrastructure for metaheuristic execution, benchmark
-interfacing, and performance evaluation, with candidate solutions
-evaluated in parallel on high-performance computing systems, FADSE
-enables the simulation of both multi-objective QIEA variants
-incorporating adaptive quantum-inspired operators and resource-efficient
-hybrid QIEA--memetic architectures.}
+jMetal-based platform developed at Lucian Blaga University of Sibiu that
+already evaluates candidate solutions in parallel on high-performance
+computing systems, toward multi-objective QIEA variants with adaptive
+quantum-inspired operators and hybrid QIEA--memetic architectures.}
 
 \keyword{quantum-inspired evolutionary algorithms; multi-objective
 optimization; Q-bit representation; taxonomy; bibliometric analysis;
@@ -126,8 +132,11 @@ same repository under \texttt{paper\_survey/data/baseline\_225}.}
 \acknowledgments{During the preparation of this study, the authors used
 Claude (Anthropic; Claude Opus models, 2026), through the Claude Code
 command-line tool, for literature search and screening, the
-bibliometric analysis, and development of the
-quantum-circuit-optimization pipeline. The authors have reviewed and
+bibliometric analysis and the audit of its screening, extraction of
+information from the surveyed papers, development of the
+quantum-circuit-optimization pipeline, implementation of the
+benchmark and sensitivity analyses, and drafting and revising parts of
+the text and the LaTeX manuscript. The authors have reviewed and
 edited the output and take full responsibility for the content of this
 publication.}
 
