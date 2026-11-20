@@ -19,10 +19,11 @@ contextual background against which those methods are evaluated.
 A single database was used: OpenAlex~\citep{priem2022openalex}, a
 fully open index of scholarly works that aggregates Crossref, PubMed,
 institutional repositories and publisher feeds and covers all major
-publishers. It was chosen over Scopus and Web of Science because the
-authors had no subscription to either, and because an open index lets
-every query and every record be released with the paper and re-run by
-anyone. It was queried through its public API
+publishers. It was chosen over Scopus and Web of Science, which the
+authors can access through their institution, because its open API
+allows the whole retrieval to be scripted and repeated without
+licence restrictions, and because an open index lets every query and
+every record be released with the paper and re-run by anyone. It was queried through its public API
 (\texttt{api.openalex.org/works}) on 3 October 2026, using the
 \texttt{title\_and\_abstract.search} filter, which matches the query
 against each record's title and abstract (hyphens inside phrases are

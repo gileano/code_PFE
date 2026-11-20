@@ -92,7 +92,7 @@ STATUS; commit a8ffa1ec). Pipeline-relevant findings from that pass:
   reference point; if the empirical paper shows convergence curves,
   compute them against one fixed normalization/reference per run.
 - The survey now cites github.com/gileano/code_PFE/tree/ULBS_qiea as
-  the code/data source -- the repo must be public before submission.
+  the code/data source -- the repo is public (confirmed 2026-11-20).
 
 UPDATE (2026-10-27): survey gained a Section 7 energy-efficiency
 subsection (detail in journal.txt). Pipeline-relevant facts measured

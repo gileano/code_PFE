@@ -187,7 +187,7 @@ def latex_panel(summary, st, metric, label):
                     v = r.classical_vs_qiea.iloc[0] if len(r) else "="
                     totals[a][q][v] += 1
                     marks.append(sym[v])
-                txt += f"$^{{{''.join(marks)}}}$"
+                txt += f"$^{{{'/'.join(marks)}}}$"
             cells.append(txt)
         lines.append(" & ".join(cells) + " \\\\")
     if metric != "wall":
@@ -231,15 +231,20 @@ def write_table(summary, st, metrics, labels, caption, tlabel, path, n_runs):
         f.write("\n".join(tex) + "\n")
 
 
-SYMBOL_NOTE = ("Superscripts on the four classical MOEAs give the outcome of a two-sided Wilcoxon "
-               "rank-sum test against QMEA (first symbol) and QNSGA-II (second symbol), Holm-corrected "
-               "over all 64 QIEA-vs-classical comparisons of that indicator ($\\alpha=0.05$): $+$ the "
-               "classical MOEA is significantly better, $-$ significantly worse, $\\approx$ no significant "
-               "difference. Bold: best mean in the row. The last row of each panel counts +/$\\approx$/$-$ "
-               "over the eight problems, against QMEA then QNSGA-II. NSGA-II (bin) is a control: NSGA-II "
-               "on exactly the QIEAs' bit-string representation (16-bit plain-binary decoding; two-point "
-               "crossover, bit-flip mutation $1/L$); its symbols use a separate Holm family of 16 "
-               "comparisons per indicator. On KP 250-2 it is identical to NSGA-II by construction.")
+SYMBOL_NOTE = ("Each classical MOEA's mean carries two symbols separated by a slash: the outcome of a "
+               "two-sided Wilcoxon rank-sum test against QMEA (before the slash) and against QNSGA-II "
+               "(after the slash), Holm-corrected over all 64 QIEA-vs-classical comparisons of that "
+               "indicator ($\\alpha=0.05$). Symbols: $+$ the classical MOEA is significantly better than "
+               "that QIEA, $-$ significantly worse, $\\approx$ no significant difference. For example, "
+               "$^{+/+}$ means significantly better than both QIEAs, $^{\\approx/-}$ no significant "
+               "difference from QMEA but significantly worse than QNSGA-II, and $^{-/-}$ significantly "
+               "worse than both. Bold: best mean in the row. The last row of each panel counts, for each "
+               "classical MOEA, the problems on which it is better/equivalent/worse ($+$/$\\approx$/$-$), "
+               "first against QMEA, then (after the semicolon) against QNSGA-II. NSGA-II (bin) is a "
+               "control: NSGA-II on exactly the QIEAs' bit-string representation (16-bit plain-binary "
+               "decoding; two-point crossover, bit-flip mutation $1/L$); its symbols use a separate Holm "
+               "family of 16 comparisons per indicator. On KP 250-2 it is identical to NSGA-II by "
+               "construction.")
 
 
 def figure(df, fronts, out):

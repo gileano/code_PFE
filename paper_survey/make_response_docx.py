@@ -5,7 +5,8 @@ file's package parts (styles, theme, fonts, settings) and writing a new document
 Inline markup in answer strings:  [[...]]  -> yellow-highlighted (pending item)
                                   **...**  -> bold
 Usage (from paper_survey/): python3 make_response_docx.py
-  -> Response_to_Reviewers.docx, styled from Review_Feedback_190126.docx
+  -> Response_to_Reviewer_1.docx and Response_to_Reviewer_2.docx (one file per reviewer,
+     each opening with the same INTRO paragraphs), styled from Review_Feedback_190126.docx
 """
 import re
 import shutil
@@ -16,7 +17,6 @@ from xml.sax.saxutils import escape
 
 import tempfile
 HERE = Path(__file__).resolve().parent
-OUT = HERE / "Response_to_Reviewers.docx"
 _tmpdir = tempfile.mkdtemp()
 zipfile.ZipFile(HERE / "Review_Feedback_190126.docx").extractall(_tmpdir)
 MODEL = Path(_tmpdir)
@@ -37,7 +37,7 @@ R1 = [
 ("1. Bibliometric analysis of the 2,250 publications published on QIEA needs to be more transparent in describing the search methodology, which databases were used, what search strings were used, inclusion/exclusion criteria, removal of duplicate publications and the screening procedure. The availability of these details leaves their ability to be reproduced and reliable somewhat questionable for the reported finding that multi-objective QIEAs only make up less than 10% of the literature.",
 [
 "We thank the reviewer for this important comment. We fully agree that a bibliometric result is only as reliable as the procedure that produced it, and that the original description was too condensed. Section 2.1 has been rewritten so that every step can be reproduced:",
-"**Database.** A single database, OpenAlex, was queried through its public API on 3 October 2026. We now state the exact filter fields (title_and_abstract.search and publication_year:1996-2026) and why we chose it: it is fully open, so every query and record can be released with the paper and re-run by anyone, and we had no subscription to Scopus or Web of Science.",
+"**Database.** A single database, OpenAlex, was queried through its public API on 3 October 2026. We now state the exact filter fields (title_and_abstract.search and publication_year:1996-2026) and why we chose it: we have institutional access to Scopus and Web of Science, but chose OpenAlex because its open API allows the whole retrieval to be scripted and repeated without licence restrictions, and because it is fully open, so every query and record can be released with the paper and re-run by anyone.",
 "**Search strings.** Both queries are given verbatim.",
 "**Inclusion and exclusion criteria.** These are now listed explicitly: document type, language, retraction and paratext status, repository deposits, and publication years.",
 "**Screening and duplicate removal.** Each step is described with the exact regular expression used to verify the query terms and the title-normalization rule used for deduplication. A new PRISMA-style flow diagram (Figure 1) gives the number of records removed at each step (2,835 → 2,654 → 2,603 → 2,341 → 2,250). We also state openly that screening was automated rather than manual.",
@@ -81,18 +81,18 @@ R1 = [
 "We thank the reviewer for this constructive suggestion. We agree that the scenarios gain much from a formal statement, and both now include a new “Formulation” paragraph (Sections 7.8 and 7.9).",
 "For the chemical plant, the decision space mixes continuous operating parameters, binary heat-exchanger matches and an integer number of catalyst beds. Profit, specific emissions and specific heat use are written as functions of the flowsheet-simulator outputs, subject to product-purity, tube-wall-temperature, minimum-approach-temperature and stream-matching constraints. Each evaluation is a converged process simulation, which is expensive and may fail.",
 "For the microgrid, the decision variables are semi-continuous CHP output, continuous battery and boiler settings, and binary load decisions over 96 intervals. Cost, wasted energy and peak grid import are given as equations, subject to heat adequacy, battery state-of-charge dynamics and limits, ramp limits and a production requirement. We also discuss where its computational cost comes from: evaluation over uncertainty scenarios and co-simulation with grid or thermal models.",
-"We have kept both scenarios explicitly hypothetical, since solving them properly would require a process simulator and site data beyond the scope of a survey, and we did not want to report numbers that we could not support. To address the reviewer's underlying question, whether the identified limitations lead to real performance shortcomings, we added a controlled benchmark instead (Section 7.1). It includes a constrained binary problem with repair (a multi-objective knapsack) and continuous problems that require Q-bit decoding, the two representation issues raised by the scenarios. Its answer is that these limitations do cost performance: the binary decoding of continuous variables makes the quantum-inspired algorithms fail on multimodal problems, and on the knapsack they reach the centre of the front but cover a narrower range of it than NSGA-II or SMS-EMOA.",
+"We have kept both scenarios explicitly hypothetical, since solving them properly would require a process simulator and site data beyond the scope of a survey, and we did not want to report numbers that we could not support. To address the reviewer's underlying question, whether the identified limitations lead to real performance shortcomings, we added a controlled synthetic benchmark instead (Section 7.1), built on the standard ZDT (Zitzler et al., 2000) and DTLZ (Deb et al., 2005) test suites. It includes a constrained binary problem with repair (a multi-objective knapsack) and continuous problems that require Q-bit decoding, the two representation issues raised by the scenarios. Its answer is that these limitations do cost performance: the binary decoding of continuous variables makes the quantum-inspired algorithms fail on multimodal problems, and on the knapsack they reach the centre of the front but cover a narrower range of it than NSGA-II or SMS-EMOA.",
 ]),
 ("8. The manuscript reports that finding multi-objective QIEA applications in quantum computing problem domains is a huge research need. The authors should, however, make the distinction between quantum-inspired classical optimization and algorithms run on real quantum hardware. It is especially significant when considering quantum-circuit optimization, since there is no quantum computational advantage to using Q-bit representations.",
 [
 "We thank the reviewer for this important clarification, with which we fully agree. We have made the distinction explicit so that the identified gap cannot be misread.",
-"A new paragraph in Section 8.1 distinguishes three kinds of method. Quantum-inspired algorithms, like every method in the survey, run entirely on classical hardware, and their Q-bits are classical probability vectors. Quantum optimization algorithms, such as QAOA or VQE, run on quantum hardware or its simulators. Classical algorithms applied to quantum problems, such as our case study, optimize a circuit whose fidelity is computed by classical simulation.",
+"A new paragraph in Section 8.1 distinguishes three kinds of method. Quantum-inspired algorithms (first method), like every method in the survey, run entirely on classical hardware, and their Q-bits are classical probability vectors. Quantum optimization algorithms (second method), such as QAOA or VQE, run on quantum hardware or its simulators. Classical algorithms applied to quantum problems (third method), such as our case study, optimize a circuit whose fidelity is computed by classical simulation.",
 "The paragraph states clearly that encoding a circuit with Q-bits would bring no quantum computational advantage. Any benefit would have to come from the search dynamics alone, and would have to be demonstrated against classical MOEAs with the same evaluation budget. The gap is therefore presented as a gap in which combinations have been tried, not as a claim that the combination would be superior. Section 4.6 carries the same clarification, and the abstract now refers to “no QIEA explicitly framed as multi-objective” applied to a quantum-computing problem domain.",
 ]),
 ("9. A clearer distinction between capabilities implemented and under development needs to be made for discussion about how FADSE can be developed in the future. The authors must include technical information on the multi-objective QIEAs, adaptive quantum inspired operators, parallelization and benchmark interfaces. Otherwise, the discussion might come across as proposing a research infrastructure that's been proven and tested.",
 [
 "We thank the reviewer for this fair and helpful remark. We agree that the previous wording did not separate clearly what exists from what is planned.",
-"Section 8.5 has been rewritten. A new Table 17 lists every FADSE capability relevant to QIEA-MOO, with its status and a technical description. Implemented, and described in published work: the classical MOEAs of the underlying jMetal library, distributed evaluation on networked and HPC machines, and checkpointing. Planned: a load-balancing scheduler, multi-objective QIEAs, adaptive quantum-inspired operators, QIEA–memetic hybrids, and benchmark interfaces. The text now states explicitly that no result in this survey was produced with FADSE and that the planned items are proposals, not results. The abstract was revised in the same way and now speaks of “planned extensions of FADSE”.",
+"Section 8.5 has been rewritten. FADSE's source code is public (https://github.com/horia-calborean/fadse/tree/fadse-jmetal-6.6-algorithms-network), and Section 8.5 now gives this link. A new Table 17 lists every FADSE capability relevant to QIEA-MOO, with its status and a technical description. Implemented, and described in published work: the classical MOEAs of the underlying jMetal library, distributed evaluation on networked and HPC machines, and checkpointing. Planned: a load-balancing scheduler, multi-objective QIEAs, adaptive quantum-inspired operators, QIEA–memetic hybrids, and benchmark interfaces. The text now states explicitly that no result in this survey was produced with FADSE and that the planned items are proposals, not results. The abstract was revised in the same way and now speaks of “planned extensions of FADSE”.",
 ]),
 ("10. A quantitative comparative evaluation of the representative multi-objective QIEA approaches with the existing algorithms like NSGA-II, NSGA-III, MOEA/D, SMS-EMOA would be helpful for the manuscript. Hypervolume, Inverted Generational Distance (IGD), Spacing, and Computational cost should be taken into consideration as performance indicators. Such evaluation would help determine whether the above mentioned restrictions are just gaps in the literature or if they lead to significantly poorer optimisation performance.",
 [
@@ -101,7 +101,7 @@ R1 = [
 "The answer to the reviewer's question is that the limitations are not only gaps in the literature. The quantum-inspired algorithms are significantly worse than the four classical MOEAs in 26 of 32 hypervolume comparisons each. They fail on the multimodal ZDT4 and DTLZ1, and they are slightly but consistently worse on ZDT1–3. The picture is mixed on DTLZ2 and on the knapsack, where the QNSGA-II-style algorithm has the best IGD but a narrower front.",
 "To understand these results, we added a control that we consider the most informative part of the experiment: NSGA-II working on exactly the same 16-bit binary encoding. It shows that the quantum-inspired algorithms' only clear win (ZDT6, where the optimum coincides with the all-zero bit string) is about 97% an encoding effect, and that most of their failure on multimodal problems also comes from the binary decoding of continuous variables, which the quantum-inspired operator then makes worse. The survey's main representation limitation is therefore directly measurable.",
 "The quantum-inspired algorithms are not compensated by a lower cost either: they take 1–4 s per run, against 1–2 s for NSGA-II/III, 8–22 s for MOEA/D and 29–53 s for SMS-EMOA. We are careful to present these as results for the documented core of these designs, not for every published variant, since the recent methods' superposition sampling, entanglement and adaptive angles are not specified in reproducible detail. We also disclose that the quantum-inspired algorithms' two free parameters were set by a small pilot while the classical MOEAs used defaults, a bias in the quantum-inspired algorithms' favour. The conclusions (Section 9) and the abstract have been updated accordingly.",
-"All implementations, raw results and the script that reproduces the tables are released with the paper, so that the comparison can be extended by others.",
+"All implementations, raw results and the script that reproduces the tables (one command, ./run_all.sh, regenerates Tables 10 and 11 and Figure 6) are released with the paper in the public repository https://github.com/gileano/code_PFE/tree/ULBS_qiea, folder paper_survey/qiea_benchmark/, as stated in the Data Availability Statement. They are also available from the authors on request, so that the comparison can be checked and extended by others.",
 ]),
 ]
 
@@ -113,7 +113,7 @@ R2_GENERAL = ("This manuscript presents a comprehensive critical survey of Quant
 R2 = [
 ("1. In Section 1.1 (lines 155–156) and Section 5 (lines 709–717), the authors state that for most of the 13 surveyed methods, the taxonomic classification and feature comparison rest solely on what each paper’s abstract states, leaving numerous cells in Tables 3 and 4 marked as \"not confirmed\". Please retrieve and examine the full texts of the 13 selected papers in Tables 3 and 4 wherever the original articles provide the data, reserving \"not reported\" strictly for cases where the primary authors omitted the information.",
 [
-"We thank the reviewer for this important request. We searched for a legally accessible full text of each of the 13 papers in publisher open-access versions, Unpaywall, OpenAlex, Semantic Scholar, arXiv, and author and institutional repositories. Five papers were available and were read in full: Zhang et al. (2012), Wang and Sun (2014), Mousavi et al. (2019), Olvera et al. (2023) and Kumar et al. (2026). The remaining eight papers are closed access, and unfortunately we have no subscription to the publishers concerned.",
+"We thank the reviewer for this important request. We searched for a legally accessible full text of each of the 13 papers in publisher open-access versions, Unpaywall, OpenAlex, Semantic Scholar, arXiv, and author and institutional repositories. Five papers were available and were read in full: Zhang et al. (2012), Wang and Sun (2014), Mousavi et al. (2019), Olvera et al. (2023) and Kumar et al. (2026). The remaining eight papers are closed access, and we could not obtain their full texts within the revision period.",
 "We have adopted the reviewer's convention exactly. “Not reported” now means that the full text was read and the authors omit the information; “not confirmed” means that only the abstract was available. Section 5 states which rows rest on which source, and every general claim that depends on abstract-only rows is now scoped accordingly.",
 "Reading the full texts proved very worthwhile, and we are grateful to the reviewer for insisting on it, because it corrected several cells and claims:",
 "Mousavi et al. combine their three objectives in a fixed weighted sum, and Wang and Sun explicitly convert their two objectives into one by a normalized weighted sum, so both methods are multi-criteria in name but single-objective in operation (Tables 5, 6 and the new Table 8). Wang and Sun's flowchart also names a “quantum interference” step that the text never defines, which we now report.",
@@ -130,12 +130,12 @@ R2 = [
 ("3. Sections 7.6 (chemical process eco-efficiency) and 7.7 (industrial microgrid dispatch) present narrative problem formulations with no mathematical objective/constraint equations and zero experimental runs.",
 [
 "We thank the reviewer for this observation, which we fully accept. Both scenarios (now Sections 7.8 and 7.9) include a new “Formulation” paragraph that gives the decision variables and their types, the objective functions as equations, and the operating constraints. For the chemical plant, these are product purity, tube-wall temperature, minimum approach temperature and heat-exchanger matching. For the microgrid, they are heat adequacy, battery state-of-charge dynamics and limits, ramp limits and a production requirement.",
-"We have kept both scenarios as clearly labelled hypothetical formulations without experimental runs. Solving them meaningfully would require a flowsheet simulator and real site data, which are beyond the scope of a survey, and we preferred not to report numbers we could not support. The quantitative question they raise, whether the representation and constraint-handling limitations cost performance, is instead addressed by the controlled benchmark of Section 7.1, which includes a constrained binary problem with repair and continuous problems requiring Q-bit decoding, and which shows that these limitations do lead to measurable performance losses.",
+"We have kept both scenarios as clearly labelled hypothetical formulations without experimental runs. Solving them meaningfully would require a flowsheet simulator and real site data, which are beyond the scope of a survey, and we preferred not to report numbers we could not support. The quantitative question they raise, whether the representation and constraint-handling limitations cost performance, is instead addressed by the controlled synthetic benchmark of Section 7.1 (on the ZDT and DTLZ test suites of Zitzler et al., 2000, and Deb et al., 2005), which includes a constrained binary problem with repair and continuous problems requiring Q-bit decoding, and which shows that these limitations do lead to measurable performance losses.",
 ]),
 ("4. Sections 7, 8.3, and 8.5 rely heavily on the authors' own prior works ([51, 56, 57]) and local software platform (FADSE). While relevant, ensure that FADSE is discussed objectively alongside peer frameworks (PlatEMO, pymoo, jMetal) so Section 8.5 reads as a community roadmap rather than a project advertisement.",
 [
 "We thank the reviewer for this fair and helpful remark, and we agree with it. Section 8.5 has been rewritten and retitled “Shared Infrastructure: Existing Frameworks and Planned QIEA-MOO Support in FADSE”.",
-"It now starts with the peer frameworks, PlatEMO, pymoo and jMetal, and their respective strengths. It states that none of them lacks anything a QIEA needs, and concludes that what the community is missing is shared, public QIEA-MOO implementations in any framework, rather than a new platform. Our own new benchmark implementations are written for pymoo, not FADSE. FADSE is then presented as one option among these, built on jMetal, with an explicit table separating implemented from planned capabilities (Table 17). The text states that no result in the survey was produced with it, and the abstract was revised in the same spirit.",
+"It now starts with the peer frameworks, PlatEMO, pymoo and jMetal, and their respective strengths. It states that none of them lacks anything a QIEA needs, and concludes that what the community is missing is shared, public QIEA-MOO implementations in any framework, rather than a new platform. Our own new benchmark implementations are written for pymoo, not FADSE. FADSE is then presented as one option among these, built on jMetal and publicly available (https://github.com/horia-calborean/fadse/tree/fadse-jmetal-6.6-algorithms-network), with an explicit table separating implemented from planned capabilities (Table 17). The text states that no result in the survey was produced with it, and the abstract was revised in the same spirit.",
 ]),
 ("5. The transparent disclosure in Section 1.1 regarding the use of Claude Code for literature screening, bibliometrics, and pipeline development is appreciated and aligns with MDPI guidelines. Please verify that all OpenAlex query results and reference metadata generated during this process have been manually audited against primary publisher records.",
 [
@@ -193,10 +193,16 @@ def review_block(title, items, general=None, first=False):
 
 
 def main():
+    write_docx(HERE / "Response_to_Reviewer_1.docx", "Response to Reviewer 1",
+               review_block("REVIEW 1", R1, first=True))
+    write_docx(HERE / "Response_to_Reviewer_2.docx", "Response to Reviewer 2",
+               review_block("REVIEW 2", R2, general=R2_GENERAL, first=True))
+
+
+def write_docx(OUT, title, body):
     src = (MODEL / "word" / "document.xml").read_text(encoding="utf-8")
     head = src[: src.index("<w:body>") + len("<w:body>")]
     sect = src[src.rindex("<w:sectPr"):]
-    body = review_block("REVIEW 1", R1, first=True) + review_block("REVIEW 2", R2, general=R2_GENERAL)
     tmp = OUT.with_suffix(".build")
     if tmp.exists():
         shutil.rmtree(tmp)
@@ -207,7 +213,7 @@ def main():
         '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" '
         'xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" '
         'xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'
-        '<dc:title>Response to Reviewers</dc:title></cp:coreProperties>', encoding="utf-8")
+        f'<dc:title>{title}</dc:title></cp:coreProperties>', encoding="utf-8")
     if OUT.exists():
         OUT.unlink()
     with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as z:
@@ -218,24 +224,7 @@ def main():
                 z.write(f, f.relative_to(tmp).as_posix())
     shutil.rmtree(tmp)
     print(f"wrote {OUT}")
-    write_txt()
 
-
-def write_txt():
-    """Plain-text copies (response_review1.txt / response_review2.txt), same text as the
-    .docx; [[...]] marks passages still being completed."""
-    plain = lambda t: t.replace("**", "")
-    for name, items, general in [("response_review1.txt", R1, None),
-                                 ("response_review2.txt", R2, R2_GENERAL)]:
-        rev = "1" if name.endswith("1.txt") else "2"
-        lines = [f"Response to Reviewer {rev}",
-                 "(generated by make_response_docx.py -- same text as Response_to_Reviewers.docx)", ""]
-        lines += [plain(t) for t in INTRO] + [""]
-        for comment, answers in ([general] if general else []) + items:
-            lines += ["-" * 70, "REVIEWER: " + comment, ""]
-            lines += [plain(a) for a in answers] + [""]
-        (HERE / name).write_text("\n".join(lines), encoding="utf-8")
-        print(f"wrote {HERE / name}")
 
 
 main()

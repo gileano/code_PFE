@@ -896,14 +896,17 @@ when discharging), the boiler heat $Q^{O}_t\in[0,Q^{O}_{\max}]$, and the
 batch-load indicator $u_t\in\{0,1\}$. Given forecasts of the site's
 electrical demand $D_t$, heat demand $H_t$, solar output $P^{V}_t$, the
 batch load's power $L$, and the CHP heat-to-power ratio $\rho$, the
-dependent quantities are the net electrical balance
-$b_t=D_t+Lu_t-P^{V}_t-P^{C}_t-P^{B}_t$, the grid import
-$P^{G}_t=\max(0,b_t)$, the curtailed solar power
-$P^{X}_t=\max(0,-b_t)$ (no export), the dumped heat
-$Q^{D}_t=\rho P^{C}_t+Q^{O}_t-H_t$, and the battery energy
-\begin{equation}
-  E_t=E_{t-1}-\Delta t\left(\frac{\max(0,P^{B}_t)}{\eta_d}+\eta_c\min(0,P^{B}_t)\right),\qquad E_0 \text{ given}.
-\end{equation}
+dependent quantities are:
+\begin{itemize}
+  \item the net electrical balance $b_t=D_t+Lu_t-P^{V}_t-P^{C}_t-P^{B}_t$;
+  \item the grid import $P^{G}_t=\max(0,b_t)$;
+  \item the curtailed solar power $P^{X}_t=\max(0,-b_t)$ (no export);
+  \item the dumped heat $Q^{D}_t=\rho P^{C}_t+Q^{O}_t-H_t$;
+  \item the battery energy
+  \begin{equation}
+    E_t=E_{t-1}-\Delta t\left(\frac{\max(0,P^{B}_t)}{\eta_d}+\eta_c\min(0,P^{B}_t)\right),\qquad E_0 \text{ given}.
+  \end{equation}
+\end{itemize}
 With a time-of-use tariff $\pi_t$, a gas price $c_g$, a CHP efficiency
 curve $\eta_C(P^{C}_t)$ (piecewise, falling at part load), a boiler
 efficiency $\eta_O$, and a battery degradation cost
