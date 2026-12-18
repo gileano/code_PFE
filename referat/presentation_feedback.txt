@@ -1,0 +1,9 @@
+- actualizează titlul conform documentului și planului de cercetare (inclusiv anul susținerii referatului)
+- fontul titlurilor este de un fel (Times New Roman) și al conținutului slide-urilor de alt fel.
+- folosește un font mai mare (măcar 18 sau 20)
+- lipsește un slide cu metrici. Pui rezultate grafice fără a specifica cum calculezi respectiva metrică.
+Trebuie incluse cel putin acestea: Hypervolume, IGD, spacing; Wilcoxon tests with Holm correction
+- explicit aici nu trebuie neapărat menționat "(Zhang et al., digital-filter design)". La celelalte as lasa referința la articole.
+- arata si benchmarkurile ZDT6 win: ~97% an encoding effect (binary control) unde ai obtinut castig cu QIEA  si QNSGA-II-style best knapsack IGD
+- la asta: "A classical MOEA on a quantum problem" ar fi fost bine să pui și circuitul cuantic și să explici puțin.
+- poate nu era rău să introduci scheme și să explici: NSGA-III and SMS-EMOA, Monte-Carlo fidelity up to 20 qubits
